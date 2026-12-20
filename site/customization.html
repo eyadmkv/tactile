@@ -19,6 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eyadmkv.github.io/tactile/customization.html">
 <link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
@@ -133,6 +134,7 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
         content = content,
     )
 }</code></pre></figure>
+<p class="note">The function is yours to name. What matters is that both locals sit above the screens, and the code here is the whole of it.</p>
 <h2 id="per-call">Per call</h2>
 <p>Every component takes its behaviour as parameters, so a single screen can differ from the rest of the app without touching a global.</p>
 <div class="table-wrap params"><table><thead><tr><th scope="col">What you want</th><th scope="col">How</th></tr></thead><tbody><tr><td data-label="What you want">A press with no scale</td><td data-label="How"><code>tactileClickable(pressScale = null)</code></td></tr><tr><td data-label="What you want">A press with no haptic</td><td data-label="How"><code>tactileClickable(haptic = null)</code></td></tr><tr><td data-label="What you want">A different spring on one element</td><td data-label="How"><code>spring = TactileSpring.Elastic</code></td></tr><tr><td data-label="What you want">A gentler press</td><td data-label="How"><code>pressScale = 0.98f</code></td></tr><tr><td data-label="What you want">A swipe that needs more travel</td><td data-label="How"><code>tactileSwipeToDismiss(threshold = 0.6f)</code></td></tr><tr><td data-label="What you want">A horizontal drag</td><td data-label="How"><code>tactileDraggable(axis = Orientation.Horizontal)</code></td></tr><tr><td data-label="What you want">A disabled component</td><td data-label="How"><code>enabled = false</code>, which withdraws clicks, scales, haptics and accessibility actions together</td></tr><tr><td data-label="What you want">Your own click handling</td><td data-label="How"><a href="./press-scale.html">pressScale</a> with a shared <code>InteractionSource</code></td></tr></tbody></table></div>
@@ -217,5 +219,6 @@ fun LiftCard(raised: Boolean) {
   Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
 <script src="./js/site.js" defer></script>
+<script src="./js/search.js" defer></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eyadmkv.github.io/tactile/haptics.html">
 <link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
@@ -139,7 +140,7 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
         LocalTactileMotion provides motion,
         content = content,
     )
-}</code></pre></figure><p><code>rememberTactileHaptics()</code> binds the instance to the current view and context, so it has to be called inside the composition, not remembered in a singleton. The instance Tactile builds on its own reads <code>LocalTactileHapticsConfig</code>, so the config below reaches it without providing haptics at all.</p>
+}</code></pre></figure><p class="note">The function is yours to name. What matters is that both locals sit above the screens, and the code here is the whole of it.</p><p><code>rememberTactileHaptics()</code> binds the instance to the current view and context, so it has to be called inside the composition, not remembered in a singleton. The instance Tactile builds on its own reads <code>LocalTactileHapticsConfig</code>, so the config below reaches it without providing haptics at all.</p>
 
 <h2 id="the-mapping">The mapping</h2>
 <p>Every event goes through <code>View.performHapticFeedback</code> with a <code>HapticFeedbackConstants</code> value. That path needs no VIBRATE permission, honours the system touch-feedback setting, and lets the platform substitute its own effect when the device cannot produce the one requested. The constants differ by API level, so each event has an ordered chain.</p>
@@ -217,5 +218,6 @@ CompositionLocalProvider(
   Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
 <script src="./js/site.js" defer></script>
+<script src="./js/search.js" defer></script>
 </body>
 </html>
