@@ -119,6 +119,7 @@ class InteractionTest {
         }
 
         rule.onNodeWithTag("row").performCustomAccessibilityActionWithLabel("Dismiss")
+        rule.waitForIdle()
 
         assertEquals(1, dismissed)
     }

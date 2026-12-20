@@ -1,13 +1,296 @@
-# Tactile
+<p align="center"> <img src="docs/assets/icon.png" width="112" alt="Tactile icon" /> </p>
+<h1 align="center">Tactile</h1>
+<p align="center"> <b>Native-feeling motion. Tactile interactions. One Compose dependency.</b><br/> Apple-calibrated springs, semantic haptics and tactile gestures for Jetpack Compose. </p>
+<p align="center"> <a href="https://jitpack.io/#eyadmkv/tactile"><img alt="JitPack" src="https://jitpack.io/v/eyadmkv/tactile.svg" /></a> <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue" /> <img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-green" /> <img alt="Status" src="https://img.shields.io/badge/status-pre--1.0-orange" /> </p>
 
-Native-feeling motion for Jetpack Compose: springs calibrated to Apple's numbers, haptics that map onto what Android can actually do, and the four interactions I kept rewriting in my own apps.
+Status: pre-1.0. The API may change between minor versions until 1.0. Haptics have not been verified on every device. See Compatibility and docs/DEVICE_RESULTS.md.
 
-I build Android apps and I kept hand-rolling the same thing: a spring that feels like iOS, a haptic that does not buzz, a press that springs back, a sheet that drags properly. Compose gives you `spring(dampingRatio, stiffness)` and stops there. The numbers in it are Material's, not Apple's, and the gesture work is on you every time.
+## Why Tactile
 
-Tactile is that work, done once.
+Compose already ships a good spring solver. What it doesn't give you is Apple's spring vocabulary, a consistent haptic API that degrades gracefully, and the gestures you keep rebuilding by hand.
+
+Tactile adds:
+
+- **Springs with real numbers.** Presets and factories built on Apple's response / dampingFraction and duration / bounce models, mapped exactly onto Compose's stiffness and dampingRatio.
+- **Semantic haptics.** Selection, Tick, Impact, Success, Warning and Error, built on the platform performHapticFeedback path: no VIBRATE permission, the system haptics setting is honored, and each event has a documented fallback chain.
+- **Interaction modifiers.** Press scale, tactile click, spring offset, drag with spring-back, swipe to dismiss and an iOS-style rubber-band overscroll.
+- **Accessibility built in.** Reduce-motion support, semantics preserved, custom accessibility actions for gestures, and a global haptics switch.
+
+This is a focused interaction toolkit. It is not a widget set; see Non-goals.
+
+## Installation
+
+1. Add JitPack to `settings.gradle.kts`:
 
 ```kotlin
-implementation("com.github.eyadmkv:tactile:0.1.0")
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
 ```
 
-More soon.
+2. Add the dependency to your module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}
+```
+
+Requirements: minSdk 24, Jetpack Compose (foundation, ui, animation). No Material dependency, no other transitive dependencies.
+
+## Quick start
+
+One modifier is enough to feel the difference:
+
+```kotlin
+import com.eyadmkv.tactile.tactileClickable
+
+Box(
+    Modifier
+        .size(120.dp)
+        .tactileClickable(onClick = { /* action */ })
+) { /* content */ }
+```
+
+That gives you a press-scale on a Snappy spring, a light impact haptic, and standard Compose click semantics.
+
+## Motion
+
+### Spring presets
+
+All Apple-derived presets use response = 0.5 s unless noted. Stiffness is (2π / response)² and damping ratio is the preset's ζ.
+
+| Preset | Response | Damping ratio (ζ) | Stiffness | Feel |
+| --- | --- | --- | --- | --- |
+| Smooth | 0.50 s | 1.00 | 157.9 | No overshoot, general transitions |
+| Snappy | 0.50 s | 0.85 | 157.9 | Fast, controlled, tiny overshoot |
+| Bouncy | 0.50 s | 0.70 | 157.9 | Noticeable overshoot |
+| Interactive | 0.15 s | 0.85 | 1754.6 | Tracks a finger, short and responsive |
+| Soft | 0.80 s | 1.00 | 61.7 | Gentle, restrained (Tactile's own preset) |
+| Elastic | 0.55 s | 0.45 | 130.5 | Exaggerated overshoot (Tactile's own preset) |
+
+Soft and Elastic are Tactile's own additions, not Apple presets. Soft is the same damping as Smooth with 2.5x less stiffness, so it lands rather than arrives. Elastic overshoots by about 20%, past the point Apple warns about, which is why it is never a default. See docs/MOTION.md.
+
+### Using a spring
+
+```kotlin
+import com.eyadmkv.tactile.TactileSpring
+
+val spring = TactileSpring.Bouncy
+
+val scale by animateFloatAsState(
+    targetValue = if (pressed) 0.94f else 1f,
+    animationSpec = spring.spec(),
+    label = "scale",
+)
+```
+
+### Custom springs
+
+```kotlin
+// SwiftUI style: spring(response:dampingFraction:)
+val a = TactileSpring.of(response = 0.35, damping = 0.8)
+
+// iOS 17 style: Spring(duration:bounce:)
+val b = TactileSpring.from(duration = 0.5, bounce = 0.3)
+```
+
+`from(duration = 0.5, bounce = 0.3)` resolves to stiffness 157.9 and damping 17.6, the worked example in Apple's Spring documentation.
+
+### Other types
+
+```kotlin
+val offsetSpec = spring.spec<IntOffset>()
+val colorSpec = spring.spec<Color>()
+```
+
+### How this differs from Apple
+
+Tactile matches Apple's spring parameters, not their solver. Compose stops an animation when it reaches a visibility threshold, so settling time will not be identical to SwiftUI or UIKit. Tactile does not claim identical motion. See docs/MOTION.md for the details.
+
+## Haptics
+
+```kotlin
+val haptics = rememberTactileHaptics()
+
+haptics.perform(TactileHaptic.Selection)
+haptics.perform(TactileHaptic.ImpactMedium)
+haptics.perform(TactileHaptic.Success)
+```
+
+| Event | Intended use |
+| --- | --- |
+| Selection | Selecting or changing an item |
+| Tick | Crossing a small threshold |
+| ImpactLight / ImpactMedium / ImpactHeavy | Pressing, snapping, landing |
+| Success | Successful completion |
+| Warning | Warning state |
+| Error | Invalid interaction |
+
+### How events are implemented
+
+Tactile uses `View.performHapticFeedback` with `HapticFeedbackConstants`. That path needs no VIBRATE permission, honors the user's system haptics setting, and lets the platform substitute a fallback. Each event has an ordered fallback chain by API level; the full table is in docs/HAPTICS.md.
+
+Custom `VibrationEffect` patterns are off by default and are opt-in:
+
+```kotlin
+CompositionLocalProvider(
+    LocalTactileHapticsConfig provides TactileHapticsConfig(
+        enabled = true,
+        useCustomEffects = false, // default
+    )
+) { App() }
+```
+
+### Disable haptics globally
+
+Wire it to your own settings screen:
+
+```kotlin
+CompositionLocalProvider(
+    LocalTactileHapticsConfig provides TactileHapticsConfig(enabled = userPrefersHaptics)
+) { App() }
+```
+
+### Inspect device capabilities
+
+```kotlin
+val capabilities = rememberTactileHaptics().capabilities
+// API level, vibrator present, primitive support, which events use a fallback
+```
+
+Haptics are never required to understand an interaction. Don't rely on them to communicate state.
+
+## Interaction modifiers
+
+Animation and haptics are configured independently. Pass `null` to turn either off.
+
+### pressScale: visual only
+
+Scales on press. It doesn't handle clicks, so it works with your own clickable.
+
+```kotlin
+val source = remember { MutableInteractionSource() }
+
+Box(
+    Modifier
+        .pressScale(
+            interactionSource = source,
+            pressedScale = 0.96f,
+            spring = TactileSpring.Snappy,
+        )
+        .clickable(interactionSource = source, indication = null) { open() }
+)
+```
+
+### tactileClickable: click, scale and haptic
+
+Built on the standard `clickable`, so semantics, focus, keyboard and TalkBack activation are preserved.
+
+```kotlin
+Modifier.tactileClickable(
+    onClick = { open(item) },
+    enabled = true,
+    onClickLabel = "Open item",
+    role = Role.Button,
+    pressScale = 0.96f,                   // null disables the scale
+    spring = TactileSpring.Snappy,
+    haptic = TactileHaptic.ImpactLight,   // null disables the haptic
+)
+```
+
+### springOffset
+
+```kotlin
+Modifier.springOffset(
+    targetOffset = offset,
+    spring = TactileSpring.Bouncy,
+)
+```
+
+### tactileDraggable
+
+Drag with spring-driven release (release velocity is handed to the spring) and a Tick at meaningful thresholds.
+
+```kotlin
+Modifier.tactileDraggable(
+    state = rememberTactileDragState(anchors = listOf(0.dp, 120.dp)),
+    spring = TactileSpring.Interactive,
+)
+```
+
+### tactileSwipeToDismiss
+
+```kotlin
+Modifier.tactileSwipeToDismiss(
+    state = swipeState,
+    onDismiss = { archive(it) },
+    threshold = 0.4f, // 40% travel, or enough velocity
+)
+```
+
+Exposes a custom accessibility action ("Dismiss"), so TalkBack users never need the gesture.
+
+### tactileOverscroll
+
+```kotlin
+LazyColumn(
+    modifier = Modifier.tactileOverscroll(),
+    state = listState,
+) { /* items */ }
+```
+
+An iOS rubber band: content moves past the edge with growing resistance and springs back. It is built on nested scroll rather than the experimental `OverscrollEffect`, because an effect has to be handed to the scroll container when it is created and a modifier cannot do that for a `LazyColumn`. See docs/DECISIONS.md.
+
+## Performance
+
+Press, drag and offset animations are implemented as `Modifier.Node`s and read their state inside `graphicsLayer`/draw lambdas, so pressing does not recompose your content. The unit tests count compositions to keep that true.
+
+## Accessibility and compatibility
+
+- **Reduce motion.** When the system animator duration scale is 0, springs degrade to a non-overshooting fallback. Override via `LocalTactileMotion`.
+- **Semantics preserved.** `tactileClickable` keeps role, label, enabled state and click action. Gesture modifiers provide accessibility actions.
+- **Haptics are optional.** Disable them globally, per call, or via the system setting.
+- **Device variance.** Android devices range from precise LRA actuators to basic ERM motors, and some have none. Tactile does not promise the same physical feedback everywhere. It promises a defined fallback chain and a way to inspect what ran.
+- **Verification.** Motion is covered by unit and UI tests. Haptic feel can only be checked on hardware. Results from real devices are collected in docs/DEVICE_RESULTS.md. Please contribute yours with the Device haptics report issue template.
+
+## Demo app and docs
+
+- **Demo app.** Motion lab (race springs, tune response and damping, see the derived stiffness), haptics bench, and an interaction playground, each with copyable code. Build it with `./gradlew -p demo assembleDebug`.
+- **Docs site.** Component pages with recorded previews, code and parameter tables: https://eyadmkv.github.io/tactile
+- **API reference.** Generated with Dokka: https://eyadmkv.github.io/tactile/api
+
+## Non-goals
+
+Tactile is a motion kit, not a UI framework. It deliberately does not include:
+
+- Buttons, switches, sliders, navigation bars, dialogs or pickers (see compose-cupertino).
+- Blur, glass or material effects.
+- Apple icons (SF Symbols are copyrighted).
+- Page transitions or predictive back.
+- A custom waveform composer or real-time haptics engine.
+- Compose Multiplatform / iOS targets.
+
+## Contributing
+
+Contributions are welcome. Please read CONTRIBUTING.md first. Useful things to contribute: real-device haptic results, spring tuning feedback, bug reports with a minimal reproduction.
+
+```bash
+git clone https://github.com/eyadmkv/tactile.git
+cd tactile
+./gradlew build test
+```
+
+## Acknowledgements
+
+Spring parameter mappings follow Apple's published documentation for SwiftUI `Spring` and UIKit spring timing. Tactile is an independent project and is not affiliated with or endorsed by Apple or Google.
+
+## License
+
+Apache License 2.0. See LICENSE.
+
+<p align="center"> Built by <a href="https://github.com/eyadmkv">Eyad (eyadmkv)</a> · <a href="https://eyadmkv.vercel.app">Portfolio</a> </p>

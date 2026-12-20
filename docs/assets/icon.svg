@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Tactile app icon</title>
+  <rect width="1024" height="1024" rx="225" fill="#0F1115"/>
+  <path d="M 377 475
+           C 420 338, 512 276, 585 343
+           C 633 387, 627 501, 657 522
+           C 681 539, 697 477, 719 452
+           C 742 425, 766 442, 784 469
+           C 799 491, 814 492, 842 492"
+        fill="none" stroke="#FF5A4E" stroke-width="54"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="267" y="400" width="238" height="166" rx="79" fill="#F4F1EA"/>
+</svg>

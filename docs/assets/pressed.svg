@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Tactile alternate concept B: pressed pill and rebound arc</title>
+  <rect width="1024" height="1024" rx="225" fill="#0F1115"/>
+  <path d="M 570 427
+           C 594 345, 680 323, 735 373
+           C 767 402, 764 438, 792 449"
+        fill="none" stroke="#FF5A4E" stroke-width="54"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 286 548
+           C 342 576, 473 576, 541 548"
+        fill="none" stroke="#171A20" stroke-width="26"
+        stroke-linecap="round"/>
+  <rect x="250" y="391" width="390" height="170" rx="84" fill="#F4F1EA"/>
+</svg>

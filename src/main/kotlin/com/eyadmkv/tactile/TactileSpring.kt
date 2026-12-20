@@ -92,7 +92,7 @@ public data class TactileSpring(
      *
      * @param visibilityThreshold the distance below which the animation is considered finished.
      */
-    public fun <T> spec(visibilityThreshold: T?): SpringSpec<T> =
+    public fun <T> spec(visibilityThreshold: T? = null): SpringSpec<T> =
         spring(dampingRatio = dampingRatio, stiffness = stiffness, visibilityThreshold = visibilityThreshold)
 
     /** A copy of this spring with a different [response]. */
