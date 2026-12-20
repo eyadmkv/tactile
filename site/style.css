@@ -513,6 +513,62 @@ figure.code:not(:has(figcaption)) {
   padding-top: 40px;
 }
 
+.copy {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 32px;
+  padding: 0 8px;
+  font: 500 12px var(--sans);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.copy:hover {
+  border-color: var(--fg);
+}
+
+.copy[data-copied="true"] {
+  border-color: var(--coral);
+}
+
+.code-status,
+.prompt-status {
+  margin: 0 0 8px;
+  padding: 9px 88px 9px 12px;
+  border-left: 2px solid var(--coral);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+figure.code .code-status {
+  max-width: none;
+  margin: 0;
+  padding-right: 88px;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--coral);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--surface-2);
+}
+
+figure.code .code-status + pre {
+  border-radius: 0 0 3px 3px;
+  border-top: 0;
+}
+
+.prompt-status {
+  max-width: none;
+  padding-right: 12px;
+  margin-bottom: 12px;
+}
+
 .prompt-block {
   position: relative;
   margin: 20px 0 28px;
