@@ -104,13 +104,19 @@ internal object Type {
         fontWeight = FontWeight.Medium,
         fontSize = 10.sp,
         lineHeight = 14.sp,
-        letterSpacing = 1.1.sp,
+        letterSpacing = 0.2.sp,
     )
     val mono = TextStyle(
         fontFamily = FontFamily.Monospace,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 18.sp,
+    )
+    val nav = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
     )
     val code = TextStyle(
         fontFamily = FontFamily.Monospace,

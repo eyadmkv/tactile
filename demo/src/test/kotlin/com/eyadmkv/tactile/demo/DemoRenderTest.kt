@@ -59,6 +59,14 @@ class DemoRenderTest {
             rule.onNodeWithTag("theme").performClick()
             rule.waitForIdle()
         }
+        // The one state a phone without an actuator shows, and the one nobody can test by hand.
+        rule.onNodeWithTag("nav-1").performClick()
+        rule.onNodeWithTag("preview-no-vibrator").performClick()
+        rule.waitForIdle()
+        capture(folder, "6-haptics-no-vibrator-light")
+        rule.onNodeWithTag("theme").performClick()
+        rule.waitForIdle()
+        capture(folder, "6-haptics-no-vibrator-dark")
     }
 
     private fun capture(folder: String, name: String) {

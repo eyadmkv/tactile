@@ -96,8 +96,8 @@ private fun Header(dark: Boolean, onToggleTheme: () -> Unit) {
         )
         Spacer(Modifier.width(Space.s))
         Text(
-            "TACTILE",
-            style = Type.micro.copy(fontWeight = FontWeight.SemiBold),
+            "Tactile",
+            style = Type.body.copy(fontWeight = FontWeight.SemiBold),
             color = palette.text,
         )
         Spacer(Modifier.width(Space.s))
@@ -151,7 +151,7 @@ private fun NavBar(selected: Int, onSelect: (Int) -> Unit) {
                 Spacer(Modifier.height(Space.s))
                 Text(
                     label,
-                    style = Type.micro,
+                    style = Type.nav.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal),
                     color = if (active) palette.text else palette.muted,
                 )
             }

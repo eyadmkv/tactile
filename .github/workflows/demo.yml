@@ -42,13 +42,19 @@ jobs:
         run: ./gradlew -p demo :assembleDebug --no-daemon
       - name: Name the APK
         run: |
+          set -euo pipefail
           mkdir -p dist
+          apk=$(find demo/build/outputs/apk -name '*.apk' | head -n 1)
+          if [ -z "$apk" ]; then
+            echo "the build wrote no APK under demo/build/outputs/apk"
+            exit 1
+          fi
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             name="Tactile-demo-${GITHUB_REF_NAME}.apk"
           else
             name="Tactile-demo-${GITHUB_SHA::7}.apk"
           fi
-          cp demo/build/outputs/apk/debug/demo-debug.apk "dist/${name}"
+          cp "$apk" "dist/${name}"
           ls -l dist
       - name: Upload the APK
         uses: actions/upload-artifact@v4

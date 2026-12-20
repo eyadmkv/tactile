@@ -107,7 +107,8 @@ internal fun MotionLabScreen(reduceMotion: Boolean, onReduceMotion: (Boolean) ->
         MicroLabel("Curve")
         Spacer(Modifier.height(Space.xs))
         Text(
-            "Displacement over time. The three presets in grey, the spring below in coral.",
+            "Displacement over time, the spring below in coral. The three presets share a " +
+                "stiffness and differ only in damping, so their grey curves nearly coincide.",
             style = Type.small,
             color = palette.muted,
         )
@@ -283,8 +284,8 @@ private fun DrawScope.curve(
 private fun CurveLegend() {
     val palette = LocalPalette.current
     Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
-        LegendMark(palette.muted.copy(alpha = 0.45f), "Smooth, Snappy, Bouncy")
-        LegendMark(palette.accentLine, "Yours")
+        LegendMark(palette.muted.copy(alpha = 0.45f), "presets, ζ 1.00 to 0.70")
+        LegendMark(palette.accentLine, "the spring you tuned")
     }
 }
 

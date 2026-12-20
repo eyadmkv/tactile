@@ -16,6 +16,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -30,6 +33,8 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
     val palette = LocalPalette.current
     val haptics = rememberTactileHaptics()
     val capabilities = haptics.capabilities
+    var previewNoVibrator by remember { mutableStateOf(false) }
+    val shown = if (previewNoVibrator) capabilities.copy(hasVibrator = false) else capabilities
     val log = remember { mutableStateListOf<String>() }
 
     Column(
@@ -54,7 +59,7 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
         Spacer(Modifier.height(Space.s))
         Frame {
             Column(Modifier.padding(horizontal = Space.m, vertical = Space.xs)) {
-                CapabilityRows(capabilities)
+                CapabilityRows(shown)
             }
         }
 
@@ -73,7 +78,7 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
         MicroLabel("Events")
         Spacer(Modifier.height(Space.s))
 
-        if (!capabilities.hasVibrator) {
+        if (!shown.hasVibrator) {
             Frame(background = palette.raised) {
                 Column(Modifier.padding(Space.m)) {
                     Text("No vibrator on this device", style = Type.title, color = palette.text)
@@ -107,6 +112,13 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
                 Spacer(Modifier.height(Space.s))
             }
         }
+
+        Spacer(Modifier.height(Space.m))
+        DemoButton(
+            label = if (previewNoVibrator) "Back to this device" else "Preview a device with no vibrator",
+            onClick = { previewNoVibrator = !previewNoVibrator },
+            tag = "preview-no-vibrator",
+        )
 
         Spacer(Modifier.height(Space.l))
         Row {
