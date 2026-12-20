@@ -6,7 +6,19 @@
 <title>Installation - Tactile</title>
 <meta name="description" content="Add Tactile to an Android project from JitPack: the repository block, the dependency line, the requirements, and what to do before the first JitPack build exists.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="./assets/icon.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tactile">
+<meta property="og:title" content="Installation - Tactile">
+<meta property="og:description" content="Add Tactile to an Android project from JitPack: the repository block, the dependency line, the requirements, and what to do before the first JitPack build exists.">
+<meta property="og:url" content="https://eyadmkv.github.io/tactile/installation.html">
+<meta property="og:image" content="https://eyadmkv.github.io/tactile/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
@@ -20,7 +32,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="./index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="icon-tile"><img src="./assets/icon-mark-96.png" alt="" width="30" height="30"></span>
     <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
@@ -138,7 +150,7 @@ dependencies {
 <p class="note">A snapshot moves with the branch. Pin a tag as soon as one resolves.</p>
 
 <h2 id="check-that-it-works">Check that it works</h2>
-<p>The smallest thing that proves the dependency is on the classpath: a card that scales and plays one haptic when you press it. It needs the root setup from <a href="./quick-start.html">Quick start</a>, or the haptic stays silent.</p>
+<p>The smallest thing that proves the dependency is on the classpath: a card that scales and plays one haptic when you press it. No root setup is needed for the haptic; <a href="./quick-start.html">Quick start</a> covers the locals that change its policy and enable reduce motion.</p>
 <figure class="code"><figcaption>TapTarget.kt</figcaption><pre tabindex="0" role="region" aria-label="TapTarget.kt"><code>import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text

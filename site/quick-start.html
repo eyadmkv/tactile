@@ -6,7 +6,19 @@
 <title>Quick start - Tactile</title>
 <meta name="description" content="From an empty screen to a press that scales, a spring you chose and a haptic that degrades: the five steps that cover most of Tactile, including the root setup it needs.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="./assets/icon.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tactile">
+<meta property="og:title" content="Quick start - Tactile">
+<meta property="og:description" content="From an empty screen to a press that scales, a spring you chose and a haptic that degrades: the five steps that cover most of Tactile, including the root setup it needs.">
+<meta property="og:url" content="https://eyadmkv.github.io/tactile/quick-start.html">
+<meta property="og:image" content="https://eyadmkv.github.io/tactile/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
@@ -20,7 +32,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="./index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="icon-tile"><img src="./assets/icon-mark-96.png" alt="" width="30" height="30"></span>
     <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
@@ -106,7 +118,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p class="breadcrumb"><a href="./index.html">Docs</a><span>Getting started</span><span>Quick start</span></p>
 
 <h1>Quick start</h1>
-<p class="lede">Five steps: add the dependency, provide the two composition locals, make one thing clickable, pick a spring, and add haptics where they mean something.</p>
+<p class="lede">Five steps: add the dependency, optionally provide the composition locals, make one thing clickable, pick a spring, and add haptics where they mean something.</p>
 
 <h2 id="1-add-the-dependency">1. Add the dependency</h2>
 <figure class="code"><figcaption>build.gradle.kts</figcaption><pre tabindex="0" role="region" aria-label="build.gradle.kts"><code>dependencies {
@@ -115,7 +127,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p>If this is the first time the project has used JitPack, <a href="./installation.html">Installation</a> has the repository block.</p>
 
 <h2 id="2-provide-the-composition-locals">2. Provide the composition locals</h2>
-<p>This is the step that is easy to miss. Both locals have a default that does nothing, so without this the haptic is silent and reduce motion is ignored.</p>
+<p>Haptics work without this step. Reduce motion does not: <code>LocalTactileMotion</code> is what makes the system animator duration scale reach the library. The haptics local is how you set the policy once for the whole app instead of per call.</p>
 <figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.eyadmkv.tactile.haptics.LocalTactileHaptics
@@ -204,6 +216,22 @@ fun Inbox(rows: List&lt;Message&gt;, onOpen: (Message) -&gt; Unit, onArchive: (M
     }
 }</code></pre></figure>
 <p class="note">Two modifiers that both consume horizontal drags on the same element is a fight you will lose. Swipe to dismiss and a horizontal scroll on the same row need one of them to give way, usually by giving the row a fixed width and letting the list scroll vertically only.</p>
+
+<h2 id="claude-code">Handing it to Claude Code</h2>
+<p>The five steps above, written as a prompt. Paste it into Claude Code with the project open and it does the wiring: the JitPack repository, the dependency, the root, and the modifiers.</p>
+<figure class="prompt"><figcaption>Prompt for Claude Code</figcaption><pre tabindex="0" role="region" aria-label="Prompt for Claude Code"><code>Add Tactile to this Android project.
+
+Tactile is a Jetpack Compose library for Apple-calibrated spring motion and semantic haptics. Repo: github.com/eyadmkv/tactile. Docs: eyadmkv.github.io/tactile.
+
+1. In settings.gradle.kts, add maven("https://jitpack.io") to the dependencyResolutionManagement repositories.
+2. In the app module build file, add implementation("com.github.eyadmkv:tactile:v0.1.0").
+3. Wrap the root composable in TactileRoot so motion settings and a custom haptics policy can be installed:
+   @Composable fun App() { TactileRoot { /* your navigation and screens */ } }
+4. For press feedback on interactive elements, use Modifier.tactileClickable with a spring and a haptic, and keep the existing onClickLabel and role so semantics do not regress.
+5. For sheets, swipes and drags, use the library's state holders and modifiers instead of hand-rolled pointer input.
+6. Never let motion or haptics be the only signal that something happened, and do not work around the system reduce-motion handling.
+7. Build it and run the tests. If a parameter does not compile, check the component pages in the docs rather than guessing.</code></pre></figure>
+<p class="note">Read what it changed before you commit. The prompt asks for the root and the modifiers, not for a rewrite of your screens.</p>
 
 <h2 id="where-next">Where next</h2>
 <ul><li><a href="./springs.html">Springs</a> for the numbers and the live explorer.</li><li><a href="./haptics.html">Haptics</a> for the event table and the fallback chains.</li><li><a href="./accessibility.html">Accessibility</a> for what each component reports to TalkBack.</li><li><a href="./api-reference.html">API reference</a> for every signature.</li></ul>

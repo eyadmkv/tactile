@@ -6,7 +6,19 @@
 <title>tactileClickable - Tactile</title>
 <meta name="description" content="A click modifier that adds a press scale and one haptic on top of the platform clickable, keeping semantics, focus, keyboard activation and TalkBack behaviour intact.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="./assets/icon.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tactile">
+<meta property="og:title" content="tactileClickable - Tactile">
+<meta property="og:description" content="A click modifier that adds a press scale and one haptic on top of the platform clickable, keeping semantics, focus, keyboard activation and TalkBack behaviour intact.">
+<meta property="og:url" content="https://eyadmkv.github.io/tactile/tactile-clickable.html">
+<meta property="og:image" content="https://eyadmkv.github.io/tactile/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
@@ -20,7 +32,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="./index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="icon-tile"><img src="./assets/icon-mark-96.png" alt="" width="30" height="30"></span>
     <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
@@ -118,7 +130,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
     // null drops the haptic
     haptic = TactileHaptic.ImpactLight,
 )</code></pre></figure></div></div>
-<p class="note"><strong>The haptic needs the composition local.</strong> <code>tactileClickable</code> plays its haptic through <code>LocalTactileHaptics</code>, which defaults to <code>TactileHaptics.Disabled</code>. Provide <code>rememberTactileHaptics()</code> at the root of the app or the haptic is a silent no-op. The setup is on <a href="./quick-start.html">Quick start</a>.</p>
+<p class="note"><strong>The haptic plays with no setup.</strong> With no <code>LocalTactileHaptics</code> in the tree, <code>tactileClickable</code> builds one on its own view and plays its <code>ImpactLight</code>. Provide the local only to change the policy, to silence the tree, or to share one instance. <a href="./haptics.html">Haptics</a> has the details.</p>
 
 <h2 id="parameters">Parameters</h2>
 <div class="table-wrap params"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-label="Parameter"><code>onClick</code></td><td data-label="Type"><span class="kind">() -&gt; Unit</span></td><td data-label="Default"><span class="dim">none</span></td><td data-label="What it does">Invoked once per click, through the platform click handling.</td></tr><tr><td data-label="Parameter"><code>enabled</code></td><td data-label="Type"><span class="kind">Boolean</span></td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether the element accepts clicks. Also gates the scale and the haptic.</td></tr><tr><td data-label="Parameter"><code>onClickLabel</code></td><td data-label="Type"><span class="kind">String?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">The label TalkBack reads for the click action, for example "Open settings".</td></tr><tr><td data-label="Parameter"><code>role</code></td><td data-label="Type"><span class="kind">Role?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">The element's role, for example <code>Role.Button</code>.</td></tr><tr><td data-label="Parameter"><code>interactionSource</code></td><td data-label="Type"><span class="kind">MutableInteractionSource?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">An optional source to share with <a href="./press-scale.html">pressScale</a>. A new one is remembered when you pass null.</td></tr><tr><td data-label="Parameter"><code>pressScale</code></td><td data-label="Type"><span class="kind">Float?</span></td><td data-label="Default"><code>0.96f</code></td><td data-label="What it does">The pressed scale, or null to disable the scale.</td></tr><tr><td data-label="Parameter"><code>spring</code></td><td data-label="Type"><span class="kind">TactileSpring</span></td><td data-label="Default"><code>TactileSpring.Snappy</code></td><td data-label="What it does">The spring used by the scale.</td></tr><tr><td data-label="Parameter"><code>haptic</code></td><td data-label="Type"><span class="kind">TactileHaptic?</span></td><td data-label="Default"><code>TactileHaptic.ImpactLight</code></td><td data-label="What it does">The event played when the press begins, or null for no haptic.</td></tr></tbody></table></div>

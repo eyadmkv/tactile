@@ -53,38 +53,41 @@
   live.setAttribute("aria-live", "polite");
   document.body.appendChild(live);
 
-  Array.prototype.forEach.call(document.querySelectorAll("figure.code"), function (figure) {
-    var pre = figure.querySelector("pre");
-    if (!pre) return;
+  function copyButton(pre, idle, spoken) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "copy";
-    button.textContent = "Copy";
+    button.textContent = idle;
     var timer = null;
-    var done = function () {
-      button.textContent = "Copied";
+    var flash = function (label, announcement) {
+      button.textContent = label;
       button.setAttribute("data-copied", "true");
-      live.textContent = "Code copied to the clipboard";
+      live.textContent = announcement;
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () {
-        button.textContent = "Copy";
+        button.textContent = idle;
         button.removeAttribute("data-copied");
       }, 2000);
     };
     button.addEventListener("click", function () {
       var text = pre.innerText;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {
-          select(pre, done);
-        });
+        navigator.clipboard.writeText(text).then(
+          function () {
+            flash("Copied", spoken + " copied to the clipboard");
+          },
+          function () {
+            select(pre, button, flash, spoken);
+          }
+        );
       } else {
-        select(pre, done);
+        select(pre, button, flash, spoken);
       }
     });
-    figure.appendChild(button);
-  });
+    return button;
+  }
 
-  function select(pre, done) {
+  function select(pre, button, flash, spoken) {
     var range = document.createRange();
     range.selectNodeContents(pre);
     var selection = window.getSelection();
@@ -92,10 +95,24 @@
     selection.addRange(range);
     try {
       document.execCommand("copy");
-      done();
-    } catch (e) {}
-    selection.removeAllRanges();
+      flash("Copied", spoken + " copied to the clipboard");
+    } catch (e) {
+      flash("Selected", spoken + " selected, press copy on your keyboard");
+    }
   }
+
+  Array.prototype.forEach.call(document.querySelectorAll("figure.code"), function (figure) {
+    var pre = figure.querySelector("pre");
+    if (!pre) return;
+    figure.appendChild(copyButton(pre, "Copy", "Code"));
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("figure.prompt"), function (figure) {
+    var pre = figure.querySelector("pre");
+    var caption = figure.querySelector("figcaption");
+    if (!pre || !caption) return;
+    caption.appendChild(copyButton(pre, "Copy prompt", "Prompt"));
+  });
 
   /* state selectors: swap the still frame and its accessible text */
 
@@ -114,7 +131,23 @@
       image.alt = button.getAttribute("data-alt") || "";
       if (caption) caption.textContent = button.getAttribute("data-caption") || "";
       var screen = image.closest(".screen");
-      if (screen) screen.removeAttribute("data-watching");
+      var video = media.querySelector("video");
+      var clip = button.getAttribute("data-clip");
+      if (clip && video) {
+        var source = video.querySelector("source");
+        if (source) source.setAttribute("src", clip);
+        else video.setAttribute("src", clip);
+        video.poster = button.getAttribute("data-src") || "";
+        var clipLabel = button.getAttribute("data-clip-label");
+        if (clipLabel) video.setAttribute("aria-label", clipLabel);
+        video.load();
+        if (screen && screen.getAttribute("data-watching") === "true") {
+          var again = video.play();
+          if (again && again.catch) again.catch(function () {});
+        }
+      } else if (screen) {
+        screen.removeAttribute("data-watching");
+      }
     });
   });
 

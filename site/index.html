@@ -6,7 +6,19 @@
 <title>Tactile documentation</title>
 <meta name="description" content="Tactile is an Android library for Jetpack Compose: Apple's spring vocabulary, semantic haptics with a documented fallback chain, and four gesture modifiers. minSdk 24, no Material dependency, pre-1.0.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="./assets/icon.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tactile">
+<meta property="og:title" content="Tactile documentation">
+<meta property="og:description" content="Tactile is an Android library for Jetpack Compose: Apple's spring vocabulary, semantic haptics with a documented fallback chain, and four gesture modifiers. minSdk 24, no Material dependency, pre-1.0.">
+<meta property="og:url" content="https://eyadmkv.github.io/tactile/">
+<meta property="og:image" content="https://eyadmkv.github.io/tactile/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
@@ -20,7 +32,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="./index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="icon-tile"><img src="./assets/icon-mark-96.png" alt="" width="30" height="30"></span>
     <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
@@ -136,8 +148,11 @@ dependencies {
 <li><a href="./reduce-motion.html">Reduce motion</a>. Follows the system animator duration scale, with one override for an in-app setting.</li>
 </ul>
 
-<h2 id="two-things-to-set-up-at-the-root">Two things to set up at the root</h2>
-<p>Tactile does not install its own composition locals. Both of them have a safe default that does nothing, so an app that skips this step gets motion without reduce-motion support and clicks without haptics.</p>
+<p>If an assistant is doing the integration, <a href="./quick-start.html#claude-code">Quick start has a prompt to paste</a>.</p>
+
+<h2 id="configuration-at-the-root">Configuration at the root</h2>
+<p>Nothing has to be provided for a component to work. One that finds no <code>LocalTactileHaptics</code> builds haptics on its own view, so a click plays its haptic as soon as the dependency is on the classpath.</p>
+<p>Provide the locals when you want something different: to follow the system reduce-motion setting, to wire haptics to a settings row, or to share one instance across the tree.</p>
 <figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>@Composable
 fun TactileRoot(content: @Composable () -&gt; Unit) {
     val haptics = rememberTactileHaptics()
@@ -149,7 +164,7 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
         content = content,
     )
 }</code></pre></figure>
-<p class="note"><strong>Why it matters.</strong> <code>LocalTactileHaptics</code> defaults to <code>TactileHaptics.Disabled</code> and <code>LocalTactileMotion</code> defaults to motion allowed. Until you provide them, a haptic in <code>tactileClickable</code> is a silent no-op and the system reduce-motion setting is ignored.</p>
+<p class="note"><strong>What each local does.</strong> <code>LocalTactileMotion</code> is what lets the system animator duration scale reach the library; without it a component animates at its normal duration. <code>LocalTactileHaptics</code> replaces the per-view instance with one you built, and <code>LocalTactileHapticsConfig</code> changes the policy of the instance Tactile builds itself.</p>
 
 <h2 id="what-it-is-not">What it is not</h2>
 <p>Tactile is a motion kit, not a widget set. It has no buttons, switches, sliders, dialogs or navigation bars, no blur or glass, no icons, and no page transitions. If you want a full Cupertino-styled widget set, compose-cupertino is the project you are looking for; Tactile is meant to sit under your own components and make them behave.</p>
@@ -163,7 +178,7 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
 
 <nav class="pager" aria-label="Pages"><span></span><a class="next" href="./installation.html"><span>Next</span>Installation</a></nav>
     </main>
-    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-provides">What it provides</a></li><li><a href="#two-things-to-set-up-at-the-root">Two things to set up at the root</a></li><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#status">Status</a></li></ul></nav>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-provides">What it provides</a></li><li><a href="#configuration-at-the-root">Configuration at the root</a></li><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#status">Status</a></li></ul></nav>
   </div>
 </div>
 <footer class="foot">
