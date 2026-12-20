@@ -42,6 +42,14 @@ internal object ReadmeSnippets {
         ) { }
     }
 
+    // Root
+    @Composable
+    fun root(app: @Composable () -> Unit) {
+        TactileRoot {
+            app()
+        }
+    }
+
     // Using a spring
     @Composable
     fun usingASpring(pressed: Boolean) {
