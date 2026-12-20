@@ -83,8 +83,12 @@ repository keeps of how it was written.
 Your pull request commits are yours. Use your own name and your own address. The `build` workflow
 checks a pull request's own commits for automated identities only, so a bot account, the
 `github-actions` and `dependabot` forms, a bare `noreply@github.com` author, or an author naming an
-assistant or an agent fails, and a person does not. Merge commits are skipped in both cases, since a
-merge commit is created by GitHub rather than by a person.
+assistant or an agent fails, and a person does not.
+
+One rule holds on both: no co-author trailer, in a pull request or on `main`. A trailer naming an
+assistant is exactly the trace that would otherwise land on the default branch and stay in the
+history. Merge commits are skipped in both cases, since a merge commit is created by GitHub rather
+than by a person.
 
 Set the template once so the reminder is in front of you:
 

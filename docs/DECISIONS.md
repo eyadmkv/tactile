@@ -105,6 +105,10 @@ contributions. So a pull request's own commits are checked for automated identit
 accounts, the `github-actions` and `dependabot` forms, a bare `noreply@github.com` author, and any
 author naming an assistant or an agent. A person passes; a machine does not.
 
+The co-author trailer rule applies to both scopes, unlike the identity rule. It costs an honest
+contributor nothing, and a trailer naming an assistant is the trace that would otherwise land on the
+default branch through a pull request and stay in the history for good.
+
 The first version of the check was strict everywhere and also rejected normal pull requests for a
 second reason: it judged the synthetic merge commit GitHub creates for a pull request, and it
 accepted only one of the two forms of the noreply address. Merge commits are skipped now, both

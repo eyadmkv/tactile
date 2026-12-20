@@ -56,11 +56,13 @@ jobs:
               echo "$foreign"
               exit 1
             fi
-            if git log --no-merges --format=%B "$range" | grep -in 'co-authored-by:'; then
-              echo "A commit carries a co-author trailer."
-              exit 1
-            fi
             echo "Every commit in $range is authored and committed by the repository owner."
+          fi
+          # Both scopes. A trailer naming an assistant is the trace that would otherwise land on the
+          # default branch through a pull request and stay in the history for good.
+          if git log --no-merges --format=%B "$range" | grep -in 'co-authored-by:'; then
+            echo "A commit carries a co-author trailer."
+            exit 1
           fi
       - name: Assemble
         if: always()
