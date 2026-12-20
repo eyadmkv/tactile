@@ -14,7 +14,10 @@ command -v ffmpeg >/dev/null 2>&1 || {
 run_tests() {
   local attempt
   for attempt in 1 2 3; do
-    if ./gradlew :testDebugUnitTest --tests '*ComponentRenderTest*' --no-daemon; then
+    # The frames are a side effect of the tests, so Gradle must not restore the test
+    # task from its cache or skip it as up to date: that would leave no frames behind.
+    if ./gradlew :testDebugUnitTest --tests '*ComponentRenderTest*' \
+        --no-build-cache --rerun-tasks --no-daemon; then
       return 0
     fi
     echo "render pass failed on attempt $attempt of 3, retrying in $((attempt * 20))s" >&2
@@ -24,6 +27,13 @@ run_tests() {
 }
 
 run_tests
+
+for clip in press drag swipe overscroll; do
+  test -d "build/renders/frames/$clip" || {
+    echo "the render pass wrote no frames for $clip" >&2
+    exit 1
+  }
+done
 
 mkdir -p build/renders/clips docs/assets/previews/stills docs/assets/previews/clips
 for clip in press drag swipe overscroll; do
