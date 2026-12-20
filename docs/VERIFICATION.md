@@ -45,7 +45,7 @@ Clips are 60 fps from the test clock: press 60 frames, drag, swipe and overscrol
 
 I opened these stills and checked them by eye: press scale resting and held down, springOffset for
 Bouncy 140 ms into the flight, tactileDraggable past the 100 dp anchor, tactileSwipeToDismiss past
-the threshold, tactileOverscroll pulled past the top. In each one the caption matches the state
+the threshold, the overscroll effect pulled past the top. In each one the caption matches the state
 the picture shows, the component is centred, and the resting and pressed stills differ.
 
 ## Continuous integration
