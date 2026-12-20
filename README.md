@@ -70,6 +70,20 @@ Box(
 
 That gives you a press-scale on a Snappy spring, a light impact haptic, and standard Compose click semantics.
 
+Wrap the app once so the system motion setting and your haptics policy apply everywhere:
+
+```kotlin
+import com.eyadmkv.tactile.TactileRoot
+
+setContent {
+    TactileRoot {
+        App()
+    }
+}
+```
+
+`TactileRoot` reads the system reduce-motion setting and provides one haptics instance for the tree. Without it the components still work, but springs animate even when the user asked for less motion.
+
 ## Motion
 
 ### Spring presets
@@ -273,11 +287,11 @@ Passing it to the container is the whole contract: the container feeds it scroll
 
 ## Performance
 
-Press, drag and offset animations are implemented as `Modifier.Node`s and read their state inside `graphicsLayer`/draw lambdas, so moving content does not recompose it. The unit tests count compositions for a press, a drag and a spring offset to keep that true. Releasing a drag changes the current anchor once, and that is the only composition a gesture costs.
+Press, drag and offset animations are `Modifier.Node`s that write their animated values into a layer or a draw block, so moving content does not recompose it. The unit tests count compositions for a press, a drag and a spring offset to keep that true. Releasing a drag changes the current anchor once, and that is the only composition a gesture costs.
 
 ## Accessibility and compatibility
 
-- **Reduce motion.** When the system animator duration scale is 0, springs degrade to a non-overshooting fallback. Override via `LocalTactileMotion`.
+- **Reduce motion.** With `TactileRoot` in place, the system animator duration scale is read once for the tree: at 0, springs become snaps and the component animations use a short tween with no overshoot. Pass `motion = TactileMotion.Reduced` (or your own value) to override it. Without `TactileRoot` nothing reads the setting, so springs animate as usual.
 - **Semantics preserved.** `tactileClickable` keeps role, label, enabled state and click action. Gesture modifiers provide accessibility actions.
 - **Haptics are optional.** Disable them globally, per call, or via the system setting.
 - **Device variance.** Android devices range from precise LRA actuators to basic ERM motors, and some have none. Tactile does not promise the same physical feedback everywhere. It promises a defined fallback chain and a way to inspect what ran.
@@ -287,8 +301,8 @@ Press, drag and offset animations are implemented as `Modifier.Node`s and read t
 
 - **Demo app.** Motion lab (race springs, tune response and damping, see the derived stiffness), haptics bench, and an interaction playground, each with copyable code. Build it with `./gradlew -p demo assembleDebug`.
 - **Social preview.** `docs/assets/social-preview.png`, 1280x640, for the repository's social preview setting and for link cards.
-- **Docs site.** Component pages with the recorded previews, code and parameter tables. The site is in `site/` and the `pages` workflow publishes it to https://eyadmkv.github.io/tactile once GitHub Pages is switched on for this repository (Settings, Pages, Source: GitHub Actions).
-- **API reference.** Dokka is not set up yet, so there is no generated reference to link to. Until then, the sources and the KDoc are the reference.
+- **Docs site.** Component pages with the recorded previews, code and parameter tables: https://eyadmkv.github.io/tactile
+- **API reference.** Dokka is not set up yet, so there is no generated reference to link to. The sources and the KDoc are the reference for now.
 
 ## Non-goals
 
