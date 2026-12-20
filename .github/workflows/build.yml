@@ -49,18 +49,28 @@ jobs:
           fi
           echo "Every commit in $range is authored and committed by the repository owner."
       - name: Assemble
+        if: always()
         run: ./gradlew :assembleDebug --no-daemon
+      - name: Unit tests
+        if: always()
+        run: ./gradlew :testDebugUnitTest --no-daemon
       - name: Android lint
+        if: always()
         run: |
           set +e
           ./gradlew :lintDebug --no-daemon
           status=$?
-          for report in build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt build/reports/lint-results-debug.txt; do
-            if [ -f "$report" ]; then
-              echo "----- $report"
-              cat "$report"
-            fi
-          done
+          {
+            echo "## Android lint"
+            echo '```'
+            for report in build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt build/reports/lint-results-debug.txt; do
+              if [ -f "$report" ]; then
+                echo "----- $report"
+                cat "$report"
+              fi
+            done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
       - name: Upload lint report
         if: always()
@@ -71,8 +81,6 @@ jobs:
             build/reports/lint-results-debug.html
             build/reports/lint-results-debug.txt
             build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
-      - name: Unit tests
-        run: ./gradlew :testDebugUnitTest --no-daemon
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
