@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+demo/.gradle/
+demo/build/
+demo/local.properties
+site/.build/
+tools/preview-renderer/out/
