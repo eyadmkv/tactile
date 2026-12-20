@@ -283,8 +283,8 @@ Press, drag and offset animations are implemented as `Modifier.Node`s and read t
 ## Demo app and docs
 
 - **Demo app.** Motion lab (race springs, tune response and damping, see the derived stiffness), haptics bench, and an interaction playground, each with copyable code. Build it with `./gradlew -p demo assembleDebug`.
-- **Docs site.** Component pages with recorded previews, code and parameter tables: https://eyadmkv.github.io/tactile
-- **API reference.** Generated with Dokka: https://eyadmkv.github.io/tactile/api
+- **Docs site.** Component pages with the recorded previews, code and parameter tables. The site is in `site/` and the `pages` workflow publishes it to https://eyadmkv.github.io/tactile once GitHub Pages is switched on for this repository (Settings, Pages, Source: GitHub Actions).
+- **API reference.** Dokka is not set up yet, so there is no generated reference to link to. Until then, the sources and the KDoc are the reference.
 
 ## Non-goals
 
