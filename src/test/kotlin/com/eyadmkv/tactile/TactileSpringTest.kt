@@ -28,6 +28,18 @@ class TactileSpringTest {
     }
 
     @Test
+    fun presetStiffnessMatchesTheReadmeTable() {
+        // The README prints a stiffness for every preset. These are the same numbers, so the
+        // table cannot drift from the code.
+        assertEquals(157.9f, TactileSpring.Smooth.stiffness, 0.1f)
+        assertEquals(157.9f, TactileSpring.Snappy.stiffness, 0.1f)
+        assertEquals(157.9f, TactileSpring.Bouncy.stiffness, 0.1f)
+        assertEquals(1754.6f, TactileSpring.Interactive.stiffness, 0.1f)
+        assertEquals(61.7f, TactileSpring.Soft.stiffness, 0.1f)
+        assertEquals(130.5f, TactileSpring.Elastic.stiffness, 0.1f)
+    }
+
+    @Test
     fun presetsCarryAppleNumbers() {
         assertEquals(0.5f, TactileSpring.Smooth.response, 0f)
         assertEquals(1.0f, TactileSpring.Smooth.dampingRatio, 0f)
