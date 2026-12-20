@@ -1,9 +1,11 @@
 name: pages
 
-# GitHub Pages has to be switched on once for this repository, with "GitHub Actions"
-# as the source. Until that is done, a deploy fails, so this runs on demand rather
-# than turning every push red. Add the push trigger back once Pages is on.
+# Pages is published from this workflow: the site is assembled from site/ and
+# docs/assets, checked, and deployed on every push to main. The manual trigger is
+# there for a redeploy without a new commit.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
