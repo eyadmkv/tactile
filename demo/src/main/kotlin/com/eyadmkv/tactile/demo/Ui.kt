@@ -70,6 +70,7 @@ internal fun Frame(
 ) {
     Column(
         modifier
+            .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(background)
             .border(1.dp, LocalPalette.current.hairline, RoundedCornerShape(14.dp)),

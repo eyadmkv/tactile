@@ -63,10 +63,10 @@ class DemoRenderTest {
         rule.onNodeWithTag("nav-1").performClick()
         rule.onNodeWithTag("preview-no-vibrator").performClick()
         rule.waitForIdle()
-        capture(folder, "6-haptics-no-vibrator-light")
+        capture(folder, "6-haptics-no-vibrator-dark")
         rule.onNodeWithTag("theme").performClick()
         rule.waitForIdle()
-        capture(folder, "6-haptics-no-vibrator-dark")
+        capture(folder, "6-haptics-no-vibrator-light")
     }
 
     private fun capture(folder: String, name: String) {

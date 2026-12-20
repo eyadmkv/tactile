@@ -74,6 +74,13 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
         )
         Rule()
 
+        Spacer(Modifier.height(Space.m))
+        DemoButton(
+            label = if (previewNoVibrator) "Back to this device" else "Preview a device with no vibrator",
+            onClick = { previewNoVibrator = !previewNoVibrator },
+            tag = "preview-no-vibrator",
+        )
+
         Spacer(Modifier.height(Space.xl))
         MicroLabel("Events")
         Spacer(Modifier.height(Space.s))
@@ -112,13 +119,6 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
                 Spacer(Modifier.height(Space.s))
             }
         }
-
-        Spacer(Modifier.height(Space.m))
-        DemoButton(
-            label = if (previewNoVibrator) "Back to this device" else "Preview a device with no vibrator",
-            onClick = { previewNoVibrator = !previewNoVibrator },
-            tag = "preview-no-vibrator",
-        )
 
         Spacer(Modifier.height(Space.l))
         Row {
