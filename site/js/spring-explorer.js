@@ -192,12 +192,12 @@
   function readouts() {
     var m = model();
     var a = analytic();
-    responseOut.textContent = response.toFixed(2) + " s";
+    responseOut.textContent = response.toFixed(2) + "\u00a0s";
     dampingOut.textContent = zeta.toFixed(2);
     stiffnessOut.textContent = m.stiffness.toFixed(1);
     dampingCoefOut.textContent = m.damping.toFixed(1);
-    overshootOut.textContent = (a.overshoot * 100).toFixed(1) + " %";
-    settleOut.textContent = a.settle.toFixed(2) + " s";
+    overshootOut.textContent = (a.overshoot * 100).toFixed(1) + "\u00a0%";
+    settleOut.textContent = a.settle.toFixed(2) + "\u00a0s";
     responseInput.setAttribute("aria-valuetext", response.toFixed(2) + " seconds");
     dampingInput.setAttribute("aria-valuetext", zeta.toFixed(2));
     presetButtons.forEach(function (button) {

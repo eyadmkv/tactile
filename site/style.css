@@ -521,6 +521,8 @@ table {
 
 th {
   text-align: left;
+  hyphens: none;
+  overflow-wrap: normal;
   vertical-align: bottom;
   padding: 8px 16px 8px 0;
   border-bottom: 1px solid var(--rule);
@@ -1091,5 +1093,11 @@ input[type="range"] {
   pre {
     white-space: pre-wrap;
     overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 900px) {
+  .table-wrap.presets table {
+    min-width: 660px;
   }
 }
