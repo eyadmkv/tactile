@@ -9,25 +9,64 @@ Thanks for looking. A few things make a contribution easy to take.
 - Haptic reports: use the device haptics report template. A row in docs/DEVICE_RESULTS.md is worth
   more than a paragraph.
 - Spring tuning: say which preset, what you changed, and what it felt like on which phone.
+- Security: not an issue and not a pull request. SECURITY.md has the private route.
+- Conduct: CODE_OF_CONDUCT.md.
 
 ## Building
 
 ```bash
 git clone https://github.com/eyadmkv/tactile.git
 cd tactile
-./gradlew build test
+./gradlew :assembleDebug :testDebugUnitTest
 ```
 
+JDK 17, and an Android SDK with the compile SDK named in `build.gradle.kts`. Those two Gradle
+commands are the build and test half of the `build` workflow, so a change that passes them locally
+passes that half there.
+
 The library is the root Gradle project. The demo app is a separate build in `demo/` and consumes the
-library through a composite build.
+library through a composite build:
+
+```bash
+./gradlew -p demo :compileDebugKotlin
+```
+
+## Tests
+
+Unit tests run on the JVM through Robolectric, so there is no emulator in the loop:
+
+```bash
+./gradlew :testDebugUnitTest
+```
+
+- A behaviour change comes with a test that would fail without it.
+- A change to how a component looks means running `bash scripts/render-previews.sh` and committing
+  what it writes to `docs/assets/previews`. The `previews` workflow renders the same set on every
+  push to `main`, so a pull request that changes a component and not its stills is half a change.
+- A change to a code block in the README has to keep the snippet test compiling:
+  `./gradlew :compileDebugUnitTestKotlin`. That test,
+  `src/test/kotlin/com/eyadmkv/tactile/ReadmeSnippets.kt`, writes out every block in the README, so a
+  parameter or a default the README names has to exist in the library.
+
+## What a pull request needs
+
+- One concern per pull request, on a branch off `main`.
+- The pull request template filled in, which is where the verification, device testing and release
+  impact of the change are recorded.
+- Green on the `build` workflow, which runs on every pull request: the docs links, the commit
+  authorship, the build, the unit tests and Android lint.
+- KDoc on every public declaration. The module runs in explicit API mode, so the compiler enforces
+  the visibility part; the prose is yours.
+- A sentence on what changed in behaviour, and what you checked by hand. A screenshot or a clip for
+  anything visible.
 
 ## Style
 
-- Conventional commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
-- Every public declaration has KDoc. The module runs in explicit API mode, so the compiler enforces
-  the visibility part.
-- No new dependency in the library module. Compose foundation, ui and animation only. No Material.
-- A behaviour change comes with a test that would fail without it.
+- Conventional commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `chore:`. The site in
+  `site/` is committed with a `Site:` prefix, which is the one exception in the history.
+- No new dependency in the library module. Compose foundation, ui and animation only, no Material.
+  `jitpack-check` fails when the published POM gains a dependency, so this one is enforced rather
+  than asked for.
 
 ## Accessibility
 
