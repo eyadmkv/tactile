@@ -4,7 +4,21 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-./gradlew :testDebugUnitTest --tests '*ComponentRenderTest*' --no-daemon
+# Maven Central answers a busy CI runner with 429 often enough to matter, and a
+# preview job that dies on one 429 keeps dying. Retry a bounded number of times.
+run_tests() {
+  local attempt
+  for attempt in 1 2 3; do
+    if ./gradlew :testDebugUnitTest --tests '*ComponentRenderTest*' --no-daemon; then
+      return 0
+    fi
+    echo "render pass failed on attempt $attempt of 3, retrying in $((attempt * 20))s" >&2
+    sleep $((attempt * 20))
+  done
+  return 1
+}
+
+run_tests
 
 mkdir -p build/renders/clips docs/assets/previews/stills docs/assets/previews/clips
 for clip in press drag swipe overscroll; do
