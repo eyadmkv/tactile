@@ -97,8 +97,8 @@ class SpringMotionTest {
                 }
             }
         }
-        // Three seconds at 60Hz is longer than any preset here takes to settle.
-        repeat(180) { rule.mainClock.advanceTimeBy(16) }
+        // Six presets, one after another, so the clock has to cover their sum and not one of them.
+        repeat(600) { rule.mainClock.advanceTimeBy(16) }
         rule.waitForIdle()
         return traces
     }
