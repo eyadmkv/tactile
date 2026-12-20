@@ -157,14 +157,19 @@
         else video.pause();
       });
     }
+    var setPlaying = function (playing) {
+      if (!play) return;
+      play.setAttribute("data-playing", playing ? "true" : "false");
+      play.setAttribute("aria-label", playing ? "Pause the clip" : "Play the clip");
+    };
     video.addEventListener("play", function () {
       videos.forEach(function (other) {
         if (other !== video) other.pause();
       });
-      if (play) play.hidden = true;
+      setPlaying(true);
     });
     video.addEventListener("pause", function () {
-      if (play) play.hidden = false;
+      setPlaying(false);
     });
   });
 
