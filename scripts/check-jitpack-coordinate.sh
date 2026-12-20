@@ -1,33 +1,60 @@
 #!/usr/bin/env bash
-# Checks the coordinate the documentation tells people to paste.
+# Checks the coordinates the documentation tells people to paste.
 #
 # A green build of this repository says nothing about JitPack: JitPack builds its own checkout and
-# derives the groupId from the repository name. So the documented coordinate is resolved in a
-# throwaway consumer project that declares nothing else.
+# derives the groupId from the repository name. So every coordinate the docs advertise is resolved
+# in a throwaway consumer project that declares nothing else.
 #
-# Before the first tag there is nothing for JitPack to serve, so the check reports that the
-# coordinate is unproven rather than failing. Once a tag exists, a coordinate that does not resolve
-# fails the build.
+# The coordinates are read out of the documentation, not out of gradle.properties, so this cannot
+# drift from what is published. A snapshot coordinate is what the docs hand people today, so it must
+# resolve and a failure is fatal. A release coordinate is only checked once its tag exists, because
+# until then JitPack has nothing to serve for it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version=$(grep -E '^VERSION_NAME=' gradle.properties | cut -d= -f2)
-coordinate="com.github.eyadmkv:tactile:v${version}"
-echo "Documented coordinate: $coordinate"
-
-if ! grep -rqF "$coordinate" README.md site 2>/dev/null; then
-  echo "The documentation does not mention $coordinate. Fix the docs, or this check." >&2
+mapfile -t coordinates < <(grep -rhoE 'com\.github\.eyadmkv:tactile:[A-Za-z0-9._-]+' README.md site 2>/dev/null | sort -u)
+if [ ${#coordinates[@]} -eq 0 ]; then
+  echo "The documentation advertises no coordinate at all." >&2
   exit 1
 fi
 
-if ! git tag --list | grep -qx "v${version}"; then
-  echo "No v${version} tag yet, so JitPack has nothing to serve. The coordinate stays unproven until there is one."
+snapshots=()
+releases=()
+for coordinate in "${coordinates[@]}"; do
+  case "$coordinate" in
+    *-SNAPSHOT) snapshots+=("$coordinate") ;;
+    *) releases+=("$coordinate") ;;
+  esac
+done
+
+echo "Documented snapshots: ${snapshots[*]:-none}"
+echo "Documented releases:  ${releases[*]:-none}"
+
+to_resolve=("${snapshots[@]}")
+for coordinate in "${releases[@]}"; do
+  tag=${coordinate##*:}
+  if git tag --list | grep -qx "$tag"; then
+    to_resolve+=("$coordinate")
+  else
+    echo "$coordinate is advertised but $tag does not exist yet, so JitPack has nothing to serve for it."
+  fi
+done
+
+if [ ${#to_resolve[@]} -eq 0 ]; then
+  echo "Nothing to resolve."
   exit 0
 fi
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cat > "$work/settings.gradle.kts" <<'GRADLE'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
 dependencyResolutionManagement {
     repositories {
         google()
@@ -37,20 +64,33 @@ dependencyResolutionManagement {
 }
 rootProject.name = "consumer"
 GRADLE
-cat > "$work/build.gradle.kts" <<GRADLE
-plugins { java }
-java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
-dependencies { implementation("$coordinate") }
+{
+  # The artifact is an AAR, so the consumer has to be an Android library: a plain java project has no
+  # variant that accepts one.
+  echo 'plugins { id("com.android.library") version "9.5.0" }'
+  echo 'android {'
+  echo '    namespace = "consumer"'
+  echo '    compileSdk = 37'
+  echo '    compileSdkMinor = 1'
+  echo '    defaultConfig { minSdk = 24 }'
+  echo '}'
+  echo 'dependencies {'
+  for coordinate in "${to_resolve[@]}"; do
+    echo "    implementation(\"$coordinate\")"
+  done
+  echo '}'
+  cat <<'GRADLE'
 tasks.register("resolveIt") {
     doLast {
-        configurations.getByName("compileClasspath").resolve().forEach { println("resolved \${it.name}") }
+        configurations.getByName("debugCompileClasspath").resolve().forEach { println("resolved ${it.name}") }
     }
 }
 GRADLE
+} > "$work/build.gradle.kts"
 
-echo "Resolving $coordinate in a throwaway project"
-./gradlew -p "$work" resolveIt --no-daemon --console=plain || {
-  echo "$coordinate does not resolve. Fix the coordinate where it is documented, not this check." >&2
+echo "Resolving in a throwaway project: ${to_resolve[*]}"
+if ! ./gradlew -p "$work" resolveIt --no-daemon --console=plain; then
+  echo "A documented coordinate does not resolve. Fix the coordinate where it is documented, not this check." >&2
   exit 1
-}
-echo "$coordinate resolved."
+fi
+echo "Every coordinate the documentation advertises resolves."

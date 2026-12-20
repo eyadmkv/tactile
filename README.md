@@ -48,9 +48,12 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.eyadmkv:tactile:v0.1.0")
+    implementation("com.github.eyadmkv:tactile:main-SNAPSHOT")
 }
 ```
+
+That is a snapshot of `main`, which JitPack builds on demand, so it works today and moves with the
+branch. Once `v0.1.0` is tagged the coordinate becomes `com.github.eyadmkv:tactile:v0.1.0`.
 
 Requirements: minSdk 24, Jetpack Compose (foundation, ui, animation). No Material dependency, no other transitive dependencies.
 
