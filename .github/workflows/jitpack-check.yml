@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -25,3 +28,5 @@ jobs:
           grep -q '<artifactId>tactile</artifactId>' ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom
       - name: Check the declared dependencies
         run: python3 scripts/check-published-pom.py ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom
+      - name: Check the documented coordinate
+        run: bash scripts/check-jitpack-coordinate.sh

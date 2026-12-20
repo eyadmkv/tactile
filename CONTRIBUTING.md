@@ -38,7 +38,11 @@ either will be sent back.
 ## Commits
 
 Every commit is authored and committed by you: your own name and your GitHub address, on both the
-author and the committer line, with no co-author trailer. The `build` workflow checks it.
+author and the committer line, with no co-author trailer.
+
+The `build` workflow checks the commits a push or a pull request adds, skipping merge commits, since
+a merge commit is created by GitHub rather than by a person. It accepts the address both as GitHub
+writes it in your profile and in the numeric-prefixed form GitHub uses for some commits.
 
 Set the template once so the reminder is in front of you:
 

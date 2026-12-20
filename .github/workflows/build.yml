@@ -19,21 +19,58 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Check docs links
         run: python3 scripts/check-docs-links.py
+      # Merge commits are skipped: on a pull_request event the checked-out merge commit is created
+      # by GitHub, not by a person. Only the commits the push or the pull request adds are judged.
       - name: Check commit authorship
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          identities=$(git log --format='%ae%n%ce' | sort -u)
-          foreign=$(echo "$identities" | grep -v '^eyadmkv@users.noreply.github.com$' || true)
+          if [ "$EVENT" = "pull_request" ]; then
+            range="origin/$BASE_REF..HEAD"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            range="$BEFORE..HEAD"
+          else
+            range="HEAD"
+          fi
+          echo "Checking $range"
+          # The owner's address appears both plain and numeric-prefixed by GitHub.
+          owner='^([0-9]+\+)?eyadmkv@users\.noreply\.github\.com$'
+          foreign=$(git log --no-merges --format='%ae%n%ce' "$range" | sort -u | grep -vE "$owner" || true)
           if [ -n "$foreign" ]; then
             echo "These commits carry an identity that is not the repository owner's:"
             echo "$foreign"
             exit 1
           fi
-          if git log --format=%B | grep -in 'co-authored-by:'; then
+          if git log --no-merges --format=%B "$range" | grep -in 'co-authored-by:'; then
             echo "A commit carries a co-author trailer."
             exit 1
           fi
+          echo "Every commit in $range is authored and committed by the repository owner."
       - name: Assemble
         run: ./gradlew :assembleDebug --no-daemon
+      - name: Android lint
+        run: |
+          set +e
+          ./gradlew :lintDebug --no-daemon
+          status=$?
+          for report in build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt build/reports/lint-results-debug.txt; do
+            if [ -f "$report" ]; then
+              echo "----- $report"
+              cat "$report"
+            fi
+          done
+          exit $status
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: |
+            build/reports/lint-results-debug.html
+            build/reports/lint-results-debug.txt
+            build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
       - name: Unit tests
         run: ./gradlew :testDebugUnitTest --no-daemon
       - name: Upload test report

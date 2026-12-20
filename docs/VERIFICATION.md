@@ -109,11 +109,11 @@ All five workflows on the head at the time of writing:
 
 Earlier runs that failed, and what fixed them:
 
-- `previews` on `2ba6be0` died resolving Roborazzi: Maven Central answered 429. Fixed with a
-  dependency cache and Gradle's repository retries.
-- `previews` on `c03bebf` and `fe3805a` died on `ffmpeg: command not found`, then on a missing frame
-  directory because Gradle had restored the test task from its build cache. Fixed by installing
-  ffmpeg in the job and running the render pass with `--no-build-cache --rerun-tasks`.
+- `previews` died twice early on. First while resolving Roborazzi, when Maven Central answered 429:
+  fixed with a dependency cache and Gradle's repository retries. Then on `ffmpeg: command not found`,
+  and after that on a missing frame directory because Gradle had restored the test task from its
+  build cache: fixed by installing ffmpeg in the job and running the render pass with
+  `--no-build-cache --rerun-tasks`.
 
 ## Not verified
 
