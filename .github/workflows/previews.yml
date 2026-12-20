@@ -15,16 +15,25 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      # A warm dependency cache is the difference between one request to Maven Central
+      # and a hundred, and Maven Central answers a hundred with 429.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/jars-9
+          key: gradle-deps-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-deps-${{ runner.os }}-
       - name: Render stills and clips
         run: bash scripts/render-previews.sh
+      # Only on success: a failed run should look failed, not half-populated.
       - name: Upload stills
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: preview-stills
           path: build/renders/stills/
       - name: Upload clips
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: preview-clips
