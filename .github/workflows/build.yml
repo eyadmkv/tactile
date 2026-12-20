@@ -34,20 +34,34 @@ jobs:
           else
             range="HEAD"
           fi
-          echo "Checking $range"
-          # The owner's address appears both plain and numeric-prefixed by GitHub.
-          owner='^([0-9]+\+)?eyadmkv@users\.noreply\.github\.com$'
-          foreign=$(git log --no-merges --format='%ae%n%ce' "$range" | sort -u | grep -vE "$owner" || true)
-          if [ -n "$foreign" ]; then
-            echo "These commits carry an identity that is not the repository owner's:"
-            echo "$foreign"
-            exit 1
+          echo "Checking $range on a $EVENT"
+          if [ "$EVENT" = "pull_request" ]; then
+            # A pull request is someone else's work, and their own name and address are exactly
+            # what it should carry. Only machines are rejected here.
+            automation='(\[bot\]|noreply@github\.com>|assistant|agent|claude|copilot|chatgpt|openai|anthropic)'
+            machines=$(git log --no-merges --format='%an <%ae>%n%cn <%ce>' "$range" | sort -u | grep -Ei "$automation" || true)
+            if [ -n "$machines" ]; then
+              echo "These commits name an automated identity:"
+              echo "$machines"
+              echo "Every commit in a pull request must be authored by a person."
+              exit 1
+            fi
+            echo "Every commit in $range is authored by a person."
+          else
+            # On the default branch the repository promises one author.
+            owner='^([0-9]+\+)?eyadmkv@users\.noreply\.github\.com$'
+            foreign=$(git log --no-merges --format='%ae%n%ce' "$range" | sort -u | grep -vE "$owner" || true)
+            if [ -n "$foreign" ]; then
+              echo "These commits carry an identity that is not the repository owner's:"
+              echo "$foreign"
+              exit 1
+            fi
+            if git log --no-merges --format=%B "$range" | grep -in 'co-authored-by:'; then
+              echo "A commit carries a co-author trailer."
+              exit 1
+            fi
+            echo "Every commit in $range is authored and committed by the repository owner."
           fi
-          if git log --no-merges --format=%B "$range" | grep -in 'co-authored-by:'; then
-            echo "A commit carries a co-author trailer."
-            exit 1
-          fi
-          echo "Every commit in $range is authored and committed by the repository owner."
       - name: Assemble
         if: always()
         run: ./gradlew :assembleDebug --no-daemon

@@ -76,12 +76,15 @@ either will be sent back.
 
 ## Commits
 
-Every commit is authored and committed by you: your own name and your GitHub address, on both the
-author and the committer line, with no co-author trailer.
+Commits on `main` are authored and committed by the maintainer: his name and his GitHub address, on
+both the author and the committer line, with no co-author trailer. That is the record this
+repository keeps of how it was written.
 
-The `build` workflow checks the commits a push or a pull request adds, skipping merge commits, since
-a merge commit is created by GitHub rather than by a person. It accepts the address both as GitHub
-writes it in your profile and in the numeric-prefixed form GitHub uses for some commits.
+Your pull request commits are yours. Use your own name and your own address. The `build` workflow
+checks a pull request's own commits for automated identities only, so a bot account, the
+`github-actions` and `dependabot` forms, a bare `noreply@github.com` author, or an author naming an
+assistant or an agent fails, and a person does not. Merge commits are skipped in both cases, since a
+merge commit is created by GitHub rather than by a person.
 
 Set the template once so the reminder is in front of you:
 

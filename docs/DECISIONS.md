@@ -94,16 +94,22 @@ job used to look half-populated.
 
 ## Contributor identity checks
 
-Every commit in this repository carries the maintainer's identity, on the author and the committer
-line, with no co-author trailer. The build workflow checks that on every commit a push or a pull
-request adds.
+Commits on `main` carry the maintainer's identity, on the author and the committer line, with no
+co-author trailer. That is a promise the repository makes about how it was written, and the build
+workflow checks it on every commit a push adds.
 
-The first version of the check also rejected normal outside pull requests: it judged the synthetic
-merge commit GitHub creates for a pull request, and it accepted only one of the two forms of the
-noreply address. It is repaired rather than removed. Merge commits are skipped, both the plain and
-the numeric-prefixed address are accepted, and the range is the commits a push adds or the pull
-request's own commits. `build.yml` is the only gate; the duplicate that used to run in `demo.yml` is
-gone.
+Pull request commits are judged differently, and the difference is the point. Requiring the
+maintainer's address of a contributor would fail CI on a check they cannot satisfy, while
+CONTRIBUTING asks them to use their own name, which is the opposite of a repository that invites
+contributions. So a pull request's own commits are checked for automated identities only: bot
+accounts, the `github-actions` and `dependabot` forms, a bare `noreply@github.com` author, and any
+author naming an assistant or an agent. A person passes; a machine does not.
+
+The first version of the check was strict everywhere and also rejected normal pull requests for a
+second reason: it judged the synthetic merge commit GitHub creates for a pull request, and it
+accepted only one of the two forms of the noreply address. Merge commits are skipped now, both
+forms are accepted, and the range is the commits a push adds or the pull request's own commits.
+`build.yml` is the only gate; the duplicate that used to run in `demo.yml` is gone.
 
 ## Documentation site
 
