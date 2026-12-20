@@ -1,0 +1,92 @@
+package com.eyadmkv.tactile.demo
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.eyadmkv.tactile.TactileSpring
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.math.max
+
+/**
+ * Drives real Compose animations with Tactile's specs on a device.
+ *
+ * The JVM tests can check the numbers a spring reports. Only a running animation proves that the
+ * spec those numbers produce actually moves a value to its target and stops there.
+ */
+@RunWith(AndroidJUnit4::class)
+class SpringMotionTest {
+
+    @get:Rule
+    val rule = createComposeRule()
+
+    private val target = 400f
+
+    @Test
+    fun snappyArrivesAtTheTargetAndStaysThere() {
+        val trace = runSpring(TactileSpring.Snappy)
+
+        assertEquals(target, trace.last, 1f)
+        assertTrue("the spring never moved", trace.peak > 1f)
+    }
+
+    @Test
+    fun bouncyOvershootsAndSmoothDoesNot() {
+        val bouncy = runSpring(TactileSpring.Bouncy)
+        val smooth = runSpring(TactileSpring.Smooth)
+
+        assertTrue(
+            "Bouncy peaked at ${bouncy.peak}, which is not past the target $target",
+            bouncy.peak > target + 1f,
+        )
+        assertTrue(
+            "Smooth peaked at ${smooth.peak}, which is past the target $target",
+            smooth.peak <= target + 1f,
+        )
+    }
+
+    @Test
+    fun everyPresetSettlesOnTheTarget() {
+        listOf(
+            TactileSpring.Smooth,
+            TactileSpring.Snappy,
+            TactileSpring.Bouncy,
+            TactileSpring.Soft,
+            TactileSpring.Elastic,
+            TactileSpring.Interactive,
+        ).forEach { spring ->
+            val trace = runSpring(spring)
+            assertEquals(
+                "response ${spring.response}, damping ${spring.dampingRatio}",
+                target,
+                trace.last,
+                1f,
+            )
+        }
+    }
+
+    private class Trace(val last: Float, val peak: Float)
+
+    private fun runSpring(spring: TactileSpring): Trace {
+        var last = 0f
+        var peak = 0f
+        rule.mainClock.autoAdvance = false
+        rule.setContent {
+            val offset = remember { Animatable(0f) }
+            last = offset.value
+            peak = max(peak, offset.value)
+            LaunchedEffect(Unit) {
+                offset.animateTo(target, spring.spec())
+            }
+        }
+        // Two seconds at 60Hz is longer than any preset here takes to settle.
+        repeat(120) { rule.mainClock.advanceTimeBy(16) }
+        rule.waitForIdle()
+        return Trace(last = last, peak = peak)
+    }
+}
