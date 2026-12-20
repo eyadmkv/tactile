@@ -1,6 +1,6 @@
 # Environment
 
-Measured on the machine this was built on, 2026-12-20.
+Measured on the build machine, 2026-12-20.
 
 | Fact | Value |
 | --- | --- |

@@ -2,9 +2,9 @@
 
 ## Package name
 
-`com.eyadmkv.tactile`, not `dev.eyadmkv.tactile` from the execution plan. Every other app in this
-account uses `com.eyadmkv.*` and the Maven group is `com.github.eyadmkv`, so a third namespace would
-be the odd one out. Confirmed with Eyad.
+`com.eyadmkv.tactile`, not `dev.eyadmkv.tactile`. Every other app in this account uses
+`com.eyadmkv.*` and the Maven group is `com.github.eyadmkv`, so a third namespace would be the odd
+one out.
 
 ## Repository name
 
@@ -21,8 +21,8 @@ artifacts, which require compileSdk 37.1 and AGP 9.1 or newer.
 
 ## Spring preset names
 
-The plan lists `Smooth, Snappy, Bouncy, Interactive` plus `Soft, Elastic`. An earlier draft called
-the no-overshoot preset `Gentle`. `Smooth` is Apple's own name for it, so that is the one that
+The presets are `Smooth`, `Snappy`, `Bouncy`, `Interactive`, `Soft` and `Elastic`. An earlier draft
+called the no-overshoot preset `Gentle`; `Smooth` is Apple's own name for it, so that is the one that
 shipped, and `Gentle` does not exist.
 
 ## Modifiers on Modifier.Node
@@ -85,6 +85,6 @@ job used to look half-populated.
 
 ## Deferred
 
-- `TactileSheet`: v0.2 by the plan's default. Not started.
+- `TactileSheet`: planned for v0.2. Not started.
 - Dokka API reference, binary-compatibility baseline, detekt/ktlint: not started.
 - The docs site: not started.

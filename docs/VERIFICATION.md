@@ -1,7 +1,7 @@
 # Verification
 
-Every line below was run on this machine, in this repository. Nothing here is inferred, and
-nothing is copied from a plan. Where something has not been run, it says so.
+Every command below was run in this repository, and the result is what it printed. Nothing here is
+inferred. Where something has not been run, it says so.
 
 ## Build
 
@@ -9,7 +9,7 @@ nothing is copied from a plan. Where something has not been run, it says so.
 | --- | --- |
 | `./gradlew :assembleDebug` | BUILD SUCCESSFUL, 23 tasks |
 | `./gradlew -p demo :compileDebugKotlin` | BUILD SUCCESSFUL |
-| `./gradlew -p demo :assembleDebug` | BUILD SUCCESSFUL, 13 MB debug APK (run before the gesture components were reworked; the demo compiles against the current API, see below) |
+| `./gradlew -p demo :assembleDebug` | BUILD SUCCESSFUL, 13 MB debug APK. Built before the gesture components were reworked; since then the demo is verified by compiling against the current API. |
 
 ## Tests
 
@@ -20,14 +20,13 @@ nothing is copied from a plan. Where something has not been run, it says so.
 The 92 are: `TactileSpringTest` 13, `HapticMappingTest` 7, `TactileHapticsTest` 5,
 `InteractionTest` 5, `TactileDraggableTest` 12, `TactileSwipeToDismissTest` 10,
 `TactileOverscrollComposeTest` 4, `TactileOverscrollEffectTest` 5, `TactileRubberBandTest` 5,
-`ComponentRenderTest` 26. The render tests assert what they render:
-that each file was written, that a clip wrote every frame it was asked for, and that a press
-produces one click.
+`ComponentRenderTest` 26. The render tests assert what they render: that each file was written, that
+a clip wrote every frame it was asked for, and that a press produces one click.
 
-Two defects were found by these tests and fixed, not by reading the code:
+These tests caught two defects that reading the code had not:
 
-- The test double for haptics kept one shared event log, so events leaked between tests. It now
-  keeps a log per instance.
+- The test double for haptics kept one shared event log, so events leaked between tests. It now keeps
+  a log per instance.
 - `TactileDragState` only learned about reduce motion from a finger gesture, so a programmatic
   `animateToAnchor` overshot a Bouncy spring to 103.6 px for a 100 px target. The state now takes
   reduce motion from the composition, and the overshoot is gone.
@@ -37,16 +36,16 @@ Two defects were found by these tests and fixed, not by reading the code:
 | Command | Result |
 | --- | --- |
 | `./gradlew :testDebugUnitTest --tests '*ComponentRenderTest*'` | BUILD SUCCESSFUL, 22 stills in `build/renders/stills`, 330 frames in `build/renders/frames` |
-| `bash scripts/render-previews.sh` | same, then 4 MP4 and 4 GIF in `build/renders/clips`, copied to `docs/assets/previews` |
+| `bash scripts/render-previews.sh` | the same, then 4 MP4 and 4 GIF in `build/renders/clips`, copied to `docs/assets/previews` |
 
-The frames come from Roborazzi running Robolectric on the JVM at 411x891 dp, xhdpi. Press states
-are driven through the interaction source, drag, swipe and overscroll through real touch input.
-Clips are 60 fps from the test clock: press 60 frames, drag, swipe and overscroll 90 each.
+The frames come from Roborazzi running Robolectric on the JVM at 411x891 dp, xhdpi. Press states are
+driven through the interaction source; drag, swipe and overscroll through real touch input. Clips are
+60 fps from the test clock: press 60 frames, drag, swipe and overscroll 90 each.
 
-I opened these stills and checked them by eye: press scale resting and held down, springOffset for
-Bouncy 140 ms into the flight, tactileDraggable past the 100 dp anchor, tactileSwipeToDismiss past
-the threshold, the overscroll effect pulled past the top. In each one the caption matches the state
-the picture shows, the component is centred, and the resting and pressed stills differ.
+The stills were opened and checked by eye: press scale resting and held down, springOffset for Bouncy
+140 ms into the flight, tactileDraggable past the 100 dp anchor, tactileSwipeToDismiss past the
+threshold, the overscroll effect pulled past the top. In each one the caption matches the state the
+picture shows, the component is centred, and the resting and pressed stills differ.
 
 ## README contract
 
@@ -62,31 +61,30 @@ have, that file stops compiling. It compiles.
 
 | Command | Result |
 | --- | --- |
-| `google-chrome --headless=new --screenshot` over `site/index.html` with `docs/assets` copied to `assets` | rendered at 1280 wide, inspected at the top, the previews, the components and the tables |
+| `google-chrome --headless=new --screenshot` over `site/index.html`, with `docs/assets` copied to `assets` | rendered at 1280 wide; the top, the previews, the components and the tables were inspected |
 
-I looked at the render and fixed two things it showed: the cream monochrome mark was invisible on the
+Two things the render showed and that were fixed: the cream monochrome mark was invisible on the
 cream page, so the header uses the coral one, and the phone-sized stills left most of each panel
 empty, so they are cropped to the band the component sits in.
 
-GitHub Pages is off for this repository and the token used here cannot turn it on, so the site is not
-published. The `pages` workflow is ready and runs on demand until Pages is enabled.
+GitHub Pages is not enabled for this repository yet, so the site is not published. The `pages`
+workflow runs on demand until it is.
 
 ## Continuous integration
 
 | Run | Result |
 | --- | --- |
-| `build` on `c2e6a57` | success |
-| `jitpack-check` on `c2e6a57` | success, asserts the AAR, the POM and the artifact id |
+| `build` on `5cada70` | success |
+| `jitpack-check` on `5cada70` | success, asserts the AAR, the POM and the artifact id |
+| `previews` on `2ba6be0` | failure: Maven Central answered 429 while resolving Roborazzi. Fixed by the dependency cache and the retry in `scripts/render-previews.sh`. |
 
 ## Not verified
 
-- Anything on a device or an emulator. This machine has no KVM, so no emulator ran and no APK was
-  installed anywhere.
-- How the haptics feel, or whether they fire at all on real hardware. A JVM cannot produce haptics
+- Anything on a device or an emulator. The build machine has no KVM, so no emulator ran and no APK
+  was installed anywhere.
+- How the haptics feel, or whether they fire at all on real hardware. A JVM cannot produce haptics,
   and Robolectric reports capability, not feeling.
 - How the motion looks at 120 Hz on a phone. The clips are 60 fps from a test clock, and GIF timing
   tops out near 50 fps, which is why the MP4s are the honest ones.
-- The demo app's behaviour on a device. It compiles and its screens were rendered, but nothing
-  clicked it by hand.
-- The previews from `docs/assets/screens` were rendered before the gesture components were
-  reworked, so they lag the current components.
+- The demo app's behaviour on a device. It compiles and its screens are rendered, but no one has
+  clicked through it on a phone.

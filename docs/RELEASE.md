@@ -1,8 +1,7 @@
 # Release checklist
 
-Nothing here happens without Eyad saying go. The repository is public and the code is pushed, but
-there is no tag and no release yet, and the JitPack badge on the README is red until there is one.
-That is expected, not a fault.
+No tag and no release exist yet. The JitPack badge on the README is red until the first tag, which is
+expected, not a fault.
 
 ## Before tagging
 
