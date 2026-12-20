@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactile — springs, haptics and gestures for Jetpack Compose</title>
+<meta name="description" content="Apple-calibrated springs, semantic haptics and tactile gesture modifiers for Jetpack Compose. One dependency, no Material.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <img src="assets/mark-mono.svg" alt="" width="26" height="26">
+    <span>Tactile</span>
+  </a>
+  <nav>
+    <a href="#previews">Previews</a>
+    <a href="#components">Components</a>
+    <a href="#motion">Motion</a>
+    <a href="#haptics">Haptics</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/eyadmkv/tactile">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="hero-mark" src="assets/mark.svg" alt="Tactile" width="72" height="72">
+    <h1>Motion that feels native.</h1>
+    <p class="lede">Apple-calibrated springs, semantic haptics and tactile gestures for Jetpack Compose. One dependency, no Material, minSdk 24.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install</a>
+      <a class="button ghost" href="https://github.com/eyadmkv/tactile">Source</a>
+    </div>
+    <p class="status">Pre-1.0. The API may change between minor versions. Haptics have not been verified on every device.</p>
+  </section>
+
+  <section id="previews">
+    <h2>Previews</h2>
+    <p class="note">Rendered from the components in the repository on the JVM. They show layout and the shape of the motion, not how it feels, and nothing at all about haptics.</p>
+    <div class="grid">
+      <figure>
+        <img src="assets/previews/clips/press.gif" alt="A card pressed and released">
+        <figcaption><b>Press</b> — scale on a Snappy spring, one light impact</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/previews/clips/drag.gif" alt="A card dragged down and settling on an anchor">
+        <figcaption><b>Drag</b> — a tick per anchor crossed, velocity projected on release</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/previews/clips/swipe.gif" alt="A row swiped past the threshold and dismissed">
+        <figcaption><b>Swipe</b> — a tick at the threshold, the caller's haptic on dismiss</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/previews/clips/overscroll.gif" alt="A list pulled past the top and springing back">
+        <figcaption><b>Overscroll</b> — a rubber band instead of a glow</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <pre><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}</code></pre>
+    <pre><code>// build.gradle.kts
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}</code></pre>
+    <p class="note">Requires minSdk 24 and Jetpack Compose (foundation, ui, animation). No Material, no other transitive dependencies.</p>
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+
+    <article>
+      <h3>tactileClickable</h3>
+      <p>A click with a press scale and one haptic, built on the platform <code>clickable</code> so semantics, focus, keyboard and TalkBack activation stay intact.</p>
+      <pre><code>Modifier.tactileClickable(
+    onClick = { open(item) },
+    onClickLabel = "Open item",
+    role = Role.Button,
+    pressScale = 0.96f,                 // null disables the scale
+    spring = TactileSpring.Snappy,
+    haptic = TactileHaptic.ImpactLight, // null disables the haptic
+)</code></pre>
+      <img class="still" src="assets/previews/stills/clickable-02-pressed.png" alt="A card held down, scaled to 0.9">
+    </article>
+
+    <article>
+      <h3>pressScale</h3>
+      <p>Scales on press and handles nothing else, so it pairs with your own click handling.</p>
+      <pre><code>val source = remember { MutableInteractionSource() }
+
+Box(
+    Modifier
+        .pressScale(interactionSource = source, pressedScale = 0.96f)
+        .clickable(interactionSource = source, indication = null) { open() },
+)</code></pre>
+      <img class="still" src="assets/previews/stills/press-scale-02-pressed.png" alt="A card held down at 0.9 scale">
+    </article>
+
+    <article>
+      <h3>springOffset</h3>
+      <p>Springs a target offset and carries velocity across retargets. The offset is applied while drawing, so moving does not recompose the content.</p>
+      <pre><code>Modifier.springOffset(
+    targetOffset = offset,
+    spring = TactileSpring.Bouncy,
+)</code></pre>
+      <img class="still" src="assets/previews/stills/spring-bouncy-midflight.png" alt="A dot travelling towards its target on a Bouncy spring">
+    </article>
+
+    <article>
+      <h3>tactileDraggable</h3>
+      <p>Drags between anchors with a rubber band past the ends, plays a Tick for each anchor crossed, and settles on the anchor the release velocity points at.</p>
+      <pre><code>Modifier.tactileDraggable(
+    state = rememberTactileDragState(anchors = listOf(0.dp, 120.dp)),
+    spring = TactileSpring.Interactive,
+)</code></pre>
+      <img class="still" src="assets/previews/stills/draggable-03-past-anchor.png" alt="A card dragged past an anchor">
+    </article>
+
+    <article>
+      <h3>tactileSwipeToDismiss</h3>
+      <p>Dismisses on travel past the threshold or on a release faster than 700 dp/s, and exposes a "Dismiss" accessibility action so TalkBack users never need the gesture.</p>
+      <pre><code>Modifier.tactileSwipeToDismiss(
+    state = rememberTactileSwipeState(),
+    onDismiss = { archive(it) },
+    threshold = 0.4f,   // 40% of the width, or enough velocity
+)</code></pre>
+      <img class="still" src="assets/previews/stills/swipe-02-past-threshold.png" alt="A row swiped past the threshold">
+    </article>
+
+    <article>
+      <h3>Overscroll</h3>
+      <p>A real <code>OverscrollEffect</code>, handed to the container. Use it for one list, or for every scroll container on a screen.</p>
+      <pre><code>LazyColumn(
+    overscrollEffect = rememberTactileOverscrollEffect(),
+    state = listState,
+) { /* items */ }
+
+// or
+ProvideTactileOverscroll { App() }</code></pre>
+      <img class="still" src="assets/previews/stills/overscroll-02-pulled.png" alt="A list pulled past its top edge">
+    </article>
+  </section>
+
+  <section id="motion">
+    <h2>Motion</h2>
+    <p>Stiffness is (2π / response)², damping ratio is the preset's ζ. Soft and Elastic are Tactile's own additions, not Apple presets.</p>
+    <table>
+      <thead>
+        <tr><th>Preset</th><th>Response</th><th>Damping ratio</th><th>Stiffness</th><th>Feel</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Smooth</td><td>0.50 s</td><td>1.00</td><td>157.9</td><td>No overshoot, general transitions</td></tr>
+        <tr><td>Snappy</td><td>0.50 s</td><td>0.85</td><td>157.9</td><td>Fast, controlled, tiny overshoot</td></tr>
+        <tr><td>Bouncy</td><td>0.50 s</td><td>0.70</td><td>157.9</td><td>Noticeable overshoot</td></tr>
+        <tr><td>Interactive</td><td>0.15 s</td><td>0.85</td><td>1754.6</td><td>Tracks a finger</td></tr>
+        <tr><td>Soft</td><td>0.80 s</td><td>1.00</td><td>61.7</td><td>Gentle, restrained</td></tr>
+        <tr><td>Elastic</td><td>0.55 s</td><td>0.45</td><td>130.5</td><td>Exaggerated overshoot</td></tr>
+      </tbody>
+    </table>
+    <pre><code>val a = TactileSpring.of(response = 0.35f, damping = 0.8f)   // SwiftUI style
+val b = TactileSpring.from(duration = 0.5f, bounce = 0.3f)   // iOS 17 style
+
+val scale by animateFloatAsState(
+    targetValue = if (pressed) 0.94f else 1f,
+    animationSpec = TactileSpring.Bouncy.spec(),
+    label = "scale",
+)</code></pre>
+    <p class="note">Tactile matches Apple's parameters, not Apple's solver. Compose stops an animation at a visibility threshold, so settling time will not be identical to SwiftUI or UIKit. Tactile does not claim identical motion.</p>
+  </section>
+
+  <section id="haptics">
+    <h2>Haptics</h2>
+    <p>One API for the six things an interaction actually means, on top of <code>View.performHapticFeedback</code>. No VIBRATE permission, the system haptics setting is honored, and every event has a documented fallback chain.</p>
+    <pre><code>val haptics = rememberTactileHaptics()
+
+haptics.perform(TactileHaptic.Selection)
+haptics.perform(TactileHaptic.ImpactMedium)
+haptics.perform(TactileHaptic.Success)</code></pre>
+    <table>
+      <thead><tr><th>Event</th><th>Intended use</th></tr></thead>
+      <tbody>
+        <tr><td>Selection</td><td>Selecting or changing an item</td></tr>
+        <tr><td>Tick</td><td>Crossing a small threshold</td></tr>
+        <tr><td>ImpactLight / ImpactMedium / ImpactHeavy</td><td>Pressing, snapping, landing</td></tr>
+        <tr><td>Success</td><td>Successful completion</td></tr>
+        <tr><td>Warning</td><td>Warning state</td></tr>
+        <tr><td>Error</td><td>Invalid interaction</td></tr>
+      </tbody>
+    </table>
+    <pre><code>CompositionLocalProvider(
+    LocalTactileHapticsConfig provides TactileHapticsConfig(enabled = userPrefersHaptics),
+) { App() }</code></pre>
+    <p class="note">Haptics are never required to understand an interaction. Device variance is real: results from real devices are collected in <a href="https://github.com/eyadmkv/tactile/blob/main/docs/DEVICE_RESULTS.md">docs/DEVICE_RESULTS.md</a>.</p>
+  </section>
+
+  <section id="accessibility">
+    <h2>Accessibility</h2>
+    <ul>
+      <li><b>Reduce motion.</b> When the system animator duration scale is 0, springs degrade to a short tween with no overshoot. Override with <code>LocalTactileMotion</code>.</li>
+      <li><b>Semantics preserved.</b> Role, label, enabled state and click action survive. Gesture modifiers provide custom accessibility actions.</li>
+      <li><b>Haptics are optional.</b> Disable globally, per call, or through the system setting.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Apache License 2.0. Not affiliated with or endorsed by Apple or Google.</p>
+  <p><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a> · <a href="https://eyadmkv.vercel.app">eyadmkv</a></p>
+</footer>
+
+</body>
+</html>

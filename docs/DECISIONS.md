@@ -21,22 +21,70 @@ artifacts, which require compileSdk 37.1 and AGP 9.1 or newer.
 
 ## Spring preset names
 
-The plan lists `Smooth, Snappy, Bouncy, Interactive` plus `Soft, Elastic`. An earlier draft of mine
-called the no-overshoot preset `Gentle`. `Smooth` is Apple's own name for it, so that is the one that
+The plan lists `Smooth, Snappy, Bouncy, Interactive` plus `Soft, Elastic`. An earlier draft called
+the no-overshoot preset `Gentle`. `Smooth` is Apple's own name for it, so that is the one that
 shipped, and `Gentle` does not exist.
 
-## Implementation of the modifiers
+## Modifiers on Modifier.Node
 
-`pressScale`, `tactileClickable`, `springOffset` and `tactileSwipeToDismiss` are built with
-`Modifier.composed` and write their animated values inside `graphicsLayer` blocks, so a press or a
-drag does not recompose the content. The plan asked for `Modifier.Node` elements with
-`inspectableProperties`. That port is not done: `composed` was the smaller correct step on a 1 vCPU
-box, and the observable behaviour is the same. It is the first thing to change if this library grows.
+Every modifier is a `Modifier.Node` with a `ModifierNodeElement`: `pressScale`, `springOffset`,
+`tactileDraggable`, `tactileSwipeToDismiss`. Animated values are written inside `graphicsLayer` and
+draw blocks, so a press or a drag does not recompose the content, and the elements implement
+`equals`, `hashCode` and `inspectableProperties` so the layout inspector shows them and Compose can
+skip rebuilding them.
+
+`tactileClickable` delegates to the platform `clickable`, which is already a node, and adds the
+press scale and the haptic on top.
+
+## Gesture semantics
+
+- **Swipe to dismiss** is horizontal, dismisses towards the end only, and fires on travel past
+  `threshold` or on a release faster than 700 dp/s. It plays a Tick when the threshold is crossed
+  and the caller's `haptic` on dismiss. The accessibility action label is a parameter that defaults
+  to "Dismiss".
+- **Draggable** takes anchors that must be strictly ascending, starts on anchor 0, projects the
+  release velocity onto the anchors to pick one, and plays a Tick for each anchor the finger crosses.
+  Ticks fire during the finger drag only, never during the settle animation.
+- **Overscroll** is a real `OverscrollEffect` built on `LocalOverscrollFactory`. It ships as
+  `rememberTactileOverscrollEffect()` for a single container and `ProvideTactileOverscroll { }` for
+  everything inside a screen. `Modifier.tactileOverscroll` was dropped: the effect is handed to the
+  container through its `overscrollEffect` parameter, and passing it through `Modifier.overscroll` as
+  well would attach it twice.
+
+## Reduce motion
+
+Resolution lives in the motion layer, not in `TactileSpring.spec()`, which is not composable and
+cannot read a composition local. `motionAwareFloatSpec(spring, reduceMotion)` returns a short tween
+with no overshoot when reduce motion is on, and the states read `LocalTactileMotion` so a programmatic
+animation respects the setting as well as a gesture. A test caught this: a programmatic
+`animateToAnchor` used to overshoot a Bouncy spring to 103.6 px for a 100 px target.
+
+## Test doubles
+
+`TactileHaptics` is an open class with an open `perform`, so a test can record what a component asked
+to play without a device. The first version of the test double shared one event log between
+instances, which let events leak between tests and made a passing suite lie. It now keeps a log per
+instance.
+
+## Previews
+
+Rendering runs on the JVM: Robolectric in native graphics mode with Roborazzi capturing the frames,
+no emulator involved. Roborazzi is a plain test dependency, not the Gradle plugin, because the plugin
+has to match the Android plugin version and this project is on AGP 9.5.
+
+Each still is one test with a fixed caption, so the words on the picture cannot drift from what the
+picture shows. Press states are driven through the interaction source rather than a finger, which
+makes them repeatable frame for frame; drag, swipe and overscroll use real touch input.
+
+## Continuous integration
+
+GitHub Actions on a public repository, free tier only. The previews job caches the Gradle dependency
+cache keyed on the build files, retries a repository request before failing, and uploads artifacts
+only when the render step succeeds, because Maven Central answers a cold runner with 429 and a failed
+job used to look half-populated.
 
 ## Deferred
 
 - `TactileSheet`: v0.2 by the plan's default. Not started.
-- `tactileDraggable` with anchors and threshold ticks: not started.
-- `tactileOverscroll`: not started. It has to be a real `OverscrollEffect`; that is more than a
-  modifier.
-- Demo app, preview clips, site, Dokka, binary-compatibility baseline, detekt/ktlint: not started.
+- Dokka API reference, binary-compatibility baseline, detekt/ktlint: not started.
+- The docs site: not started.

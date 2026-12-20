@@ -18,6 +18,18 @@ Tactile adds:
 
 This is a focused interaction toolkit. It is not a widget set; see Non-goals.
 
+## Previews
+
+Rendered from the components in this repository on the JVM, so they show layout and the shape of the motion, not how it feels.
+
+| Press | Drag |
+| --- | --- |
+| ![Press and release](docs/assets/previews/clips/press.gif) | ![Drag and settle](docs/assets/previews/clips/drag.gif) |
+| **Swipe to dismiss** | **Overscroll** |
+| ![Swipe past the threshold](docs/assets/previews/clips/swipe.gif) | ![Pull past the top](docs/assets/previews/clips/overscroll.gif) |
+
+Still frames of every state live in `docs/assets/previews/stills`. Regenerate both with `bash scripts/render-previews.sh`.
+
 ## Installation
 
 1. Add JitPack to `settings.gradle.kts`:
@@ -235,16 +247,26 @@ Modifier.tactileSwipeToDismiss(
 
 Exposes a custom accessibility action ("Dismiss"), so TalkBack users never need the gesture.
 
-### tactileOverscroll
+### Overscroll
+
+An iOS rubber band: content moves past the edge with growing resistance and springs back. The effect is a real `OverscrollEffect`, so it is handed to the container rather than applied as a modifier.
 
 ```kotlin
+// One container:
 LazyColumn(
-    modifier = Modifier.tactileOverscroll(),
+    overscrollEffect = rememberTactileOverscrollEffect(),
     state = listState,
 ) { /* items */ }
 ```
 
-An iOS rubber band: content moves past the edge with growing resistance and springs back. It is built on nested scroll rather than the experimental `OverscrollEffect`, because an effect has to be handed to the scroll container when it is created and a modifier cannot do that for a `LazyColumn`. See docs/DECISIONS.md.
+```kotlin
+// Or every scroll container inside a screen:
+ProvideTactileOverscroll {
+    App()
+}
+```
+
+Passing it to the container is the whole contract: the container feeds it scroll and fling events and renders it. `Modifier.overscroll` is only for a component you build yourself on `scrollable`, because applying it to `LazyColumn` would attach the effect twice. See docs/DECISIONS.md.
 
 ## Performance
 
