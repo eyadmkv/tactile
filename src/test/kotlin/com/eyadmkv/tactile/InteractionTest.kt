@@ -114,7 +114,7 @@ class InteractionTest {
                 Modifier
                     .size(200.dp)
                     .testTag("row")
-                    .tactileSwipeToDismiss(onDismiss = { dismissed++ }),
+                    .tactileSwipeToDismiss(state = rememberTactileSwipeState(), onDismiss = { dismissed++ }),
             )
         }
 

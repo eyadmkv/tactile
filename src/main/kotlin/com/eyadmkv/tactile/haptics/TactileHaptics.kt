@@ -34,7 +34,7 @@ public data class TactileHapticsConfig(
  * Use [rememberTactileHaptics] to build one, or provide your own through [LocalTactileHaptics],
  * for example to route events through a custom [HapticSink].
  */
-public class TactileHaptics internal constructor(
+public open class TactileHaptics internal constructor(
     private val sink: HapticSink,
     public val config: TactileHapticsConfig,
 ) {
@@ -49,7 +49,7 @@ public class TactileHaptics internal constructor(
      * or the device declined the effect. Callers must never depend on haptics alone to convey
      * anything.
      */
-    public fun perform(type: TactileHaptic): Boolean {
+    public open fun perform(type: TactileHaptic): Boolean {
         if (!config.enabled) return false
         return sink.perform(type)
     }
