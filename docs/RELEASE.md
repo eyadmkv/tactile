@@ -16,7 +16,7 @@ expected, not a fault.
 ## Repository settings that are not in the tree
 
 - Social preview: upload `docs/assets/social-preview.png` in Settings, Social preview. GitHub has no API for it, so it is a one-time click.
-- GitHub Pages: set Settings, Pages, Source to GitHub Actions before expecting the site to publish.
+- GitHub Pages is configured for GitHub Actions; the `pages` workflow deploys the site on pushes to `main`.
 
 ## Tagging
 
