@@ -2,8 +2,9 @@ package com.eyadmkv.tactile.demo
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -15,39 +16,58 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Renders the demo screens on the JVM and writes them as PNGs, so a person can look at what the
- * library does without an emulator.
+ * Renders every screen on the JVM at the width of a phone, in both themes, and writes the frames as
+ * PNGs.
  *
- * The frames come from the real composables and the real library. What they cannot show is touch
- * feel, haptics, or how the motion looks on a device running at 120Hz.
+ * The frames come from the real composables running the real library. What they cannot show is
+ * touch feel, haptics, or how the motion looks on a device running at 120Hz.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], qualifiers = "w390dp-h844dp-xxhdpi")
 class DemoRenderTest {
 
     @get:Rule
-    val rule = createAndroidComposeRule<MainActivity>()
+    val rule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun rendersEveryScreen() {
-        rule.waitForIdle()
-        capture("01-motion-lab")
-
-        rule.onNodeWithText("Haptics").performClick()
-        rule.waitForIdle()
-        capture("02-haptics-bench")
-
-        rule.onNodeWithText("Gestures").performClick()
-        rule.waitForIdle()
-        capture("03-gestures")
+    fun rendersEveryScreenInBothThemes() {
+        rule.setContent { TactileDemo() }
+        render("screens")
     }
 
-    private fun capture(name: String) {
-        val view = rule.activity.window.decorView
+    /**
+     * The same screens at the same width, in a window tall enough to hold the whole screen, so a
+     * screen that scrolls can be read in one image. The layout at 390dp is unchanged; only the
+     * window is taller.
+     */
+    @Test
+    @Config(sdk = [34], qualifiers = "w390dp-h2200dp-xhdpi")
+    fun rendersEveryScreenFullHeight() {
+        rule.setContent { TactileDemo() }
+        render("screens-full")
+    }
+
+    private fun render(folder: String) {
+        val names = listOf("motion-lab", "haptics-bench", "interactions", "combos", "about")
+        for (dark in listOf(true, false)) {
+            names.forEachIndexed { index, name ->
+                rule.onNodeWithTag("nav-$index").performClick()
+                rule.waitForIdle()
+                capture(folder, "${index + 1}-$name-${if (dark) "dark" else "light"}")
+            }
+            rule.onNodeWithTag("theme").performClick()
+            rule.waitForIdle()
+        }
+    }
+
+    private fun capture(folder: String, name: String) {
+        val activity = rule.activity
+        val view = activity.window.decorView
+        check(view.width > 0 && view.height > 0) { "the view has no size" }
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
-        val out = File("build/renders/$name.png")
+        val out = File("build/renders/$folder/$name.png")
         out.parentFile?.mkdirs()
         FileOutputStream(out).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         println("rendered ${out.absolutePath} ${view.width}x${view.height}")
