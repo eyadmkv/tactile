@@ -136,65 +136,106 @@ internal class CompositionHapticSink(
 
     private fun compositionFor(type: TactileHaptic): VibrationEffect? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
-        val vibrator = ViewHapticSink.vibrator(context) ?: return null
-        return when (type) {
-            TactileHaptic.Success -> compose(vibrator, Primitive.Click to 0.8f, Primitive.Tick to 0.6f)
-            TactileHaptic.Warning -> compose(vibrator, Primitive.Thud to 0.7f, Primitive.Tick to 0.5f)
-            TactileHaptic.Error -> compose(vibrator, Primitive.Thud to 1.0f, Primitive.Thud to 0.8f)
-            else -> null
-        }
+        val pattern = HapticPattern.forEvent(type, Build.VERSION.SDK_INT)
+        if (!pattern.hasCustomEffect) return null
+        return compose(pattern)
     }
 
-    private fun compose(vibrator: Vibrator, vararg steps: Pair<Primitive, Float>): VibrationEffect? {
+    /**
+     * Renders [pattern] with Android's primitives: a step's sharpness chooses the primitive, its
+     * intensity becomes the primitive's scale, and its duration is the gap before the next step.
+     */
+    private fun compose(pattern: HapticPattern): VibrationEffect? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val composition = VibrationEffect.startComposition()
-        steps.forEachIndexed { index, (primitive, scale) ->
-            val delay = if (index == 0) 0 else DELAY_MS
-            when (primitive) {
-                Primitive.Click -> {
-                    if (delay == 0) {
-                        composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, scale)
-                    } else {
-                        composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, scale, delay)
-                    }
-                }
-                Primitive.Tick -> {
-                    if (delay == 0) {
-                        composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale)
-                    } else {
-                        composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale, delay)
-                    }
-                }
-                Primitive.Thud -> {
-                    if (delay == 0) {
-                        composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_THUD, scale)
-                    } else {
-                        composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_THUD, scale, delay)
-                    }
-                }
-            }
+        var offsetMillis = 0
+        pattern.steps.forEach { step ->
+            addPrimitive(
+                composition = composition,
+                primitive = HapticPrimitives.forSharpness(step.sharpness),
+                scale = step.intensity,
+                delayMillis = offsetMillis,
+            )
+            offsetMillis += step.durationMillis
         }
         return composition.compose()
     }
 
-    /**
-     * The primitives this library composes with, named so the call sites read as what they mean and
-     * the constant is chosen in one place.
-     */
-    private enum class Primitive {
-        Click,
-        Tick,
-        Thud;
+    // Each branch passes the platform constant literally: lint cannot check an Int that arrives
+    // through a variable, and a wrong constant here is a silently different feel.
+    private fun addPrimitive(
+        composition: VibrationEffect.Composition,
+        primitive: HapticPrimitives.Primitive,
+        scale: Float,
+        delayMillis: Int,
+    ) {
+        when (primitive) {
+            HapticPrimitives.Primitive.Click ->
+                if (delayMillis == 0) {
+                    composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, scale)
+                } else {
+                    composition.addPrimitive(
+                        VibrationEffect.Composition.PRIMITIVE_CLICK,
+                        scale,
+                        delayMillis,
+                    )
+                }
 
-        fun id(): Int = when (this) {
-            Click -> VibrationEffect.Composition.PRIMITIVE_CLICK
-            Tick -> VibrationEffect.Composition.PRIMITIVE_TICK
-            Thud -> VibrationEffect.Composition.PRIMITIVE_THUD
+            HapticPrimitives.Primitive.Tick ->
+                if (delayMillis == 0) {
+                    composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, scale)
+                } else {
+                    composition.addPrimitive(
+                        VibrationEffect.Composition.PRIMITIVE_TICK,
+                        scale,
+                        delayMillis,
+                    )
+                }
+
+            HapticPrimitives.Primitive.Thud ->
+                if (delayMillis == 0) {
+                    composition.addPrimitive(VibrationEffect.Composition.PRIMITIVE_THUD, scale)
+                } else {
+                    composition.addPrimitive(
+                        VibrationEffect.Composition.PRIMITIVE_THUD,
+                        scale,
+                        delayMillis,
+                    )
+                }
         }
     }
+}
 
-    private companion object {
-        private const val DELAY_MS = 40
+/**
+ * The primitives Tactile composes with, and how a step's sharpness chooses one.
+ *
+ * This lives outside the sink so the choice can be tested on the JVM, where there is no vibrator to
+ * play it on.
+ */
+internal object HapticPrimitives {
+    /** The three primitives Tactile composes with. */
+    internal enum class Primitive {
+        /** Crisp and short: the top of the sharpness range. */
+        Click,
+
+        /** In between: audible as a tick rather than a click or a thud. */
+        Tick,
+
+        /** Dull and round: the bottom of the sharpness range. */
+        Thud,
+    }
+
+    /** At or above this sharpness, a step reads as a click. */
+    internal const val CLICK_SHARPNESS: Float = 0.75f
+
+    /** At or above this sharpness, and below [CLICK_SHARPNESS], a step reads as a tick. */
+    internal const val TICK_SHARPNESS: Float = 0.4f
+
+    /** The primitive a step of [sharpness] is played with. */
+    internal fun forSharpness(sharpness: Float): Primitive = when {
+        sharpness >= CLICK_SHARPNESS -> Primitive.Click
+        sharpness >= TICK_SHARPNESS -> Primitive.Tick
+        else -> Primitive.Thud
     }
 }
 

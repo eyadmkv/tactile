@@ -100,97 +100,22 @@ public interface HapticSink {
 }
 
 /**
- * Maps a [TactileHaptic] onto Android's action-oriented haptic constants.
+ * Reads the constant and the fallback state for a [TactileHaptic] from [HapticPattern].
  *
- * Android's guidance is to use [android.view.HapticFeedbackConstants] through a `View` wherever an
- * action matches, because that path needs no permission, honours the system touch-feedback setting
- * and lets the platform substitute its own fallback. Where Android has no matching constant the
- * closest action is chosen and reported through [HapticCapabilities.eventsUsingFallback].
+ * This is an adapter, not a second table: [HapticPattern.forEvent] is the one description of what an
+ * event plays, and everything that needs only the constant path goes through here.
  */
 internal object HapticMapping {
-    /** API 34 introduced the segment and toggle constants. */
-    internal const val API_SEGMENT_TICKS: Int = 34
-
-    /** API 30 introduced CONFIRM and REJECT. */
-    internal const val API_CONFIRM_REJECT: Int = 30
-
-    /** API 23 introduced CONTEXT_CLICK. */
-    internal const val API_CONTEXT_CLICK: Int = 23
-
-    /**
-     * The constant used for [type] on a device running [apiLevel].
-     *
-     * Every value is a [android.view.HapticFeedbackConstants] member. The choices, and why:
-     *
-     * - Selection and Tick use the segment constants from API 34, and CLOCK_TICK below that. Both
-     *   are deliberately subtle, because they are played repeatedly.
-     * - Impact light, medium and heavy map to VIRTUAL_KEY, CONTEXT_CLICK and LONG_PRESS. Android
-     *   has no impact vocabulary: these are key clicks, context clicks and long-press buzzes, in
-     *   ascending weight.
-     * - Success and Error use CONFIRM and REJECT from API 30, and fall back to CLOCK_TICK and
-     *   LONG_PRESS below it.
-     * - Warning has no Android equivalent at any level. CONTEXT_CLICK is used so that a warning is
-     *   distinguishable from a success and an error, and LONG_PRESS below API 23.
-     */
-    internal fun constantFor(type: TactileHaptic, apiLevel: Int): Int = when (type) {
-        TactileHaptic.Selection ->
-            if (apiLevel >= API_SEGMENT_TICKS) {
-                android.view.HapticFeedbackConstants.SEGMENT_TICK
-            } else {
-                android.view.HapticFeedbackConstants.CLOCK_TICK
-            }
-
-        TactileHaptic.Tick ->
-            if (apiLevel >= API_SEGMENT_TICKS) {
-                android.view.HapticFeedbackConstants.SEGMENT_FREQUENT_TICK
-            } else {
-                android.view.HapticFeedbackConstants.CLOCK_TICK
-            }
-
-        TactileHaptic.ImpactLight -> android.view.HapticFeedbackConstants.VIRTUAL_KEY
-
-        TactileHaptic.ImpactMedium ->
-            if (apiLevel >= API_CONTEXT_CLICK) {
-                android.view.HapticFeedbackConstants.CONTEXT_CLICK
-            } else {
-                android.view.HapticFeedbackConstants.VIRTUAL_KEY
-            }
-
-        TactileHaptic.ImpactHeavy -> android.view.HapticFeedbackConstants.LONG_PRESS
-
-        TactileHaptic.Success ->
-            if (apiLevel >= API_CONFIRM_REJECT) {
-                android.view.HapticFeedbackConstants.CONFIRM
-            } else {
-                android.view.HapticFeedbackConstants.CLOCK_TICK
-            }
-
-        TactileHaptic.Warning ->
-            if (apiLevel >= API_CONTEXT_CLICK) {
-                android.view.HapticFeedbackConstants.CONTEXT_CLICK
-            } else {
-                android.view.HapticFeedbackConstants.LONG_PRESS
-            }
-
-        TactileHaptic.Error ->
-            if (apiLevel >= API_CONFIRM_REJECT) {
-                android.view.HapticFeedbackConstants.REJECT
-            } else {
-                android.view.HapticFeedbackConstants.LONG_PRESS
-            }
-    }
+    /** The constant used for [type] on a device running [apiLevel]. */
+    internal fun constantFor(type: TactileHaptic, apiLevel: Int): Int =
+        HapticPattern.forEvent(type, apiLevel).constant
 
     /**
      * Whether [type] is on a fallback on a device running [apiLevel]: either Android has no
      * equivalent, or the constant Tactile prefers is newer than the device.
      */
-    internal fun isFallback(type: TactileHaptic, apiLevel: Int): Boolean = when (type) {
-        TactileHaptic.Selection, TactileHaptic.Tick -> apiLevel < API_SEGMENT_TICKS
-        TactileHaptic.ImpactLight, TactileHaptic.ImpactHeavy -> false
-        TactileHaptic.ImpactMedium -> apiLevel < API_CONTEXT_CLICK
-        TactileHaptic.Success, TactileHaptic.Error -> apiLevel < API_CONFIRM_REJECT
-        TactileHaptic.Warning -> true
-    }
+    internal fun isFallback(type: TactileHaptic, apiLevel: Int): Boolean =
+        HapticPattern.forEvent(type, apiLevel).usesFallback
 
     /** Every event that is on a fallback at [apiLevel]. */
     internal fun fallbacks(apiLevel: Int): Set<TactileHaptic> =
