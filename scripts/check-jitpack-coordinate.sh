@@ -88,8 +88,25 @@ tasks.register("resolveIt") {
 GRADLE
 } > "$work/build.gradle.kts"
 
+cat > "$work/gradle.properties" <<'GRADLE'
+# JitPack rebuilds a branch snapshot after every push, and while it does the metadata request can
+# time out. Give it room, then retry a bounded number of times below.
+systemProp.org.gradle.internal.http.connectionTimeout=60000
+systemProp.org.gradle.internal.http.socketTimeout=60000
+GRADLE
+
 echo "Resolving in a throwaway project: ${to_resolve[*]}"
-if ! ./gradlew -p "$work" resolveIt --no-daemon --console=plain; then
+resolved=0
+for attempt in 1 2 3; do
+  if ./gradlew -p "$work" resolveIt --no-daemon --console=plain; then
+    resolved=1
+    break
+  fi
+  echo "attempt $attempt of 3 failed, waiting for JitPack before trying again" >&2
+  sleep 30
+done
+
+if [ "$resolved" -ne 1 ]; then
   echo "A documented coordinate does not resolve. Fix the coordinate where it is documented, not this check." >&2
   exit 1
 fi
