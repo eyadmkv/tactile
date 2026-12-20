@@ -29,6 +29,7 @@ import com.eyadmkv.tactile.motion.TactileMotion
 import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.UnprovidedTactileHaptics
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -44,10 +45,15 @@ class TactileDraggableTest {
         reduceMotion: Boolean = false,
         spring: TactileSpring = TactileSpring.Interactive,
         enabled: Boolean = true,
+        provideHaptics: Boolean = true,
     ) {
         rule.setContent {
             CompositionLocalProvider(
-                LocalTactileHaptics provides haptics,
+                if (provideHaptics) {
+                    LocalTactileHaptics provides haptics
+                } else {
+                    LocalTactileHaptics provides UnprovidedTactileHaptics
+                },
                 LocalTactileMotion provides TactileMotion(reduceMotion = reduceMotion),
             ) {
                 state = rememberTactileDragState(listOf(0.dp, 100.dp, 200.dp))
@@ -237,6 +243,21 @@ class TactileDraggableTest {
 
         assertTrue("peak was $peak for target $target", peak <= target + 0.01f)
         assertEquals(target, state.offset, 0.01f)
+    }
+
+    @Test
+    fun a_drag_with_no_haptics_provider_still_moves() {
+        setContent(provideHaptics = false)
+        rule.mainClock.autoAdvance = true
+        rule.onNodeWithTag(Tag).performTouchInput {
+            down(center)
+            moveBy(Offset(0f, 120.dp.toPx()))
+            up()
+        }
+        rule.mainClock.advanceTimeBy(2_000)
+
+        assertEquals("the gesture must work with nothing provided", 1, state.currentAnchor)
+        assertEquals(px(100.dp), state.offset, 0.5f)
     }
 
     private companion object {

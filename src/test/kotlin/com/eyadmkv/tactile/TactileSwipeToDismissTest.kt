@@ -27,6 +27,7 @@ import com.eyadmkv.tactile.motion.TactileMotion
 import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.UnprovidedTactileHaptics
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -44,10 +45,15 @@ class TactileSwipeToDismissTest {
         enabled: Boolean = true,
         haptic: TactileHaptic? = TactileHaptic.ImpactLight,
         dismissActionLabel: String = "Dismiss",
+        provideHaptics: Boolean = true,
     ) {
         rule.setContent {
             CompositionLocalProvider(
-                LocalTactileHaptics provides haptics,
+                if (provideHaptics) {
+                    LocalTactileHaptics provides haptics
+                } else {
+                    LocalTactileHaptics provides UnprovidedTactileHaptics
+                },
                 LocalTactileMotion provides TactileMotion(reduceMotion = reduceMotion),
             ) {
                 state = rememberTactileSwipeState()
@@ -245,6 +251,21 @@ class TactileSwipeToDismissTest {
         setContent()
         val actions = rule.onNodeWithTag(Tag).fetchSemanticsNode().config[SemanticsActions.CustomActions]
         assertTrue(actions.any { it.label == "Dismiss" })
+    }
+
+    @Test
+    fun a_swipe_with_no_haptics_provider_still_dismisses() {
+        setContent(provideHaptics = false)
+        rule.mainClock.autoAdvance = true
+        rule.onNodeWithTag(Tag).performTouchInput {
+            down(center)
+            moveBy(Offset(120.dp.toPx(), 0f))
+            up()
+        }
+        rule.mainClock.advanceTimeBy(2_000)
+
+        assertEquals("the gesture must work with nothing provided", 1, dismissCount)
+        assertTrue(state.isDismissed)
     }
 
     private companion object {

@@ -15,10 +15,10 @@ inferred. Where something has not been run, it says so.
 
 | Command | Result |
 | --- | --- |
-| `./gradlew :testDebugUnitTest` | BUILD SUCCESSFUL, 104 tests, 0 failures |
+| `./gradlew :testDebugUnitTest` | BUILD SUCCESSFUL, 106 tests, 0 failures |
 
-The 104 are: `TactileSpringTest` 14, `HapticMappingTest` 7, `TactileHapticsTest` 5,
-`InteractionTest` 8, `TactileDraggableTest` 12, `TactileSwipeToDismissTest` 12,
+The 106 are: `TactileSpringTest` 14, `HapticMappingTest` 7, `TactileHapticsTest` 5,
+`InteractionTest` 8, `TactileDraggableTest` 13, `TactileSwipeToDismissTest` 13,
 `TactileOverscrollComposeTest` 4, `TactileOverscrollEffectTest` 5, `TactileRubberBandTest` 5,
 `ComponentRenderTest` 32. The render tests assert what they render: that each file was written, that
 a clip wrote every frame it was asked for, and that a press produces one click.
