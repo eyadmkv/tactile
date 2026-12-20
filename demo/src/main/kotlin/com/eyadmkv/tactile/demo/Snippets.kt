@@ -107,6 +107,7 @@ internal fun HapticButton(
     fallback: Boolean,
     onResult: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onSound: (() -> Unit)? = null,
 ) {
     val palette = LocalPalette.current
     Column(
@@ -118,6 +119,7 @@ internal fun HapticButton(
             .tactileClickable(
                 onClick = {
                     val played = haptics.perform(event)
+                    onSound?.invoke()
                     onResult(if (played) "fired" else if (fallback) "fallback, not played" else "not played")
                 },
                 pressScale = 0.97f,

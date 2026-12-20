@@ -34,6 +34,7 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
     val haptics = rememberTactileHaptics()
     val capabilities = haptics.capabilities
     var previewNoVibrator by remember { mutableStateOf(false) }
+    var soundOn by remember { mutableStateOf(false) }
     val shown = if (previewNoVibrator) capabilities.copy(hasVibrator = false) else capabilities
     val log = remember { mutableStateListOf<String>() }
 
@@ -74,6 +75,16 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
         )
         Rule()
 
+        if (BuildConfig.DEBUG) {
+            ToggleRow(
+                label = "Play as sound",
+                checked = soundOn,
+                onChange = { soundOn = it },
+                caption = "A tone standing in for each event, so the difference is audible without an " +
+                    "actuator. It is an approximation of the weight and length, not the waveform.",
+                tag = "sound",
+            )
+        }
         Spacer(Modifier.height(Space.m))
         DemoButton(
             label = if (previewNoVibrator) "Back to this device" else "Preview a device with no vibrator",
@@ -107,6 +118,7 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
                             event = event,
                             haptics = haptics,
                             fallback = event in capabilities.eventsUsingFallback,
+                            onSound = if (soundOn) ({ HapticSound.play(event) }) else null,
                             onResult = { result ->
                                 log.add(0, "${event.name}  $result")
                                 if (log.size > 8) log.removeAt(log.size - 1)
