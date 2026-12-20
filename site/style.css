@@ -1358,6 +1358,8 @@ figure.code {
   pre {
     font-size: 0.72rem;
     line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
   }
 
   figure.code figcaption {
