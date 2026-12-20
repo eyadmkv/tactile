@@ -201,42 +201,79 @@ class ComponentRenderTest {
             "$label · response ${spring.response}s · damping ratio ${spring.dampingRatio} · 140ms into the flight",
         ) {
             LaunchedEffect(Unit) { target = travel }
-            Box(Modifier.fillMaxWidth().height(72.dp), contentAlignment = Alignment.CenterStart) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val radius = 22.dp.toPx()
-                    val middle = size.height / 2f
-                    drawLine(
-                        color = Ink.copy(alpha = 0.12f),
-                        start = Offset(radius, middle),
-                        end = Offset(travel + radius, middle),
-                        strokeWidth = 2.dp.toPx(),
-                        cap = StrokeCap.Round,
-                    )
-                    // Where it started, and where it is going.
-                    drawCircle(Ink.copy(alpha = 0.10f), radius = radius, center = Offset(radius, middle))
-                    drawCircle(
-                        Coral.copy(alpha = 0.16f),
-                        radius = radius,
-                        center = Offset(travel + radius, middle),
-                    )
-                    drawCircle(
-                        Ink.copy(alpha = 0.22f),
-                        radius = radius,
-                        center = Offset(travel + radius, middle),
-                        style = Stroke(width = 1.5.dp.toPx()),
-                    )
-                }
-                Box(
-                    Modifier
-                        .springOffset(IntOffset(target, 0), spring)
-                        .size(44.dp)
-                        .background(Coral, CircleShape),
-                )
-            }
+            SpringTrack(travel = travel, target = target, spring = spring)
         }
         rule.mainClock.advanceTimeBy(140)
         capture("spring-$key-midflight")
     }
+
+    private fun springClip(key: String, spring: TactileSpring, label: String) {
+        val travel = with(rule.density) { 180.dp.roundToPx() }
+        var target by mutableStateOf(0)
+        show("springOffset", "$label · travelling between the anchors and back") {
+            SpringTrack(travel = travel, target = target, spring = spring)
+        }
+        clip("spring-$key", frames = 90) { frame ->
+            when (frame) {
+                6 -> target = travel
+                66 -> target = 0
+            }
+        }
+    }
+
+    /** The track the dot travels on: where it started, where it is going, and the dot itself. */
+    @Composable
+    private fun SpringTrack(travel: Int, target: Int, spring: TactileSpring) {
+        Box(Modifier.fillMaxWidth().height(72.dp), contentAlignment = Alignment.CenterStart) {
+            Canvas(Modifier.fillMaxSize()) {
+                val radius = 22.dp.toPx()
+                val middle = size.height / 2f
+                drawLine(
+                    color = Ink.copy(alpha = 0.12f),
+                    start = Offset(radius, middle),
+                    end = Offset(travel + radius, middle),
+                    strokeWidth = 2.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+                drawCircle(Ink.copy(alpha = 0.10f), radius = radius, center = Offset(radius, middle))
+                drawCircle(
+                    Coral.copy(alpha = 0.16f),
+                    radius = radius,
+                    center = Offset(travel + radius, middle),
+                )
+                drawCircle(
+                    Ink.copy(alpha = 0.22f),
+                    radius = radius,
+                    center = Offset(travel + radius, middle),
+                    style = Stroke(width = 1.5.dp.toPx()),
+                )
+            }
+            Box(
+                Modifier
+                    .springOffset(IntOffset(target, 0), spring)
+                    .size(44.dp)
+                    .background(Coral, CircleShape),
+            )
+        }
+    }
+
+    @Test
+    fun springClipSmooth() = springClip("smooth", TactileSpring.Smooth, "Smooth")
+
+    @Test
+    fun springClipSnappy() = springClip("snappy", TactileSpring.Snappy, "Snappy")
+
+    @Test
+    fun springClipBouncy() = springClip("bouncy", TactileSpring.Bouncy, "Bouncy")
+
+    @Test
+    fun springClipSoft() = springClip("soft", TactileSpring.Soft, "Soft")
+
+    @Test
+    fun springClipElastic() = springClip("elastic", TactileSpring.Elastic, "Elastic")
+
+    @Test
+    fun springClipInteractive() = springClip("interactive", TactileSpring.Interactive, "Interactive")
 
     // ----- draggable -----
 

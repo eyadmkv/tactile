@@ -28,7 +28,7 @@ run_tests() {
 
 run_tests
 
-for clip in press drag swipe overscroll; do
+for clip in press drag swipe overscroll spring-smooth spring-snappy spring-bouncy spring-soft spring-elastic spring-interactive; do
   test -d "build/renders/frames/$clip" || {
     echo "the render pass wrote no frames for $clip" >&2
     exit 1
@@ -36,7 +36,7 @@ for clip in press drag swipe overscroll; do
 done
 
 mkdir -p build/renders/clips docs/assets/previews/stills docs/assets/previews/clips
-for clip in press drag swipe overscroll; do
+for clip in press drag swipe overscroll spring-smooth spring-snappy spring-bouncy spring-soft spring-elastic spring-interactive; do
   ffmpeg -y -loglevel error -framerate 60 -i "build/renders/frames/$clip/frame-%03d.png" \
     -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "build/renders/clips/$clip.mp4"
   ffmpeg -y -loglevel error -framerate 60 -i "build/renders/frames/$clip/frame-%03d.png" \
