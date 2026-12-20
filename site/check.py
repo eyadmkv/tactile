@@ -200,12 +200,40 @@ def _ratio(fg, bg):
 
 def check_contrast():
     css = open(os.path.join(SITE, "style.css"), encoding="utf-8").read()
+    media_at = css.index("@media (prefers-color-scheme: light)")
     dark = _tokens(css, css.index(":root {"))
-    light_media = _tokens(css, css.index("@media (prefers-color-scheme: light)") + 40)
+    light_media = _tokens(css, media_at + len("@media (prefers-color-scheme: light)"))
     light_explicit = _tokens(css, css.index(':root[data-theme="light"]'))
-    light = dict(dark)
-    light.update(light_media)
-    light.update(light_explicit)
+
+    # A visitor on a light system with no theme choice gets the media block alone,
+    # so every light token has to be declared there too, not only in the explicit block.
+    problems = []
+    selector = css[media_at:media_at + 300]
+    if ':root:not([data-theme="dark"])' not in selector:
+        problems.append(
+            'system light: the media block must be guarded by :root:not([data-theme="dark"]), '
+            "or it would repaint an explicit dark choice"
+        )
+    system_light = dict(dark)
+    system_light.update(light_media)
+    explicit_light = dict(system_light)
+    explicit_light.update(light_explicit)
+    for name in sorted(set(light_explicit) | set(light_media)):
+        a = _resolve(name, system_light)
+        b = _resolve(name, explicit_light)
+        if name not in light_media:
+            problems.append(f"system light: {name} is set for an explicit light choice but not for a light system")
+        elif name not in light_explicit:
+            problems.append(f"explicit light: {name} is set for a light system but not for an explicit light choice")
+        elif a != b:
+            problems.append(f"{name} resolves differently: system light {a}, explicit light {b}")
+
+    themes = [
+        ("dark", dark),
+        ("light (system)", system_light),
+        ("light (explicit)", explicit_light),
+        ("dark (explicit, light system)", dict(dark, **light_media) | _tokens(css, css.index(':root[data-theme="dark"]'))),
+    ]
 
     # (label, foreground token, background token, minimum ratio)
     # Text needs 4.5, a control boundary or a meaningful graphic needs 3.
@@ -213,15 +241,14 @@ def check_contrast():
         ("body text", "--fg", "--bg", 4.5),
         ("muted text", "--muted", "--bg", 4.5),
         ("link text", "--muted", "--bg", 4.5),
-        ("accent graphic", "--coral-ink", "--bg", 3.0),
         ("accent text", "--coral-ink", "--bg", 4.5),
+        ("accent graphic", "--coral-ink", "--bg", 3.0),
         ("button label", "--ink", "--coral", 4.5),
         ("control border", "--control", "--bg", 3.0),
-        ("selected chip border", "--coral-ink", "--bg", 3.0),
+        ("selected control", "--selected", "--bg", 3.0),
         ("hairline", "--rule-strong", "--bg", 1.0),
     ]
-    problems = []
-    for theme_name, theme in (("dark", dark), ("light", light)):
+    for theme_name, theme in themes:
         for label, fg, bg, minimum in pairs:
             f = _resolve(fg, theme)
             b = _resolve(bg, theme)

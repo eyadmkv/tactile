@@ -40,13 +40,14 @@
   --icon-ring: rgba(244, 241, 234, 0.16);
   --control: rgba(244, 241, 234, 0.55);
   --coral-ink: var(--coral);
+  --selected: var(--coral);
 
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --bg: var(--cream);
     --fg: var(--ink);
     --muted: rgba(15, 17, 21, 0.64);
@@ -55,6 +56,11 @@
     --rule-strong: rgba(15, 17, 21, 0.3);
     --surface: rgba(15, 17, 21, 0.04);
     --surface-2: rgba(15, 17, 21, 0.075);
+    --icon-tile: transparent;
+    --icon-ring: transparent;
+    --control: rgba(15, 17, 21, 0.55);
+    --coral-ink: #c33a2e;
+    --selected: var(--ink);
   }
 }
 
@@ -71,6 +77,7 @@
   --icon-ring: transparent;
   --control: rgba(15, 17, 21, 0.55);
   --coral-ink: #c33a2e;
+  --selected: var(--ink);
 }
 
 :root[data-theme="dark"] {
@@ -86,6 +93,7 @@
   --icon-ring: rgba(244, 241, 234, 0.16);
   --control: rgba(244, 241, 234, 0.55);
   --coral-ink: var(--coral);
+  --selected: var(--coral);
 }
 
 *,
@@ -870,7 +878,7 @@ td code {
 }
 
 .chip[aria-pressed="true"] {
-  border-color: var(--coral);
+  border-color: var(--selected);
   border-width: 2px;
   font-weight: 500;
 }
@@ -1076,7 +1084,7 @@ td code {
 }
 
 input[type="range"] {
-  accent-color: var(--coral-ink);
+  accent-color: var(--selected);
   width: 100%;
   height: 24px;
   margin: 0;
@@ -1107,7 +1115,7 @@ input[type="range"] {
 }
 
 .presets button[aria-pressed="true"] {
-  border-color: var(--coral);
+  border-color: var(--selected);
   font-weight: 500;
 }
 
@@ -1485,17 +1493,7 @@ input[type="range"] {
 .teaser-range {
   flex: 1;
   min-width: 160px;
-  accent-color: var(--coral);
-}
-
-:root[data-theme="light"] .teaser-range {
-  accent-color: var(--ink);
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .teaser-range {
-    accent-color: var(--ink);
-  }
+  accent-color: var(--selected);
 }
 
 .teaser-controls .watch {
