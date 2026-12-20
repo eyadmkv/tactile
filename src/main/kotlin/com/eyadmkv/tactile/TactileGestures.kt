@@ -3,10 +3,10 @@ package com.eyadmkv.tactile
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,13 +23,19 @@ import androidx.compose.ui.unit.IntOffset
 import com.eyadmkv.tactile.haptics.LocalTactileHaptics
 import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.motion.LocalTactileMotion
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.platform.InspectorInfo
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 /**
  * Springs the element towards [target], carrying velocity across retargets.
  *
- * The offset is written inside a graphics layer, so moving does not recompose the content.
+ * The offset is applied while drawing, so moving does not recompose the content.
  *
  * @param target the offset to settle on, in pixels.
  * @param spring the spring used to get there.
@@ -38,16 +44,82 @@ public fun Modifier.springOffset(
     target: IntOffset,
     spring: TactileSpring = TactileSpring.Snappy,
 ): Modifier = composed {
-    val offset = remember { Animatable(target, IntOffset.VectorConverter) }
-    val motion = LocalTactileMotion.current
+    val reduceMotion = LocalTactileMotion.current.reduceMotion
+    this then SpringOffsetElement(target, spring, reduceMotion)
+}
 
-    LaunchedEffect(target, spring, motion.reduceMotion) {
-        offset.animateTo(target, if (motion.reduceMotion) snap() else spring.spec<IntOffset>(null))
+private class SpringOffsetElement(
+    private val target: IntOffset,
+    private val spring: TactileSpring,
+    private val reduceMotion: Boolean,
+) : ModifierNodeElement<SpringOffsetNode>() {
+
+    override fun create(): SpringOffsetNode = SpringOffsetNode(target, spring, reduceMotion)
+
+    override fun update(node: SpringOffsetNode) {
+        node.update(target, spring, reduceMotion)
     }
 
-    graphicsLayer {
-        translationX = offset.value.x.toFloat()
-        translationY = offset.value.y.toFloat()
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is SpringOffsetElement) return false
+        return target == other.target && spring == other.spring && reduceMotion == other.reduceMotion
+    }
+
+    override fun hashCode(): Int {
+        var result = target.hashCode()
+        result = 31 * result + spring.hashCode()
+        result = 31 * result + reduceMotion.hashCode()
+        return result
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "springOffset"
+        properties["target"] = target
+        properties["spring"] = spring
+    }
+}
+
+private class SpringOffsetNode(
+    target: IntOffset,
+    spring: TactileSpring,
+    reduceMotion: Boolean,
+) : Modifier.Node(), DrawModifierNode {
+
+    private val offset = Animatable(target, IntOffset.VectorConverter)
+    private var spring = spring
+    private var reduceMotion = reduceMotion
+    private var target = target
+    private var job: Job? = null
+
+    override fun onAttach() {
+        restart()
+    }
+
+    override fun onDetach() {
+        job?.cancel()
+        job = null
+    }
+
+    fun update(target: IntOffset, spring: TactileSpring, reduceMotion: Boolean) {
+        val changed = this.target != target || this.spring != spring || this.reduceMotion != reduceMotion
+        this.target = target
+        this.spring = spring
+        this.reduceMotion = reduceMotion
+        if (changed) restart()
+    }
+
+    private fun restart() {
+        job?.cancel()
+        job = coroutineScope.launch {
+            offset.animateTo(target, if (reduceMotion) snap() else spring.spec<IntOffset>(null))
+        }
+    }
+
+    override fun ContentDrawScope.draw() {
+        translate(offset.value.x.toFloat(), offset.value.y.toFloat()) {
+            this@draw.drawContent()
+        }
     }
 }
 
