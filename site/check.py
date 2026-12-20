@@ -61,6 +61,8 @@ def resolves(url):
     if url.startswith(("http://", "https://", "mailto:", "data:", "#", "tel:")):
         return True
     clean = url.split("#")[0].split("?")[0]
+    if clean.startswith("./"):
+        clean = clean[2:]
     if not clean:
         return True
     if clean.startswith("/"):
@@ -93,6 +95,8 @@ def check_pages():
     linked = set()
     for url in REF.finditer(nav.group(0)):
         href = url.group(1)
+        if href.startswith("./"):
+            href = href[2:]
         if href.endswith(".html"):
             linked.add(href)
             if href not in pages:
@@ -104,10 +108,13 @@ def check_pages():
 
 def check_text():
     failures = []
-    for name in sorted(os.listdir(SITE)):
-        if not name.endswith((".html", ".css", ".js")):
-            continue
-        text = open(os.path.join(SITE, name), encoding="utf-8").read()
+    for base, _, names in os.walk(SITE):
+        for name in sorted(names):
+            if not name.endswith((".html", ".css", ".js")):
+                continue
+            path = os.path.join(base, name)
+            name = os.path.relpath(path, SITE)
+            text = open(path, encoding="utf-8").read()
         lowered = text.lower()
         for match in BANNED_CHARS.finditer(text):
             line = text.count("\n", 0, match.start()) + 1

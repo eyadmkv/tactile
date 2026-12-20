@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device compatibility - Tactile</title>
+<meta name="description" content="What Tactile needs to build, what changes by Android API level, why haptics feel different on different phones, and exactly what has and has not been verified.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
+<script>
+(function(){var r=document.documentElement,q=null,s=null;
+try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
+try{s=localStorage.getItem('tactile-theme')}catch(e){}
+if(q==='light'||q==='dark'){r.setAttribute('data-theme',q)}
+else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="./index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Tactile</span>
+    <span class="ver">0.1.0</span>
+  </a>
+  <details class="mobile-nav">
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation, mobile">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html" aria-current="page">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+  </details>
+  <nav class="topnav" aria-label="Elsewhere">
+    <a class="desktop-only" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="./assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <nav aria-label="Documentation">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html" aria-current="page">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+    <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+  </aside>
+  <div class="wrap">
+    <main id="main" tabindex="-1">
+<p class="breadcrumb"><a href="./index.html">Docs</a><span>Guides</span><span>Device compatibility</span></p>
+
+<h1>Device compatibility</h1>
+<p class="lede">Android devices range from precise linear actuators to basic motors to none at all. Tactile promises a defined fallback chain and a way to inspect what ran, not the same feeling everywhere.</p>
+
+<h2 id="build-requirements">Build requirements</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><td data-label="Item">minSdk</td><td data-label="Value">24</td></tr><tr><td data-label="Item">compileSdk</td><td data-label="Value">37, minor 1</td></tr><tr><td data-label="Item">Kotlin</td><td data-label="Value">2.5.0</td></tr><tr><td data-label="Item">Android Gradle Plugin</td><td data-label="Value">9.5.0</td></tr><tr><td data-label="Item">Compose BOM</td><td data-label="Value">2026.12.00</td></tr><tr><td data-label="Item">Robolectric</td><td data-label="Value">4.18.1, for the render tests</td></tr><tr><td data-label="Item">JDK</td><td data-label="Value">17</td></tr></tbody></table></div>
+<p>AGP 9 compiles Kotlin itself, so the library does not apply <code>org.jetbrains.kotlin.android</code>. Earlier combinations were tried and rejected: AGP 8.13.2 cannot compile against the Compose 1.13 artifacts, which need compileSdk 37.1 and AGP 9.1 or newer. That is recorded in <code>docs/DECISIONS.md</code>.</p>
+
+<h2 id="what-changes-by-api-level">What changes by API level</h2>
+<div class="table-wrap params"><table><thead><tr><th scope="col">Area</th><th scope="col">API 24 to 25</th><th scope="col">API 26 to 29</th><th scope="col">API 30 to 33</th><th scope="col">API 34 and up</th></tr></thead><tbody><tr><td data-label="Area">Reduce motion detection</td><td data-label="API 24 to 25">Read from <code>Settings.Global.ANIMATOR_DURATION_SCALE</code></td><td data-label="API 26 to 29"><code>ValueAnimator.areAnimatorsEnabled()</code></td><td data-label="API 30 to 33">Same</td><td data-label="API 34 and up">Same</td></tr><tr><td data-label="Area">Selection and Tick haptics</td><td data-label="API 24 to 25">CLOCK_TICK</td><td data-label="API 26 to 29">CLOCK_TICK</td><td data-label="API 30 to 33">CLOCK_TICK</td><td data-label="API 34 and up">SEGMENT_TICK and SEGMENT_FREQUENT_TICK</td></tr><tr><td data-label="Area">Success and Error haptics</td><td data-label="API 24 to 25">CLOCK_TICK, LONG_PRESS</td><td data-label="API 26 to 29">CLOCK_TICK, LONG_PRESS</td><td data-label="API 30 to 33">CONFIRM, REJECT</td><td data-label="API 34 and up">CONFIRM, REJECT</td></tr><tr><td data-label="Area">Impact and Warning haptics</td><td data-label="API 24 to 25">VIRTUAL_KEY, CONTEXT_CLICK, LONG_PRESS</td><td data-label="API 26 to 29">Same</td><td data-label="API 30 to 33">Same</td><td data-label="API 34 and up">Same</td></tr><tr><td data-label="Area">Composed effects (opt-in)</td><td data-label="API 24 to 25">Not available, falls back to constants</td><td data-label="API 26 to 29">Not available, falls back to constants</td><td data-label="API 30 to 33">Available where the device supports the primitives</td><td data-label="API 34 and up">Same, and primitives report from API 31</td></tr><tr><td data-label="Area">Overscroll</td><td data-label="API 24 to 25">Tactile effect</td><td data-label="API 26 to 29">Tactile effect</td><td data-label="API 30 to 33">Tactile effect</td><td data-label="API 34 and up">Tactile effect, replacing the platform stretch</td></tr></tbody></table></div>
+<p>The haptic rows are the whole of the API-level variance. Everything else in the library behaves the same from 24 up.</p>
+
+<h2 id="haptics-on-real-hardware">Haptics on real hardware</h2>
+<p>Android phones use linear resonant actuators, eccentric rotating masses, or nothing. An LRA can produce a sharp, controllable click; an ERM can only spin up and buzz. The same <code>HapticFeedbackConstants</code> value can therefore feel precise on one phone and mushy on another, and on a phone with no vibrator it produces nothing at all.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val capabilities = rememberTactileHaptics().capabilities
+
+capabilities.hasVibrator          // is there anything to play on
+capabilities.hasAmplitudeControl  // can it vary intensity
+capabilities.primitivesSupported  // can it compose effects, API 31 and up
+capabilities.eventsUsingFallback  // which events are substitutes on this phone</code></pre></figure>
+<p>Show that in a diagnostics screen, or in a settings row that explains why haptics feel different here. The demo app's haptics bench prints it. Capability detection is not proof of how anything feels: it says what the device reports, not what a person notices.</p>
+
+<h2 id="what-has-been-verified">What has been verified</h2>
+<ul><li><code>./gradlew :assembleDebug</code> and <code>./gradlew :testDebugUnitTest</code> pass: 92 tests, 0 failures.</li><li>Every preview still and clip in this repository was rendered from the components on the JVM, through Robolectric and Roborazzi.</li><li>The README's code blocks are compiled as tests, so a parameter named there has to exist.</li><li>The <code>build</code> and <code>jitpack-check</code> workflows have run green on <code>main</code>.</li></ul>
+<h2 id="what-has-not">What has not</h2>
+<ul><li>Nothing has run on a device or an emulator. The machine this library was written on has no KVM, so no emulator was started and no APK was installed anywhere.</li><li>How the haptics feel, and whether they fire at all on real hardware. A JVM can report capability, not feeling. <code>docs/DEVICE_RESULTS.md</code> is the table for real reports, and it is empty until people send them.</li><li>How the motion looks at 120 Hz on a phone. The clips are 60 fps from a test clock, and GIF timing tops out near 50 fps, which is why the MP4s are the honest ones.</li><li>The demo app on a device. It compiles and its screens are rendered, but nobody has clicked through it on a phone.</li><li>Compose Multiplatform and iOS. Tactile does not target them, and the haptics would not exist there anyway.</li></ul>
+<h2 id="real-device-reports">Real device reports</h2>
+<div class="table-wrap params"><table><thead><tr><th scope="col">Device</th><th scope="col">Android</th><th scope="col">Selection</th><th scope="col">Impacts</th><th scope="col">Success and Error</th><th scope="col">Reported by</th></tr></thead><tbody><tr><td data-label="Device">No reports yet.</td><td data-label="Android"></td><td data-label="Selection"></td><td data-label="Impacts"></td><td data-label="Success and Error"></td><td data-label="Reported by"></td></tr></tbody></table></div>
+<p>The device haptics report issue template asks for the model, the Android version, whether the phone has a linear resonant actuator, which events feel wrong, and which fallbacks the haptics bench showed. That is exactly the information this table is missing.</p>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="./accessibility.html"><span>Previous</span>Accessibility</a><a class="next" href="./customization.html"><span>Next</span>Customization</a></nav>
+    </main>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#build-requirements">Build requirements</a></li><li><a href="#what-changes-by-api-level">What changes by API level</a></li><li><a href="#haptics-on-real-hardware">Haptics on real hardware</a></li><li><a href="#what-has-been-verified">What has been verified</a></li><li><a href="#what-has-not">What has not</a></li><li><a href="#real-device-reports">Real device reports</a></li></ul></nav>
+  </div>
+</div>
+<footer class="foot">
+  <div class="built">
+    <img class="avatar" src="./assets/avatar-192.webp" width="44" height="44" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w, ./assets/avatar-384.webp 384w" sizes="44px">
+    <div>
+      <p class="built-name">Built by Eyad (eyadmkv)</p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+    </div>
+  </div>
+  <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
+  Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
+</footer>
+<script src="./js/site.js" defer></script>
+</body>
+</html>

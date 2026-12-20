@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quick start - Tactile</title>
-<meta name="description" content="From an empty screen to a press that scales, a spring you chose and a haptic that degrades: the five steps that cover most of Tactile.">
+<meta name="description" content="From an empty screen to a press that scales, a spring you chose and a haptic that degrades: the five steps that cover most of Tactile, including the root setup it needs.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="assets/icon.png">
-<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
 try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
@@ -20,68 +19,129 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-    <span>Menu</span>
-  </button>
-  <a class="brand" href="index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    <span class="brand-name">Tactile</span>
+  <a class="brand" href="./index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
+  <details class="mobile-nav">
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation, mobile">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html" aria-current="page">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+  </details>
   <nav class="topnav" aria-label="Elsewhere">
-    <a class="plain" href="https://github.com/eyadmkv/tactile">GitHub</a>
-    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w" sizes="26px"></a>
-    <button class="theme-btn" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+    <a class="desktop-only" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="./assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
   </nav>
 </header>
-<div class="backdrop" hidden></div>
 <div class="shell">
-<aside class="sidebar" id="sidebar">
-<div class="drawer-head"><span class="drawer-title">Tactile</span><button class="drawer-close" type="button" aria-label="Close the navigation"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<nav aria-label="Documentation">
-<p class="nav-label">Getting started</p><ul class="nav-list">
-<li><a href="index.html">Introduction</a></li>
-<li><a href="installation.html">Installation</a></li>
-<li><a href="quick-start.html" class="is-here" aria-current="page">Quick start</a></li>
-</ul>
-<p class="nav-label">Foundations</p><ul class="nav-list">
-<li><a href="springs.html">Springs</a></li>
-<li><a href="haptics.html">Haptics</a></li>
-<li><a href="reduce-motion.html">Reduce motion</a></li>
-</ul>
-<p class="nav-label">Components</p><ul class="nav-list">
-<li><a href="press-scale.html"><span class="mono">pressScale</span></a></li>
-<li><a href="tactile-clickable.html"><span class="mono">tactileClickable</span></a></li>
-<li><a href="spring-offset.html"><span class="mono">springOffset</span></a></li>
-<li><a href="tactile-draggable.html"><span class="mono">tactileDraggable</span></a></li>
-<li><a href="swipe-to-dismiss.html"><span class="mono">tactileSwipeToDismiss</span></a></li>
-<li><a href="overscroll.html">Overscroll</a></li>
-</ul>
-<p class="nav-label">Reference</p><ul class="nav-list">
-<li><a href="accessibility.html">Accessibility</a></li>
-<li><a href="compatibility.html">Device compatibility</a></li>
-<li><a href="customization.html">Customization</a></li>
-<li><a href="api-reference.html">API reference</a></li>
-<li><a href="changelog.html">Changelog</a></li>
-<li><a href="comparison.html">Comparison</a></li>
-</ul>
+  <aside class="sidebar">
+    <nav aria-label="Documentation">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html" aria-current="page">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
 </nav>
-<p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
-</aside>
-<main id="main" tabindex="-1">
+    <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+  </aside>
+  <div class="wrap">
+    <main id="main" tabindex="-1">
+<p class="breadcrumb"><a href="./index.html">Docs</a><span>Getting started</span><span>Quick start</span></p>
 
-<p class="eyebrow">Getting started</p>
 <h1>Quick start</h1>
-<p class="lede">Five steps: add the dependency, make one thing clickable, pick a spring, add haptics where they mean something, and honour reduce motion once at the root.</p>
+<p class="lede">Five steps: add the dependency, provide the two composition locals, make one thing clickable, pick a spring, and add haptics where they mean something.</p>
 
-<h2>1. Add the dependency</h2>
+<h2 id="1-add-the-dependency">1. Add the dependency</h2>
 <figure class="code"><figcaption>build.gradle.kts</figcaption><pre tabindex="0" role="region" aria-label="build.gradle.kts"><code>dependencies {
     implementation("com.github.eyadmkv:tactile:v0.1.0")
 }</code></pre></figure>
-<p>If that is the first time this project has used JitPack, <a href="installation.html">Installation</a> has the repository block.</p>
+<p>If this is the first time the project has used JitPack, <a href="./installation.html">Installation</a> has the repository block.</p>
 
-<h2>2. Make one thing clickable</h2>
+<h2 id="2-provide-the-composition-locals">2. Provide the composition locals</h2>
+<p>This is the step that is easy to miss. Both locals have a default that does nothing, so without this the haptic is silent and reduce motion is ignored.</p>
+<figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.rememberTactileHaptics
+import com.eyadmkv.tactile.motion.LocalTactileMotion
+import com.eyadmkv.tactile.motion.rememberTactileMotion
+
+@Composable
+fun TactileRoot(content: @Composable () -&gt; Unit) {
+    val haptics = rememberTactileHaptics()
+    val motion = rememberTactileMotion()
+
+    CompositionLocalProvider(
+        LocalTactileHaptics provides haptics,
+        LocalTactileMotion provides motion,
+        content = content,
+    )
+}</code></pre></figure>
+<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>setContent {
+    TactileRoot {
+        App()
+    }
+}</code></pre></figure>
+<p><code>rememberTactileMotion()</code> reads the system animator duration scale. To let an in-app switch win, pass the value: <code>rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code>. <a href="./reduce-motion.html">Reduce motion</a> lists what changes in each component.</p>
+
+<h2 id="3-make-one-thing-clickable">3. Make one thing clickable</h2>
 <p><code>tactileClickable</code> is the standard <code>clickable</code> with a press scale and a haptic added. It keeps the semantics, the focus behaviour and the keyboard activation of the modifier it wraps.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.tactileClickable
 
@@ -94,43 +154,26 @@ Box(
 }</code></pre></figure>
 <p>That gives you a scale on a Snappy spring, one <code>ImpactLight</code> haptic and a click, and nothing else. Pass <code>pressScale = null</code> or <code>haptic = null</code> to drop either half.</p>
 
-<h2>3. Pick a spring</h2>
+<h2 id="4-pick-a-spring">4. Pick a spring</h2>
 <p>Every preset is a <code>TactileSpring</code>, and every place that animates takes one. The presets are Apple's numbers where Apple has a name for them, plus two of Tactile's own.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val press = Modifier.tactileClickable(
     onClick = { open() },
     pressScale = 0.94f,
     spring = TactileSpring.Bouncy,
 )</code></pre></figure>
-<p>Snappy is the default for presses. Bouncy suits something arriving. Smooth is for layout changes where an overshoot would be noise. The <a href="springs.html">Springs</a> page has the numbers and a live explorer.</p>
+<p>Snappy is the default for presses. Bouncy suits something arriving. Smooth is for layout changes where an overshoot would be noise. The <a href="./springs.html">Springs</a> page has the numbers and a live explorer.</p>
 
-<h2>4. Add a haptic where it means something</h2>
+<h2 id="5-add-a-haptic-where-it-means-something">5. Add a haptic where it means something</h2>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.haptics.rememberTactileHaptics
 
 val haptics = rememberTactileHaptics()
 
-Button(onClick = { save() }) {
-    Text("Save")
-}
-
-// Somewhere in the action that succeeded:
+// In the action that succeeded:
 haptics.perform(TactileHaptic.Success)</code></pre></figure>
 <p>Play one when something happened, not to decorate a tap that already did something visible. Haptics are never the only signal for anything: every event in Tactile has a visible or semantic counterpart.</p>
 
-<h2>5. Honour reduce motion once</h2>
-<p>Put this at the root of the app, or wherever your own settings screen decides. Everything inside follows it, including the gesture settle animations.</p>
-<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
-import com.eyadmkv.tactile.motion.TactileMotion
-import com.eyadmkv.tactile.motion.rememberTactileMotion
-
-val motion = rememberTactileMotion() // reads the system animator duration scale
-
-CompositionLocalProvider(LocalTactileMotion provides motion) {
-    App()
-}</code></pre></figure>
-<p>To let an in-app switch override the system setting, pass the value in: <code>rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code>. <a href="reduce-motion.html">Reduce motion</a> lists what changes in each component.</p>
-
-<h2>A whole screen</h2>
+<h2 id="a-whole-screen">A whole screen</h2>
 <figure class="code"><figcaption>Inbox.kt</figcaption><pre tabindex="0" role="region" aria-label="Inbox.kt"><code>@Composable
 fun Inbox(rows: List&lt;Message&gt;, onOpen: (Message) -&gt; Unit, onArchive: (Message) -&gt; Unit) {
     val haptics = rememberTactileHaptics()
@@ -162,23 +205,25 @@ fun Inbox(rows: List&lt;Message&gt;, onOpen: (Message) -&gt; Unit, onArchive: (M
 }</code></pre></figure>
 <p class="note">Two modifiers that both consume horizontal drags on the same element is a fight you will lose. Swipe to dismiss and a horizontal scroll on the same row need one of them to give way, usually by giving the row a fixed width and letting the list scroll vertically only.</p>
 
-<h2>Where next</h2>
-<ul><li><a href="springs.html">Springs</a> for the numbers and the live explorer.</li><li><a href="haptics.html">Haptics</a> for the event table and the fallback chains.</li><li><a href="accessibility.html">Accessibility</a> for what each component reports to TalkBack.</li><li><a href="api-reference.html">API reference</a> for every signature.</li></ul>
+<h2 id="where-next">Where next</h2>
+<ul><li><a href="./springs.html">Springs</a> for the numbers and the live explorer.</li><li><a href="./haptics.html">Haptics</a> for the event table and the fallback chains.</li><li><a href="./accessibility.html">Accessibility</a> for what each component reports to TalkBack.</li><li><a href="./api-reference.html">API reference</a> for every signature.</li></ul>
 
-<nav class="pager" aria-label="Pages"><a class="prev" href="installation.html"><span>Previous</span>Installation</a><a class="next" href="springs.html"><span>Next</span>Springs</a></nav>
-</main>
+<nav class="pager" aria-label="Pages"><a class="prev" href="./installation.html"><span>Previous</span>Installation</a><a class="next" href="./springs.html"><span>Next</span>Springs</a></nav>
+    </main>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-add-the-dependency">1. Add the dependency</a></li><li><a href="#2-provide-the-composition-locals">2. Provide the composition locals</a></li><li><a href="#3-make-one-thing-clickable">3. Make one thing clickable</a></li><li><a href="#4-pick-a-spring">4. Pick a spring</a></li><li><a href="#5-add-a-haptic-where-it-means-something">5. Add a haptic where it means something</a></li><li><a href="#a-whole-screen">A whole screen</a></li><li><a href="#where-next">Where next</a></li></ul></nav>
+  </div>
 </div>
 <footer class="foot">
   <div class="built">
-    <img class="avatar big" src="assets/avatar-192.webp" width="46" height="46" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w, assets/avatar-384.webp 384w" sizes="46px">
+    <img class="avatar" src="./assets/avatar-192.webp" width="44" height="44" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w, ./assets/avatar-384.webp 384w" sizes="44px">
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
-      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a><span aria-hidden="true">/</span><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
-  Set in Inter and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+  Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
-<script src="app.js" defer></script>
+<script src="./js/site.js" defer></script>
 </body>
 </html>

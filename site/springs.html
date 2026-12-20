@@ -6,9 +6,8 @@
 <title>Springs - Tactile</title>
 <meta name="description" content="Apple's response and damping ratio converted to Compose stiffness and damping ratio, the six presets with their derived figures, and a live spring explorer that runs the same equation in the browser.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="assets/icon.png">
-<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
 try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
@@ -20,103 +19,144 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-    <span>Menu</span>
-  </button>
-  <a class="brand" href="index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    <span class="brand-name">Tactile</span>
+  <a class="brand" href="./index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
+  <details class="mobile-nav">
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation, mobile">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html" aria-current="page">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+  </details>
   <nav class="topnav" aria-label="Elsewhere">
-    <a class="plain" href="https://github.com/eyadmkv/tactile">GitHub</a>
-    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w" sizes="26px"></a>
-    <button class="theme-btn" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+    <a class="desktop-only" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="./assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
   </nav>
 </header>
-<div class="backdrop" hidden></div>
 <div class="shell">
-<aside class="sidebar" id="sidebar">
-<div class="drawer-head"><span class="drawer-title">Tactile</span><button class="drawer-close" type="button" aria-label="Close the navigation"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<nav aria-label="Documentation">
-<p class="nav-label">Getting started</p><ul class="nav-list">
-<li><a href="index.html">Introduction</a></li>
-<li><a href="installation.html">Installation</a></li>
-<li><a href="quick-start.html">Quick start</a></li>
-</ul>
-<p class="nav-label">Foundations</p><ul class="nav-list">
-<li><a href="springs.html" class="is-here" aria-current="page">Springs</a></li>
-<li><a href="haptics.html">Haptics</a></li>
-<li><a href="reduce-motion.html">Reduce motion</a></li>
-</ul>
-<p class="nav-label">Components</p><ul class="nav-list">
-<li><a href="press-scale.html"><span class="mono">pressScale</span></a></li>
-<li><a href="tactile-clickable.html"><span class="mono">tactileClickable</span></a></li>
-<li><a href="spring-offset.html"><span class="mono">springOffset</span></a></li>
-<li><a href="tactile-draggable.html"><span class="mono">tactileDraggable</span></a></li>
-<li><a href="swipe-to-dismiss.html"><span class="mono">tactileSwipeToDismiss</span></a></li>
-<li><a href="overscroll.html">Overscroll</a></li>
-</ul>
-<p class="nav-label">Reference</p><ul class="nav-list">
-<li><a href="accessibility.html">Accessibility</a></li>
-<li><a href="compatibility.html">Device compatibility</a></li>
-<li><a href="customization.html">Customization</a></li>
-<li><a href="api-reference.html">API reference</a></li>
-<li><a href="changelog.html">Changelog</a></li>
-<li><a href="comparison.html">Comparison</a></li>
-</ul>
+  <aside class="sidebar">
+    <nav aria-label="Documentation">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html" aria-current="page">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
 </nav>
-<p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
-</aside>
-<main id="main" tabindex="-1">
+    <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+  </aside>
+  <div class="wrap">
+    <main id="main" tabindex="-1">
+<p class="breadcrumb"><a href="./index.html">Docs</a><span>Motion</span><span>Springs</span></p>
 
 <p class="eyebrow">Foundations</p>
 <h1>Springs</h1>
 <p class="lede">A spring in Tactile is two numbers you can reason about, and every figure you might want to check is readable from the object.</p>
 
-<h2>The two numbers</h2>
+<h2 id="the-two-numbers">The two numbers</h2>
 <p>Apple describes a spring with a <strong>response</strong>, the perceptual duration of one oscillation in seconds, and a <strong>damping ratio</strong>, where 1.0 settles without overshooting and lower values bounce. Compose takes a damping ratio and a stiffness. With unit mass the two descriptions are the same system:</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>stiffness = (2 * PI / response) ^ 2
 damping   = 4 * PI * dampingRatio / response</code></pre></figure>
 <p>Apple documents the conversion by worked example: <code>Spring(duration: 0.5, bounce: 0.3)</code> is stiffness 157.9 and damping 17.6. <code>TactileSpring(response = 0.5f, dampingRatio = 0.7f).stiffness</code> is 157.9 and <code>.damping</code> is 17.6, which is the same spring.</p>
 
-<h2>Presets</h2>
+<h2 id="presets">Presets</h2>
 <p>Four of the six are Apple's, with Apple's names and Apple's numbers. Two are Tactile's own: <code>Soft</code> and <code>Elastic</code>. Everything in the table is computed from the two numbers to its left, not copied from a document.</p>
 <div class="table-wrap presets"><table><thead><tr><th scope="col">Preset</th><th scope="col">Response</th><th scope="col">Damping ratio</th><th scope="col">Stiffness</th><th scope="col">Damping</th><th scope="col">Overshoot</th><th scope="col">Settles</th><th scope="col">Use it for</th></tr></thead><tbody><tr><td data-label="Preset"><code>Smooth</code></td><td data-label="Response">0.50 s</td><td data-label="Damping ratio">1.00</td><td data-label="Stiffness">157.9</td><td data-label="Damping">25.1</td><td data-label="Overshoot">0.0%</td><td data-label="Settles">0.53 s</td><td data-label="Use it for">Layout changes, content swaps, a colour settling. No overshoot at all.</td></tr><tr><td data-label="Preset"><code>Snappy</code></td><td data-label="Response">0.50 s</td><td data-label="Damping ratio">0.85</td><td data-label="Stiffness">157.9</td><td data-label="Damping">21.4</td><td data-label="Overshoot">0.6%</td><td data-label="Settles">0.43 s</td><td data-label="Use it for">The default for presses and toggles. Fast, with just enough give to read as physical.</td></tr><tr><td data-label="Preset"><code>Bouncy</code></td><td data-label="Response">0.50 s</td><td data-label="Damping ratio">0.70</td><td data-label="Stiffness">157.9</td><td data-label="Damping">17.6</td><td data-label="Overshoot">4.6%</td><td data-label="Settles">0.52 s</td><td data-label="Use it for">Arrival and confirmation: a card entering, a favourite saved.</td></tr><tr><td data-label="Preset"><code>Interactive</code></td><td data-label="Response">0.15 s</td><td data-label="Damping ratio">0.86</td><td data-label="Stiffness">1754.6</td><td data-label="Damping">72.0</td><td data-label="Overshoot">0.5%</td><td data-label="Settles">0.13 s</td><td data-label="Use it for">Motion that follows a finger, and the settle after a gesture is released.</td></tr><tr><td data-label="Preset"><code>Soft</code></td><td data-label="Response">0.80 s</td><td data-label="Damping ratio">1.00</td><td data-label="Stiffness">61.7</td><td data-label="Damping">15.7</td><td data-label="Overshoot">0.0%</td><td data-label="Settles">0.85 s</td><td data-label="Use it for">Large surfaces that should not snap: sheets, panels, a page settling. Tactile's own, not Apple's.</td></tr><tr><td data-label="Preset"><code>Elastic</code></td><td data-label="Response">0.55 s</td><td data-label="Damping ratio">0.45</td><td data-label="Stiffness">130.5</td><td data-label="Damping">10.3</td><td data-label="Overshoot">20.5%</td><td data-label="Settles">0.90 s</td><td data-label="Use it for">Deliberately exaggerated. Opt in for a win, a star tapped, a drag flung. Tactile's own, not Apple's.</td></tr></tbody></table></div>
 <p class="small">Overshoot is the peak past the target as a fraction of the distance travelled. "Settles" is the time until the motion stays inside 1% of the target, which is the figure <code>TactileSpring.settlingDuration</code> reports.</p>
 
-<h2>Live explorer</h2>
-<p>Move the two sliders and watch the curve and the ball. The maths below is the same equation the library hands to Compose, integrated in the browser.</p>
+<h2 id="live-explorer">Live explorer</h2>
+<p>Move the two sliders and watch the curve and the ball. The explorer simulates the same equation the library hands to Compose, with the stiffness and damping coefficient it derives from those two numbers.</p>
 
 <div class="explorer" id="explorer">
-<div class="explorer-top">
-<div class="explorer-canvas">
+<div class="explorer-grid">
+<div class="explorer-plot">
 <canvas id="spring-canvas" role="img" aria-label="A displacement curve for the current spring, with a marker on the curve and a ball on a track below it"></canvas>
+<p class="explorer-foot" id="explorer-summary">Response 0.50 seconds, damping ratio 0.85, stiffness 157.9, damping coefficient 21.4, estimated overshoot 0.6 percent, settling in about 0.43 seconds.</p>
 </div>
 <div class="explorer-controls">
 <div class="field">
 <div class="row-label"><label for="response">Response</label><output id="response-value" for="response">0.50 s</output></div>
-<input id="response" type="range" min="0.10" max="1.40" step="0.01" value="0.50">
+<input id="response" type="range" min="0.10" max="1.20" step="0.01" value="0.50">
 </div>
 <div class="field">
 <div class="row-label"><label for="damping">Damping ratio</label><output id="damping-value" for="damping">0.85</output></div>
-<input id="damping" type="range" min="0.10" max="1.60" step="0.01" value="0.85">
+<input id="damping" type="range" min="0.10" max="1.50" step="0.01" value="0.85">
 </div>
 <div class="presets" role="group" aria-label="Presets"><button type="button" data-preset data-response="0.5" data-damping="1.0" aria-pressed="false">Smooth</button><button type="button" data-preset data-response="0.5" data-damping="0.85" aria-pressed="false">Snappy</button><button type="button" data-preset data-response="0.5" data-damping="0.7" aria-pressed="false">Bouncy</button><button type="button" data-preset data-response="0.15" data-damping="0.86" aria-pressed="false">Interactive</button><button type="button" data-preset data-response="0.8" data-damping="1.0" aria-pressed="false">Soft</button><button type="button" data-preset data-response="0.55" data-damping="0.45" aria-pressed="false">Elastic</button></div>
 <dl class="readout">
 <div><dt>Stiffness</dt><dd id="out-stiffness">157.9</dd></div>
-<div><dt>Damping</dt><dd id="out-damping">21.4</dd></div>
-<div><dt>Overshoot</dt><dd id="out-overshoot">0.6%</dd></div>
-<div><dt>Settles in</dt><dd id="out-settle">0.43 s</dd></div>
+<div><dt>Damping coefficient</dt><dd id="out-damping">21.4</dd></div>
+<div><dt>Overshoot</dt><dd id="out-overshoot">0.6 %</dd></div>
+<div><dt>Settling</dt><dd id="out-settle">0.43 s</dd></div>
 </dl>
-<div class="explorer-actions"><button type="button" id="explorer-play">Play</button></div>
+<div class="explorer-actions"><button type="button" id="explorer-run">Run</button></div>
+<div class="field">
+<label for="explorer-scrubber">Time</label>
+<input id="explorer-scrubber" type="range" min="0" max="1.5" step="0.0041667" value="0">
 </div>
 </div>
-<p class="explorer-foot"><strong>What this is.</strong> A simulation of the damped-spring equation with the stiffness and damping shown above, run in this page. It is not Compose rendering anything. Compose runs its own spring solver and stops an animation when the remaining distance falls under a visibility threshold, so a real Compose spring can end slightly earlier than the curve here. The overshoot and settling figures use the same formulas as <code>TactileSpring.overshoot</code> and <code>TactileSpring.settlingDuration</code>.</p>
+</div>
+<p class="explorer-foot">This explorer simulates the unit-mass spring equation in JavaScript. It illustrates the response and damping model used by Tactile. It does not run Jetpack Compose's animation engine or reproduce rendering and settling behavior on an Android device.</p>
+<p class="explorer-foot">The simulation uses a fixed step of 1/240 second and an RK4 integrator. The stiffness and damping coefficient shown are the ones <code>TactileSpring</code> reports: <code>k = (2 * PI / response) ^ 2</code> and <code>c = 2 * dampingRatio * omega</code>. The overshoot and settling figures use the same formulas as <code>TactileSpring.overshoot</code> and <code>TactileSpring.settlingDuration</code>. Press Run to start the simulation, or drag the time slider to inspect a single point.</p>
 </div>
 
-<h2>Using a spring</h2>
+<h2 id="using-a-spring">Using a spring</h2>
 <p>Anywhere Compose takes an animation spec, a <code>TactileSpring</code> can give you one.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.TactileSpring
 
@@ -139,7 +179,7 @@ val precise = spring.spec&lt;Float&gt;(visibilityThreshold = 0.001f)</code></pre
 val spec = TactileSpring.Snappy.animatedSpec()</code></pre></figure>
 <p class="note"><code>spec()</code> cannot read a composition local, because it is not a composable function. That is why the reduce-motion decision lives in <code>animatedSpec()</code> and in the components, and never inside the spring itself.</p>
 
-<h2>Custom springs</h2>
+<h2 id="custom-springs">Custom springs</h2>
 <p>Both of Apple's vocabularies are available, plus a copy with one number changed.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>// SwiftUI style
 val a = TactileSpring.of(response = 0.35f, damping = 0.8f)
@@ -152,28 +192,31 @@ val slower = TactileSpring.Snappy.withResponse(0.7f)
 val bouncier = TactileSpring.Snappy.withDampingRatio(0.6f)</code></pre></figure>
 <p><code>from(duration:bounce:)</code> uses the mapping SwiftUI uses: the damping ratio is <code>1 - bounce</code> for a bounce of 0 or more, and <code>1 / (1 + bounce)</code> below 0, so a negative bounce is overdamped. A bounce of 1 is the limit; anything below -1 is rejected.</p>
 
-<h2>Reading a spring</h2>
+<h2 id="reading-a-spring">Reading a spring</h2>
 <div class="table-wrap params"><table><thead><tr><th scope="col">Member</th><th scope="col">Type</th><th scope="col">What it gives you</th></tr></thead><tbody><tr><td data-label="Member"><code>response</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">The perceptual duration, in seconds.</td></tr><tr><td data-label="Member"><code>dampingRatio</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">The damping ratio.</td></tr><tr><td data-label="Member"><code>stiffness</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">The spring constant with unit mass.</td></tr><tr><td data-label="Member"><code>damping</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">The damping coefficient with unit mass.</td></tr><tr><td data-label="Member"><code>overshoot</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">Peak past the target as a fraction of the distance. 0 for critically and over-damped springs.</td></tr><tr><td data-label="Member"><code>settlingDuration</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">Seconds until the motion stays inside 1% of the target.</td></tr><tr><td data-label="Member"><code>duration</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">The iOS 17 duration, which is the same number as the response.</td></tr><tr><td data-label="Member"><code>bounce</code></td><td data-label="Type"><code>Float</code></td><td data-label="What it gives you">The iOS 17 bounce, the inverse of the damping ratio.</td></tr><tr><td data-label="Member"><code>spec()</code></td><td data-label="Type"><code>SpringSpec</code></td><td data-label="What it gives you">The Compose animation spec for <code>Float</code>, or for <code>T</code> with a threshold.</td></tr><tr><td data-label="Member"><code>withResponse</code>, <code>withDampingRatio</code></td><td data-label="Type"><code>TactileSpring</code></td><td data-label="What it gives you">A copy with one number changed.</td></tr></tbody></table></div>
 <p class="small">A <code>TactileSpring</code> rejects a response of 0 or less and a negative damping ratio at construction. A damping ratio of exactly 0 is undamped and will oscillate forever; it is allowed, and rarely what you want.</p>
 
-<h2>What differs from Apple</h2>
+<h2 id="what-differs-from-apple">What differs from Apple</h2>
 <ul><li>The parameters match; the solver does not. Compose stops an animation when the remaining distance falls under a visibility threshold, 0.01 by default, instead of integrating a settling model, so a Compose spring can end marginally earlier than the equivalent Apple spring.</li><li>Apple's <code>blendDuration</code> has no equivalent. Compose keeps velocity across a retarget, which is the part that matters for gestures.</li><li>iOS 17's bounce is the damping ratio inverted, and the two directions of that mapping are on <code>TactileSpring.from(duration:bounce:)</code>.</li><li>Tactile adds two presets Apple does not have. <code>Elastic</code> overshoots by about 20%, past the point Apple describes as too exaggerated for UI, which is why it is never a default.</li></ul>
 <p>Nothing in the library claims identical motion to SwiftUI or UIKit. The presets are Apple's numbers, and the motion is Compose's.</p>
 
-<nav class="pager" aria-label="Pages"><a class="prev" href="quick-start.html"><span>Previous</span>Quick start</a><a class="next" href="haptics.html"><span>Next</span>Haptics</a></nav>
-</main>
+<nav class="pager" aria-label="Pages"><a class="prev" href="./quick-start.html"><span>Previous</span>Quick start</a><a class="next" href="./reduce-motion.html"><span>Next</span>Reduce motion</a></nav>
+    </main>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-two-numbers">The two numbers</a></li><li><a href="#presets">Presets</a></li><li><a href="#live-explorer">Live explorer</a></li><li><a href="#using-a-spring">Using a spring</a></li><li><a href="#custom-springs">Custom springs</a></li><li><a href="#reading-a-spring">Reading a spring</a></li><li><a href="#what-differs-from-apple">What differs from Apple</a></li></ul></nav>
+  </div>
 </div>
 <footer class="foot">
   <div class="built">
-    <img class="avatar big" src="assets/avatar-192.webp" width="46" height="46" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w, assets/avatar-384.webp 384w" sizes="46px">
+    <img class="avatar" src="./assets/avatar-192.webp" width="44" height="44" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w, ./assets/avatar-384.webp 384w" sizes="44px">
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
-      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a><span aria-hidden="true">/</span><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
-  Set in Inter and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+  Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
-<script src="app.js" defer></script>
+<script src="./js/site.js" defer></script>
+<script src="./js/spring-explorer.js" defer></script>
 </body>
 </html>

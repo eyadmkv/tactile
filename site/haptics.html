@@ -6,9 +6,8 @@
 <title>Haptics - Tactile</title>
 <meta name="description" content="Eight semantic haptic events on top of View.performHapticFeedback, with the exact Android constant used at each API level, the fallback chains, and the opt-in path that composes primitives.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="assets/icon.png">
-<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
 try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
@@ -20,74 +19,123 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-    <span>Menu</span>
-  </button>
-  <a class="brand" href="index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    <span class="brand-name">Tactile</span>
+  <a class="brand" href="./index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
+  <details class="mobile-nav">
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation, mobile">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html" aria-current="page">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+  </details>
   <nav class="topnav" aria-label="Elsewhere">
-    <a class="plain" href="https://github.com/eyadmkv/tactile">GitHub</a>
-    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w" sizes="26px"></a>
-    <button class="theme-btn" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+    <a class="desktop-only" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="./assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
   </nav>
 </header>
-<div class="backdrop" hidden></div>
 <div class="shell">
-<aside class="sidebar" id="sidebar">
-<div class="drawer-head"><span class="drawer-title">Tactile</span><button class="drawer-close" type="button" aria-label="Close the navigation"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<nav aria-label="Documentation">
-<p class="nav-label">Getting started</p><ul class="nav-list">
-<li><a href="index.html">Introduction</a></li>
-<li><a href="installation.html">Installation</a></li>
-<li><a href="quick-start.html">Quick start</a></li>
-</ul>
-<p class="nav-label">Foundations</p><ul class="nav-list">
-<li><a href="springs.html">Springs</a></li>
-<li><a href="haptics.html" class="is-here" aria-current="page">Haptics</a></li>
-<li><a href="reduce-motion.html">Reduce motion</a></li>
-</ul>
-<p class="nav-label">Components</p><ul class="nav-list">
-<li><a href="press-scale.html"><span class="mono">pressScale</span></a></li>
-<li><a href="tactile-clickable.html"><span class="mono">tactileClickable</span></a></li>
-<li><a href="spring-offset.html"><span class="mono">springOffset</span></a></li>
-<li><a href="tactile-draggable.html"><span class="mono">tactileDraggable</span></a></li>
-<li><a href="swipe-to-dismiss.html"><span class="mono">tactileSwipeToDismiss</span></a></li>
-<li><a href="overscroll.html">Overscroll</a></li>
-</ul>
-<p class="nav-label">Reference</p><ul class="nav-list">
-<li><a href="accessibility.html">Accessibility</a></li>
-<li><a href="compatibility.html">Device compatibility</a></li>
-<li><a href="customization.html">Customization</a></li>
-<li><a href="api-reference.html">API reference</a></li>
-<li><a href="changelog.html">Changelog</a></li>
-<li><a href="comparison.html">Comparison</a></li>
-</ul>
+  <aside class="sidebar">
+    <nav aria-label="Documentation">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html" aria-current="page">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
 </nav>
-<p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
-</aside>
-<main id="main" tabindex="-1">
+    <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+  </aside>
+  <div class="wrap">
+    <main id="main" tabindex="-1">
+<p class="breadcrumb"><a href="./index.html">Docs</a><span>Haptics</span><span>Haptics</span></p>
 
 <p class="eyebrow">Foundations</p>
 <h1>Haptics</h1>
 <p class="lede">One API for the eight things an interaction can mean, mapped onto Android's own constants so the system setting and the platform's fallbacks do the work.</p>
 
-<h2>The events</h2>
+<h2 id="the-events">The events</h2>
 <p>The vocabulary follows iOS, where the system offers impact, selection and notification feedback. <code>Tick</code> is Tactile's addition for threshold crossings during a drag, which iOS expresses through selection feedback but which Android has a better constant for.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Event</th><th scope="col">Intended use</th></tr></thead><tbody><tr><td data-label="Event"><code>Selection</code></td><td data-label="Intended use">Moving through discrete values: a picker row, a segmented control, a slider detent.</td></tr><tr><td data-label="Event"><code>Tick</code></td><td data-label="Intended use">Crossing a threshold during a drag or a long press. Lighter and more frequent than Selection.</td></tr><tr><td data-label="Event"><code>ImpactLight</code></td><td data-label="Intended use">A small, light collision: a button press, a chip.</td></tr><tr><td data-label="Event"><code>ImpactMedium</code></td><td data-label="Intended use">A moderate collision: a card landing, a toggle flipping.</td></tr><tr><td data-label="Event"><code>ImpactHeavy</code></td><td data-label="Intended use">A heavy collision: a sheet slamming home, a destructive action.</td></tr><tr><td data-label="Event"><code>Success</code></td><td data-label="Intended use">An action succeeded.</td></tr><tr><td data-label="Event"><code>Warning</code></td><td data-label="Intended use">Something needs attention but did not fail.</td></tr><tr><td data-label="Event"><code>Error</code></td><td data-label="Intended use">An action failed.</td></tr></tbody></table></div>
 <p>Haptics are never the only signal for anything. Every component that plays one also changes something visible and reports it to accessibility services, and every event can be turned off without losing information.</p>
 
-<h2>The mapping</h2>
+<h2 id="providing-haptics">Providing haptics</h2>
+<p>Events are played through <code>LocalTactileHaptics</code>, which defaults to <code>TactileHaptics.Disabled</code>. A call outside a provider returns false and plays nothing, so an app has to provide an instance once at the root.</p>
+<figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>@Composable
+fun TactileRoot(content: @Composable () -&gt; Unit) {
+    val haptics = rememberTactileHaptics()
+    val motion = rememberTactileMotion()
+
+    CompositionLocalProvider(
+        LocalTactileHaptics provides haptics,
+        LocalTactileMotion provides motion,
+        content = content,
+    )
+}</code></pre></figure><p><code>rememberTactileHaptics()</code> binds the instance to the current view and context, so it has to be called inside the composition, not remembered in a singleton.</p>
+
+<h2 id="the-mapping">The mapping</h2>
 <p>Every event goes through <code>View.performHapticFeedback</code> with a <code>HapticFeedbackConstants</code> value. That path needs no VIBRATE permission, honours the system touch-feedback setting, and lets the platform substitute its own effect when the device cannot produce the one requested. The constants differ by API level, so each event has an ordered chain.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Event</th><th scope="col">API 24 to 29</th><th scope="col">API 30 to 33</th><th scope="col">API 34 and up</th></tr></thead><tbody><tr><td data-label="Event"><code>Selection</code></td><td data-label="API 24 to 29">CLOCK_TICK (21)</td><td data-label="API 30 to 33">CLOCK_TICK (21)</td><td data-label="API 34 and up">SEGMENT_TICK (34)</td></tr><tr><td data-label="Event"><code>Tick</code></td><td data-label="API 24 to 29">CLOCK_TICK (21)</td><td data-label="API 30 to 33">CLOCK_TICK (21)</td><td data-label="API 34 and up">SEGMENT_FREQUENT_TICK (34)</td></tr><tr><td data-label="Event"><code>ImpactLight</code></td><td data-label="API 24 to 29">VIRTUAL_KEY (5)</td><td data-label="API 30 to 33">VIRTUAL_KEY (5)</td><td data-label="API 34 and up">VIRTUAL_KEY (5)</td></tr><tr><td data-label="Event"><code>ImpactMedium</code></td><td data-label="API 24 to 29">CONTEXT_CLICK (23)</td><td data-label="API 30 to 33">CONTEXT_CLICK (23)</td><td data-label="API 34 and up">CONTEXT_CLICK (23)</td></tr><tr><td data-label="Event"><code>ImpactHeavy</code></td><td data-label="API 24 to 29">LONG_PRESS (3)</td><td data-label="API 30 to 33">LONG_PRESS (3)</td><td data-label="API 34 and up">LONG_PRESS (3)</td></tr><tr><td data-label="Event"><code>Success</code></td><td data-label="API 24 to 29">CLOCK_TICK (21)</td><td data-label="API 30 to 33">CONFIRM (30)</td><td data-label="API 34 and up">CONFIRM (30)</td></tr><tr><td data-label="Event"><code>Warning</code></td><td data-label="API 24 to 29">CONTEXT_CLICK (23)</td><td data-label="API 30 to 33">CONTEXT_CLICK (23)</td><td data-label="API 34 and up">CONTEXT_CLICK (23)</td></tr><tr><td data-label="Event"><code>Error</code></td><td data-label="API 24 to 29">LONG_PRESS (3)</td><td data-label="API 30 to 33">REJECT (30)</td><td data-label="API 34 and up">REJECT (30)</td></tr></tbody></table></div>
 <p>The numbers in brackets are the <code>HapticFeedbackConstants</code> values. Four of these are worth knowing:</p>
 <ul><li><strong>Impact has no Android equivalent.</strong> Android has no impact vocabulary at any level. Light, medium and heavy map to a key click, a context click and a long press buzz, in ascending weight. They are the closest constants, not the same thing.</li><li><strong>Warning has no Android equivalent either.</strong> There is no warning constant at any API level, so Warning always uses <code>CONTEXT_CLICK</code>, chosen so a warning is distinguishable from a success and an error. It is a fallback on every device.</li><li><strong>Selection and Tick are deliberately subtle.</strong> They repeat, sometimes many times per second, so they use the segment ticks from API 34 and <code>CLOCK_TICK</code> below it.</li><li><strong>Success and Error are precise only from API 30.</strong> Below that they fall back to a clock tick and a long press.</li></ul>
 <p><code>HapticCapabilities.eventsUsingFallback</code> reports which of these are on a fallback on the device in hand, so an app can explain itself rather than guess.</p>
 
-<h2>Playing one</h2>
+<h2 id="playing-one">Playing one</h2>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.haptics.rememberTactileHaptics
 
@@ -102,7 +150,7 @@ haptics.perform(TactileHaptic.Success)</code></pre></figure>
 }</code></pre></figure>
 <p class="caution"><strong>A false result is not an error.</strong> It means the view was not attached, the system touch-feedback setting is off, haptics are disabled in the config, or the device declined the effect. Nothing in an interface should depend on the return value.</p>
 
-<h2>Turning them off</h2>
+<h2 id="turning-them-off">Turning them off</h2>
 <p>One switch at the root covers the whole app, and it is the same switch you would wire to a settings row.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.haptics.LocalTactileHapticsConfig
 import com.eyadmkv.tactile.haptics.TactileHapticsConfig
@@ -115,12 +163,12 @@ CompositionLocalProvider(
 <p>Per call, pass <code>haptic = null</code> to <code>tactileClickable</code> or <code>tactileSwipeToDismiss</code>. There is nothing to disable for the modifiers that never play one: <code>pressScale</code>, <code>springOffset</code> and the overscroll effect are silent by design.</p>
 <p>The system setting is honoured by the platform path itself. If a person has switched touch feedback off in Android settings, <code>performHapticFeedback</code> does nothing and Tactile does not try to work around it.</p>
 
-<h2>Capabilities</h2>
+<h2 id="capabilities">Capabilities</h2>
 <p><code>haptics.capabilities</code> describes the device. The haptics bench in the demo app prints it, so a person can see why an event feels different on their phone.</p>
 <div class="table-wrap params"><table><thead><tr><th scope="col">Member</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-label="Member"><code>apiLevel</code></td><td data-label="Type"><code>Int</code></td><td data-label="Meaning">The device's <code>Build.VERSION.SDK_INT</code>.</td></tr><tr><td data-label="Member"><code>hasVibrator</code></td><td data-label="Type"><code>Boolean</code></td><td data-label="Meaning">Whether the device reports a vibrator at all.</td></tr><tr><td data-label="Member"><code>hasAmplitudeControl</code></td><td data-label="Type"><code>Boolean</code></td><td data-label="Meaning">Whether the vibrator can vary intensity, not just switch on and off.</td></tr><tr><td data-label="Member"><code>primitivesSupported</code></td><td data-label="Type"><code>Boolean</code></td><td data-label="Meaning">Whether the composed primitives are available. Always false below API 31.</td></tr><tr><td data-label="Member"><code>eventsUsingFallback</code></td><td data-label="Type"><code>Set&lt;TactileHaptic&gt;</code></td><td data-label="Meaning">The events not using their preferred effect on this device.</td></tr><tr><td data-label="Member"><code>isFullySupported</code></td><td data-label="Type"><code>Boolean</code></td><td data-label="Meaning">True when that set is empty.</td></tr></tbody></table></div>
 <p><code>HapticCapabilities.Unavailable</code> is what a device with no vibrator reports: API level 0, no vibrator, every event in the fallback set.</p>
 
-<h2>Composed effects, off by default</h2>
+<h2 id="composed-effects-off-by-default">Composed effects, off by default</h2>
 <p><code>TactileHapticsConfig(useCustomEffects = true)</code> composes Android's haptic primitives for Success, Warning and Error where the device supports them. It needs the <code>VIBRATE</code> permission and API 30 or later; with neither it falls back to the constants above rather than failing.</p>
 <figure class="code"><figcaption>AndroidManifest.xml</figcaption><pre tabindex="0" role="region" aria-label="AndroidManifest.xml"><code>&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;</code></pre></figure>
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>CompositionLocalProvider(
@@ -133,26 +181,28 @@ CompositionLocalProvider(
 }</code></pre></figure>
 <p>The composed patterns are short on purpose: two primitives 40 ms apart for Success and Warning, two thuds for Error. Android's guidance is that long vibrations read as buzzy, so nothing here runs longer than a moment. This path is off by default because the constants are the path Android recommends, and because it is the only part of the library that needs a permission.</p>
 
-<h2>What Android does not have</h2>
+<h2 id="what-android-does-not-have">What Android does not have</h2>
 <p>iOS has impact soft and rigid styles, a prepared state, and a Core Haptics engine with continuous parameters. Android has none of those as constants. Tactile does not pretend otherwise: soft and rigid are not offered, <code>prepare()</code> is dropped, and continuous haptics are out of scope.</p>
 
-<h2>Testing</h2>
+<h2 id="testing">Testing</h2>
 <p>Haptics cannot be tested off a device. The unit tests can only assert which constant a component asked for, which they do; they cannot say whether a phone produced anything, or how it felt. Real reports live in <a href="https://github.com/eyadmkv/tactile/blob/main/docs/DEVICE_RESULTS.md">docs/DEVICE_RESULTS.md</a>, and the repository has a device haptics report issue template for adding one.</p>
 
-<nav class="pager" aria-label="Pages"><a class="prev" href="springs.html"><span>Previous</span>Springs</a><a class="next" href="reduce-motion.html"><span>Next</span>Reduce motion</a></nav>
-</main>
+<nav class="pager" aria-label="Pages"><a class="prev" href="./reduce-motion.html"><span>Previous</span>Reduce motion</a><a class="next" href="./press-scale.html"><span>Next</span>pressScale</a></nav>
+    </main>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-events">The events</a></li><li><a href="#providing-haptics">Providing haptics</a></li><li><a href="#the-mapping">The mapping</a></li><li><a href="#playing-one">Playing one</a></li><li><a href="#turning-them-off">Turning them off</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#composed-effects-off-by-default">Composed effects, off by default</a></li><li><a href="#what-android-does-not-have">What Android does not have</a></li><li><a href="#testing">Testing</a></li></ul></nav>
+  </div>
 </div>
 <footer class="foot">
   <div class="built">
-    <img class="avatar big" src="assets/avatar-192.webp" width="46" height="46" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w, assets/avatar-384.webp 384w" sizes="46px">
+    <img class="avatar" src="./assets/avatar-192.webp" width="44" height="44" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w, ./assets/avatar-384.webp 384w" sizes="44px">
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
-      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a><span aria-hidden="true">/</span><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
-  Set in Inter and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+  Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
-<script src="app.js" defer></script>
+<script src="./js/site.js" defer></script>
 </body>
 </html>

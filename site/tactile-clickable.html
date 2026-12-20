@@ -6,9 +6,8 @@
 <title>tactileClickable - Tactile</title>
 <meta name="description" content="A click modifier that adds a press scale and one haptic on top of the platform clickable, keeping semantics, focus, keyboard activation and TalkBack behaviour intact.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="assets/icon.png">
-<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
 try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
@@ -20,61 +19,95 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-    <span>Menu</span>
-  </button>
-  <a class="brand" href="index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    <span class="brand-name">Tactile</span>
+  <a class="brand" href="./index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
+  <details class="mobile-nav">
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation, mobile">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html" aria-current="page"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+  </details>
   <nav class="topnav" aria-label="Elsewhere">
-    <a class="plain" href="https://github.com/eyadmkv/tactile">GitHub</a>
-    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w" sizes="26px"></a>
-    <button class="theme-btn" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+    <a class="desktop-only" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="./assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
   </nav>
 </header>
-<div class="backdrop" hidden></div>
 <div class="shell">
-<aside class="sidebar" id="sidebar">
-<div class="drawer-head"><span class="drawer-title">Tactile</span><button class="drawer-close" type="button" aria-label="Close the navigation"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<nav aria-label="Documentation">
-<p class="nav-label">Getting started</p><ul class="nav-list">
-<li><a href="index.html">Introduction</a></li>
-<li><a href="installation.html">Installation</a></li>
-<li><a href="quick-start.html">Quick start</a></li>
-</ul>
-<p class="nav-label">Foundations</p><ul class="nav-list">
-<li><a href="springs.html">Springs</a></li>
-<li><a href="haptics.html">Haptics</a></li>
-<li><a href="reduce-motion.html">Reduce motion</a></li>
-</ul>
-<p class="nav-label">Components</p><ul class="nav-list">
-<li><a href="press-scale.html"><span class="mono">pressScale</span></a></li>
-<li><a href="tactile-clickable.html" class="is-here" aria-current="page"><span class="mono">tactileClickable</span></a></li>
-<li><a href="spring-offset.html"><span class="mono">springOffset</span></a></li>
-<li><a href="tactile-draggable.html"><span class="mono">tactileDraggable</span></a></li>
-<li><a href="swipe-to-dismiss.html"><span class="mono">tactileSwipeToDismiss</span></a></li>
-<li><a href="overscroll.html">Overscroll</a></li>
-</ul>
-<p class="nav-label">Reference</p><ul class="nav-list">
-<li><a href="accessibility.html">Accessibility</a></li>
-<li><a href="compatibility.html">Device compatibility</a></li>
-<li><a href="customization.html">Customization</a></li>
-<li><a href="api-reference.html">API reference</a></li>
-<li><a href="changelog.html">Changelog</a></li>
-<li><a href="comparison.html">Comparison</a></li>
-</ul>
+  <aside class="sidebar">
+    <nav aria-label="Documentation">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html" aria-current="page"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
 </nav>
-<p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
-</aside>
-<main id="main" tabindex="-1">
+    <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+  </aside>
+  <div class="wrap">
+    <main id="main" tabindex="-1">
+<p class="breadcrumb"><a href="./index.html">Docs</a><span>Components</span><span>tactileClickable</span></p>
 
-<p class="eyebrow">Component</p>
 <h1>tactileClickable</h1>
-<p class="lede">A click with a press scale and one haptic, built on the platform <code>clickable</code> so nothing about semantics, focus or TalkBack changes.</p>
-<div class="split"><div class="split-media"><button class="phone" type="button" data-clip data-label="A card pressed and released, with the scale and one light impact" aria-label="A card pressed and released, with the scale and one light impact. Play the clip"><video class="clip" src="assets/previews/clips/press.mp4" poster="assets/previews/stills/clickable-01-resting.png" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="clip-control" aria-hidden="true"><svg class="icon-play" viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></span></button><div class="states" role="group" aria-label="Jump to a state"><button class="chip" type="button" data-time="0.0" aria-pressed="false">Resting<span class="stamp">0.0s</span></button><button class="chip" type="button" data-time="0.2" aria-pressed="false">Pressed<span class="stamp">0.2s</span></button><button class="chip" type="button" data-time="0.65" aria-pressed="false">Released<span class="stamp">0.7s</span></button></div><p class="cap">Recorded from the component in this repository: press at 0:00, the haptic and the scale at 0:00.1, release at 0:00.5. The clip has no sound and says nothing about haptics.</p></div><div class="split-code"><figure class="code"><figcaption>Every parameter</figcaption><pre tabindex="0" role="region" aria-label="Every parameter"><code>Modifier.tactileClickable(
+<p class="lede">A standard Compose click with an optional press scale and an optional haptic, built on the platform <code>clickable</code> so nothing about semantics, focus or TalkBack changes.</p>
+<div class="preview"><div class="preview-media"><figure class="phone"><div class="screen"><video controls playsinline preload="none" poster="./assets/previews/stills/clickable-01-resting.png" aria-label="The recorded clip, 1.0 s. The press starts at 0.1 s and the release at 0.6 s. It has no sound, and it says nothing about haptics."><source src="./assets/previews/clips/press.mp4" type="video/mp4"></video><img class="still" src="./assets/previews/stills/clickable-01-resting.png" alt="A card at rest, before the press" width="822" height="1782"></div><figcaption>Resting: the card at full scale.</figcaption></figure><div class="states" role="group" aria-label="State"><button class="chip" type="button" data-state data-src="./assets/previews/stills/clickable-01-resting.png" data-alt="A card at rest, before the press" data-caption="Resting: the card at full scale." aria-pressed="true">Resting</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/clickable-02-pressed.png" data-alt="The card held down, scaled to 0.9" data-caption="Pressed: the card at 0.9 of its size." aria-pressed="false">Pressed</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/clickable-03-released.png" data-alt="The card after release, on its way back" data-caption="Released: the card springing back to full scale." aria-pressed="false">Released</button></div><button class="watch" type="button" data-watch>Watch the recording</button></div><div class="preview-code"><figure class="code"><figcaption>Every parameter</figcaption><pre tabindex="0" role="region" aria-label="Every parameter"><code>Modifier.tactileClickable(
     onClick = { open(item) },
     enabled = true,
     onClickLabel = "Open item",
@@ -85,36 +118,40 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
     // null drops the haptic
     haptic = TactileHaptic.ImpactLight,
 )</code></pre></figure></div></div>
-<h2>Parameters</h2>
-<div class="table-wrap params"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-label="Parameter"><code>onClick</code></td><td data-label="Type"><span class="kind">() -&gt; Unit</span></td><td data-label="Default"><span class="dim">none</span></td><td data-label="What it does">Invoked once per click, through the platform click handling.</td></tr><tr><td data-label="Parameter"><code>enabled</code></td><td data-label="Type"><span class="kind">Boolean</span></td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether the element accepts clicks. Also gates the scale and the haptic.</td></tr><tr><td data-label="Parameter"><code>onClickLabel</code></td><td data-label="Type"><span class="kind">String?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">The label TalkBack reads for the click action, for example "Open settings".</td></tr><tr><td data-label="Parameter"><code>role</code></td><td data-label="Type"><span class="kind">Role?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">The element's role, for example <code>Role.Button</code>.</td></tr><tr><td data-label="Parameter"><code>interactionSource</code></td><td data-label="Type"><span class="kind">MutableInteractionSource?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">An optional source to share with <a href="press-scale.html">pressScale</a>, so both react to one press. A new one is remembered when you pass null.</td></tr><tr><td data-label="Parameter"><code>pressScale</code></td><td data-label="Type"><span class="kind">Float?</span></td><td data-label="Default"><code>0.96f</code></td><td data-label="What it does">The pressed scale, or null to disable the scale.</td></tr><tr><td data-label="Parameter"><code>spring</code></td><td data-label="Type"><span class="kind">TactileSpring</span></td><td data-label="Default"><code>TactileSpring.Snappy</code></td><td data-label="What it does">The spring used by the scale.</td></tr><tr><td data-label="Parameter"><code>haptic</code></td><td data-label="Type"><span class="kind">TactileHaptic?</span></td><td data-label="Default"><code>TactileHaptic.ImpactLight</code></td><td data-label="What it does">The event played when the press begins, or null for no haptic.</td></tr></tbody></table></div>
-<h2>Behaviour and states</h2>
-<ul><li><strong>Resting.</strong> Scale 1, no haptic, waiting.</li><li><strong>Pressed.</strong> The scale animates to <code>pressScale</code> and the haptic plays, both at the moment the press begins.</li><li><strong>Released.</strong> The scale springs back. The click fires through the platform handler.</li><li><strong>Cancelled.</strong> A press that slides away cancels: the scale returns, no click fires, and the haptic has already played.</li><li><strong>Disabled.</strong> No click, no scale, no haptic, and the element is announced as disabled.</li><li>The ripple is gone: <code>indication = null</code> is passed to <code>clickable</code>, so the press feedback is the scale and the haptic rather than a ripple underneath them.</li><li>If <code>pressScale</code> is null the modifier is exactly <code>clickable</code> plus the haptic. If <code>haptic</code> is null it is <code>clickable</code> plus the scale.</li></ul>
-<p class="caution"><strong>The haptic plays at press start, not on success.</strong> That is the honest reading of the code: it is fired from <code>PressInteraction.Press</code>, before the gesture has completed. A press that the user drags off the element still played it.</p>
+<p class="note"><strong>The haptic needs the composition local.</strong> <code>tactileClickable</code> plays its haptic through <code>LocalTactileHaptics</code>, which defaults to <code>TactileHaptics.Disabled</code>. Provide <code>rememberTactileHaptics()</code> at the root of the app or the haptic is a silent no-op. The setup is on <a href="./quick-start.html">Quick start</a>.</p>
 
-<h2>Accessibility</h2>
-<ul><li>Semantics come from the platform <code>clickable</code>, so role, label, enabled state, click action and the focus ring are exactly what any other Compose clickable element reports.</li><li>Keyboard activation works: Enter and Space on a focused element produce the same click, and the same haptic.</li><li>TalkBack activation through the accessibility action produces the click. The haptic is additive and never the only feedback.</li><li>Pass <code>onClickLabel</code> when the visible text does not say what happens. "Open item" is better than nothing; the item's name is better still.</li><li>With reduce motion on, the scale snaps and the click and haptic are unchanged.</li></ul>
-<h2>Haptics</h2>
-<p>One event, at press start, defaulting to <code>ImpactLight</code>. Set <code>haptic = null</code> to drop it, or choose another event from the vocabulary.</p>
+<h2 id="parameters">Parameters</h2>
+<div class="table-wrap params"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-label="Parameter"><code>onClick</code></td><td data-label="Type"><span class="kind">() -&gt; Unit</span></td><td data-label="Default"><span class="dim">none</span></td><td data-label="What it does">Invoked once per click, through the platform click handling.</td></tr><tr><td data-label="Parameter"><code>enabled</code></td><td data-label="Type"><span class="kind">Boolean</span></td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether the element accepts clicks. Also gates the scale and the haptic.</td></tr><tr><td data-label="Parameter"><code>onClickLabel</code></td><td data-label="Type"><span class="kind">String?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">The label TalkBack reads for the click action, for example "Open settings".</td></tr><tr><td data-label="Parameter"><code>role</code></td><td data-label="Type"><span class="kind">Role?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">The element's role, for example <code>Role.Button</code>.</td></tr><tr><td data-label="Parameter"><code>interactionSource</code></td><td data-label="Type"><span class="kind">MutableInteractionSource?</span></td><td data-label="Default"><code>null</code></td><td data-label="What it does">An optional source to share with <a href="./press-scale.html">pressScale</a>. A new one is remembered when you pass null.</td></tr><tr><td data-label="Parameter"><code>pressScale</code></td><td data-label="Type"><span class="kind">Float?</span></td><td data-label="Default"><code>0.96f</code></td><td data-label="What it does">The pressed scale, or null to disable the scale.</td></tr><tr><td data-label="Parameter"><code>spring</code></td><td data-label="Type"><span class="kind">TactileSpring</span></td><td data-label="Default"><code>TactileSpring.Snappy</code></td><td data-label="What it does">The spring used by the scale.</td></tr><tr><td data-label="Parameter"><code>haptic</code></td><td data-label="Type"><span class="kind">TactileHaptic?</span></td><td data-label="Default"><code>TactileHaptic.ImpactLight</code></td><td data-label="What it does">The event played when the press begins, or null for no haptic.</td></tr></tbody></table></div>
+<h2 id="behaviour-and-states">Behaviour and states</h2>
+<ul><li><strong>Resting.</strong> Scale 1, no haptic, waiting.</li><li><strong>Pressed.</strong> The scale animates to <code>pressScale</code> and the haptic plays, both at the moment the press begins.</li><li><strong>Released.</strong> The scale springs back. The click fires through the platform handler.</li><li><strong>Cancelled.</strong> A press that slides away cancels: the scale returns, no click fires, and the haptic has already played.</li><li><strong>Disabled.</strong> No click, no scale, no haptic, and the element is announced as disabled.</li><li>The ripple is gone: <code>indication = null</code> is passed to <code>clickable</code>, so the press feedback is the scale and the haptic rather than a ripple underneath them.</li><li>If <code>pressScale</code> is null the modifier is exactly <code>clickable</code> plus the haptic. If <code>haptic</code> is null it is <code>clickable</code> plus the scale.</li><li><strong>Compatibility.</strong> minSdk 24, Compose foundation and ui, no Material required, no API-level differences in the modifier itself.</li></ul>
+<p class="caution"><strong>The haptic plays at press start, not on success.</strong> It is fired from <code>PressInteraction.Press</code>, before the gesture has completed. A press that the user drags off the element still played it.</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>Semantics come from the platform <code>clickable</code>, so role, label, enabled state, click action and focus are exactly what any other Compose clickable element reports.</li><li>Keyboard activation works: Enter and Space on a focused element produce the same click, and the same haptic.</li><li>TalkBack activation through the accessibility action produces the click. The haptic is additive and never the only feedback.</li><li>Pass <code>onClickLabel</code> when the visible text does not say what happens.</li><li>With reduce motion on, the scale snaps and the click and haptic are unchanged.</li></ul>
+<h2 id="haptics">Haptics</h2>
+<p>One event, at press start, defaulting to <code>ImpactLight</code>. Set <code>haptic = null</code> to drop it, or choose another event from the vocabulary. It plays only when <code>LocalTactileHaptics</code> has been provided with a working instance.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Event</th><th scope="col">API 24 to 33</th><th scope="col">API 34 and up</th><th scope="col">Fallback?</th></tr></thead><tbody><tr><td data-label="Event"><code>ImpactLight</code></td><td data-label="API 24 to 33">VIRTUAL_KEY (5)</td><td data-label="API 34 and up">VIRTUAL_KEY (5)</td><td data-label="Fallback?">No. The constant exists at every supported level.</td></tr><tr><td data-label="Event"><code>ImpactMedium</code></td><td data-label="API 24 to 33">CONTEXT_CLICK (23)</td><td data-label="API 34 and up">CONTEXT_CLICK (23)</td><td data-label="Fallback?">No.</td></tr><tr><td data-label="Event"><code>ImpactHeavy</code></td><td data-label="API 24 to 33">LONG_PRESS (3)</td><td data-label="API 34 and up">LONG_PRESS (3)</td><td data-label="Fallback?">No.</td></tr></tbody></table></div>
-<p>All three are still substitutions for something Android does not have: there is no impact vocabulary in <code>HapticFeedbackConstants</code>. A key click, a context click and a long press are the closest constants, in ascending weight. The full chain for every event, including what happens below API 23, is on the <a href="haptics.html">Haptics</a> page.</p>
+<p>All three are still substitutions for something Android does not have: there is no impact vocabulary in <code>HapticFeedbackConstants</code>. A key click, a context click and a long press are the closest constants, in ascending weight. The full chain is on the <a href="./haptics.html">Haptics</a> page.</p>
 
-<h2>Compatibility</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><td data-label="Item">minSdk</td><td data-label="Value">24</td></tr><tr><td data-label="Item">Compose</td><td data-label="Value">foundation and ui.</td></tr><tr><td data-label="Item">API differences</td><td data-label="Value">None in the modifier. The constant it plays depends on the API level, as the table above shows.</td></tr><tr><td data-label="Item">Material</td><td data-label="Value">Not required. It works beside Material components, and inside one, because it only adds a modifier.</td></tr></tbody></table></div>
+<h2 id="related-apis">Related APIs</h2>
+<ul><li><a href="./press-scale.html">pressScale</a> for the scale alone, with your own click handling.</li><li><a href="./haptics.html">Haptics</a> for the event vocabulary and the composition local.</li><li><a href="./quick-start.html">Quick start</a> for the root setup that makes the haptic play.</li><li>Source: <code>src/main/kotlin/com/eyadmkv/tactile/TactilePress.kt</code>.</li></ul>
 
-<nav class="pager" aria-label="Pages"><a class="prev" href="press-scale.html"><span>Previous</span>pressScale</a><a class="next" href="spring-offset.html"><span>Next</span>springOffset</a></nav>
-</main>
+<nav class="pager" aria-label="Pages"><a class="prev" href="./press-scale.html"><span>Previous</span>pressScale</a><a class="next" href="./spring-offset.html"><span>Next</span>springOffset</a></nav>
+    </main>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#parameters">Parameters</a></li><li><a href="#behaviour-and-states">Behaviour and states</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#related-apis">Related APIs</a></li></ul></nav>
+  </div>
 </div>
 <footer class="foot">
   <div class="built">
-    <img class="avatar big" src="assets/avatar-192.webp" width="46" height="46" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w, assets/avatar-384.webp 384w" sizes="46px">
+    <img class="avatar" src="./assets/avatar-192.webp" width="44" height="44" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w, ./assets/avatar-384.webp 384w" sizes="44px">
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
-      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a><span aria-hidden="true">/</span><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
-  Set in Inter and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+  Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
-<script src="app.js" defer></script>
+<script src="./js/site.js" defer></script>
 </body>
 </html>

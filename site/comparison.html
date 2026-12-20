@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparison - Tactile</title>
-<meta name="description" content="How Tactile compares with using Compose's spring directly, with Material's interaction feedback, with hand-written gesture code, and with a full Cupertino widget set.">
+<meta name="description" content="How Tactile relates to what Compose already provides and to Apple's interaction model: what is mapped, what is a substitute, and what stays platform-specific.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="assets/icon.png">
-<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
 <script>
 (function(){var r=document.documentElement,q=null,s=null;
 try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
@@ -20,92 +19,123 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
-    <span>Menu</span>
-  </button>
-  <a class="brand" href="index.html">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    <span class="brand-name">Tactile</span>
+  <a class="brand" href="./index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span>Tactile</span>
     <span class="ver">0.1.0</span>
   </a>
+  <details class="mobile-nav">
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation, mobile">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html" aria-current="page">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
+</nav>
+  </details>
   <nav class="topnav" aria-label="Elsewhere">
-    <a class="plain" href="https://github.com/eyadmkv/tactile">GitHub</a>
-    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w" sizes="26px"></a>
-    <button class="theme-btn" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+    <a class="desktop-only" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="./assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
   </nav>
 </header>
-<div class="backdrop" hidden></div>
 <div class="shell">
-<aside class="sidebar" id="sidebar">
-<div class="drawer-head"><span class="drawer-title">Tactile</span><button class="drawer-close" type="button" aria-label="Close the navigation"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<nav aria-label="Documentation">
-<p class="nav-label">Getting started</p><ul class="nav-list">
-<li><a href="index.html">Introduction</a></li>
-<li><a href="installation.html">Installation</a></li>
-<li><a href="quick-start.html">Quick start</a></li>
-</ul>
-<p class="nav-label">Foundations</p><ul class="nav-list">
-<li><a href="springs.html">Springs</a></li>
-<li><a href="haptics.html">Haptics</a></li>
-<li><a href="reduce-motion.html">Reduce motion</a></li>
-</ul>
-<p class="nav-label">Components</p><ul class="nav-list">
-<li><a href="press-scale.html"><span class="mono">pressScale</span></a></li>
-<li><a href="tactile-clickable.html"><span class="mono">tactileClickable</span></a></li>
-<li><a href="spring-offset.html"><span class="mono">springOffset</span></a></li>
-<li><a href="tactile-draggable.html"><span class="mono">tactileDraggable</span></a></li>
-<li><a href="swipe-to-dismiss.html"><span class="mono">tactileSwipeToDismiss</span></a></li>
-<li><a href="overscroll.html">Overscroll</a></li>
-</ul>
-<p class="nav-label">Reference</p><ul class="nav-list">
-<li><a href="accessibility.html">Accessibility</a></li>
-<li><a href="compatibility.html">Device compatibility</a></li>
-<li><a href="customization.html">Customization</a></li>
-<li><a href="api-reference.html">API reference</a></li>
-<li><a href="changelog.html">Changelog</a></li>
-<li><a href="comparison.html" class="is-here" aria-current="page">Comparison</a></li>
-</ul>
+  <aside class="sidebar">
+    <nav aria-label="Documentation">
+<div class="nav-group"><h2>Getting started</h2><ul class="nav-list">
+<li><a href="./index.html">Introduction</a></li>
+<li><a href="./installation.html">Installation</a></li>
+<li><a href="./quick-start.html">Quick start</a></li>
+</ul></div>
+<div class="nav-group"><h2>Motion</h2><ul class="nav-list">
+<li><a href="./springs.html">Springs</a></li>
+<li><a href="./reduce-motion.html">Reduce motion</a></li>
+</ul></div>
+<div class="nav-group"><h2>Haptics</h2><ul class="nav-list">
+<li><a href="./haptics.html">Haptics</a></li>
+</ul></div>
+<div class="nav-group"><h2>Components</h2><ul class="nav-list">
+<li><a href="./press-scale.html"><span class="code-name">pressScale</span></a></li>
+<li><a href="./tactile-clickable.html"><span class="code-name">tactileClickable</span></a></li>
+<li><a href="./spring-offset.html"><span class="code-name">springOffset</span></a></li>
+<li><a href="./tactile-draggable.html"><span class="code-name">tactileDraggable</span></a></li>
+<li><a href="./tactile-swipe-to-dismiss.html"><span class="code-name">tactileSwipeToDismiss</span></a></li>
+<li><a href="./overscroll.html">Overscroll</a></li>
+</ul></div>
+<div class="nav-group"><h2>Guides</h2><ul class="nav-list">
+<li><a href="./accessibility.html">Accessibility</a></li>
+<li><a href="./device-compatibility.html">Device compatibility</a></li>
+<li><a href="./customization.html">Customization</a></li>
+</ul></div>
+<div class="nav-group"><h2>Reference</h2><ul class="nav-list">
+<li><a href="./api-reference.html">API reference</a></li>
+<li><a href="./comparison.html" aria-current="page">Comparison</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+</ul></div>
 </nav>
-<p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
-</aside>
-<main id="main" tabindex="-1">
+    <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+  </aside>
+  <div class="wrap">
+    <main id="main" tabindex="-1">
+<p class="breadcrumb"><a href="./index.html">Docs</a><span>Reference</span><span>Comparison</span></p>
 
-<p class="eyebrow">Reference</p>
 <h1>Comparison</h1>
-<p class="lede">Tactile is a thin layer over things Compose already does. Here is what it adds, and when you should not use it.</p>
+<p class="lede">Tactile is a thin layer over things Compose already does. This page is about which parts are mappings of Apple's model, which are Compose's own facilities with a wrapper, and which have no equivalent on either side.</p>
 
-<h2>At a glance</h2>
-<div class="table-wrap params"><table><thead><tr><th scope="col">Concern</th><th scope="col">Compose alone</th><th scope="col">Material components</th><th scope="col">Hand-written</th><th scope="col">Tactile</th></tr></thead><tbody><tr><td data-label="Concern">Apple's spring vocabulary</td><td data-label="Compose alone">No. Damping ratio and stiffness only.</td><td data-label="Material components">No.</td><td data-label="Hand-written">If you write the conversion.</td><td data-label="Tactile">Response and damping ratio, both factories, six presets.</td></tr><tr><td data-label="Concern">Derived figures</td><td data-label="Compose alone">No.</td><td data-label="Material components">No.</td><td data-label="Hand-written">If you write the maths.</td><td data-label="Tactile">Stiffness, damping, overshoot, settling time on the spring.</td></tr><tr><td data-label="Concern">Press feedback</td><td data-label="Compose alone"><code>clickable</code> with an indication.</td><td data-label="Material components">Ripple, and Material state layers.</td><td data-label="Hand-written">A custom modifier or a composable per element.</td><td data-label="Tactile">Scale plus one haptic, drawn without recomposing.</td></tr><tr><td data-label="Concern">Haptic vocabulary</td><td data-label="Compose alone"><code>performHapticFeedback</code> with raw constants.</td><td data-label="Material components">Same.</td><td data-label="Hand-written">Same, per call site.</td><td data-label="Tactile">Eight events with a documented chain by API level.</td></tr><tr><td data-label="Concern">Which events are on a fallback</td><td data-label="Compose alone">You work it out per call.</td><td data-label="Material components">You work it out per call.</td><td data-label="Hand-written">You work it out per call.</td><td data-label="Tactile"><code>capabilities.eventsUsingFallback</code>.</td></tr><tr><td data-label="Concern">Drag with anchors</td><td data-label="Compose alone"><code>anchoredDraggable</code>, with no rubber band or ticks.</td><td data-label="Material components">Bottom sheets, for their own case.</td><td data-label="Hand-written">A gesture detector and a settle animation.</td><td data-label="Tactile">Anchors, rubber band, a tick per anchor, velocity-aware settle.</td></tr><tr><td data-label="Concern">Swipe to dismiss</td><td data-label="Compose alone"><code>SwipeToDismissBox</code> in Material.</td><td data-label="Material components">Its own component.</td><td data-label="Hand-written">A gesture detector and an animation.</td><td data-label="Tactile">Travel or velocity, threshold haptic, a Dismiss accessibility action.</td></tr><tr><td data-label="Concern">Overscroll</td><td data-label="Compose alone">The platform effect, glow or stretch.</td><td data-label="Material components">The platform effect.</td><td data-label="Hand-written">A nested scroll connection and a lot of testing.</td><td data-label="Tactile">An iOS rubber band as a real <code>OverscrollEffect</code>.</td></tr><tr><td data-label="Concern">Reduce motion</td><td data-label="Compose alone">Each animation decides for itself.</td><td data-label="Material components">Each component decides for itself.</td><td data-label="Hand-written">Each animation decides for itself.</td><td data-label="Tactile">One local, resolved for every component and for <code>animatedSpec()</code>.</td></tr></tbody></table></div>
-<h2>Against Compose's own spring</h2>
-<p>Compose's <code>spring(dampingRatio, stiffness)</code> is a good solver and Tactile does not replace it. <code>TactileSpring.spec()</code> returns exactly that call, with the two numbers converted from Apple's. What you gain is a vocabulary you can read off a design spec, and the derived figures you would otherwise compute by hand. What you do not gain is different motion: it is the same solver underneath.</p>
+<h2 id="against-compose-s-own-facilities">Against Compose's own facilities</h2>
+<div class="table-wrap params"><table><thead><tr><th scope="col">Concern</th><th scope="col">Native Compose</th><th scope="col">Tactile</th></tr></thead><tbody><tr><td data-label="Concern">Spring parameters</td><td data-label="Native Compose"><code>spring(dampingRatio, stiffness)</code>. No vocabulary above it.</td><td data-label="Tactile"><code>TactileSpring</code> takes Apple's response and damping ratio, converts to those two numbers, and exposes the derived stiffness, damping, overshoot and settling time.</td></tr><tr><td data-label="Concern">Spring presets</td><td data-label="Native Compose">None. Every call site picks its own numbers.</td><td data-label="Tactile">Six named presets, four of them Apple's own numbers.</td></tr><tr><td data-label="Concern">Press feedback</td><td data-label="Native Compose"><code>clickable</code> with an indication. Material supplies a ripple.</td><td data-label="Tactile">A scale drawn without recomposing, plus one haptic. <code>indication = null</code>, so the ripple is gone.</td></tr><tr><td data-label="Concern">Haptics</td><td data-label="Native Compose"><code>performHapticFeedback</code> with raw constants, per call site.</td><td data-label="Tactile">Eight semantic events with an ordered chain by API level, and <code>capabilities.eventsUsingFallback</code>.</td></tr><tr><td data-label="Concern">Drag between positions</td><td data-label="Native Compose"><code>anchoredDraggable</code>: anchors and a settle, no rubber band and no ticks.</td><td data-label="Tactile">Anchors, a rubber band past the ends, a tick per anchor crossed, and the same accessibility actions.</td></tr><tr><td data-label="Concern">Swipe to dismiss</td><td data-label="Native Compose">Material's <code>SwipeToDismissBox</code>.</td><td data-label="Tactile">Travel or velocity, a threshold haptic, and a Dismiss action, with no Material dependency.</td></tr><tr><td data-label="Concern">Overscroll</td><td data-label="Native Compose">The platform effect: a glow on older releases, a stretch on newer ones.</td><td data-label="Tactile">An iOS rubber band, as a real <code>OverscrollEffect</code>.</td></tr><tr><td data-label="Concern">Reduce motion</td><td data-label="Native Compose">Each animation decides for itself.</td><td data-label="Tactile">One local, resolved for every component and for <code>animatedSpec()</code>.</td></tr></tbody></table></div>
+<p>What you gain over Compose alone is a vocabulary you can read off a design spec, the derived figures you would otherwise compute by hand, and the gesture details that get skipped when they are written in a hurry. What you do not gain is a different solver: <code>TactileSpring.spec()</code> returns Compose's own <code>spring</code> call.</p>
 
-<h2>Against Material components</h2>
-<p>Material's press feedback is a ripple and a state layer. Tactile's is a scale and a haptic. They are different design languages, and a screen that mixes them looks like it does. If the rest of the app is Material, use Material's feedback and Tactile's springs; if it is not, <code>tactileClickable</code> is the replacement for <code>clickable</code> and not for <code>Button</code>.</p>
+<h2 id="against-apple-s-model">Against Apple's model</h2>
+<div class="table-wrap params"><table><thead><tr><th scope="col">Apple's interaction</th><th scope="col">What Tactile maps</th><th scope="col">What stays platform-specific</th></tr></thead><tbody><tr><td data-label="Apple's interaction">Spring response and damping ratio, and the iOS 17 duration and bounce pair</td><td data-label="What Tactile maps">Both factories, with the same conversion Apple documents, plus the presets.</td><td data-label="What stays platform-specific">The solver. Compose stops at a visibility threshold, so settling is close but not identical.</td></tr><tr><td data-label="Apple's interaction">Impact, selection and notification feedback</td><td data-label="What Tactile maps">Eight events, including a Tick for threshold crossings, mapped onto Android's action constants.</td><td data-label="What stays platform-specific">The feel. Android has no impact vocabulary at all, so light, medium and heavy are a key click, a context click and a long press.</td></tr><tr><td data-label="Apple's interaction">Soft and rigid impact styles, prepared generators, continuous haptics</td><td data-label="What Tactile maps">Nothing.</td><td data-label="What stays platform-specific">Android has no equivalent constants. Tactile does not offer them.</td></tr><tr><td data-label="Apple's interaction">Rubber band overscroll</td><td data-label="What Tactile maps">The same curve, as an <code>OverscrollEffect</code>.</td><td data-label="What stays platform-specific">Fling behaviour and the platform's own edge effects on containers you do not hand it to.</td></tr><tr><td data-label="Apple's interaction">Reduce motion</td><td data-label="What Tactile maps">The same intent, read from Android's animator duration scale.</td><td data-label="What stays platform-specific">The setting itself, and any in-app override you add.</td></tr></tbody></table></div>
+<h2 id="against-a-cupertino-widget-set">Against a Cupertino widget set</h2>
+<p>compose-cupertino and similar projects give you the components: switches, sliders, navigation bars, dialogs. Tactile gives you the behaviour and no components at all. If you want the widgets, use the widget set, and take Tactile for the motion and haptics if you want Apple's numbers under your own components.</p>
 
-<h2>Against hand-written gesture code</h2>
-<p>All of it is writable by hand. The drag and swipe modifiers in this library are a few hundred lines each, mostly <code>Modifier.Node</code> plumbing, touch slop handling, a <code>VelocityTracker</code> and a <code>MutatorMutex</code> so a settle and a new drag cannot fight. The reason to take the dependency is not that the maths is hard; it is that the details that make it feel right (velocity handoff, ticks only during the finger drag, the accessibility action, the reduce-motion path) are the details that get skipped when it is written in a hurry.</p>
-
-<h2>Against a Cupertino widget set</h2>
-<p>compose-cupertino and similar projects give you the components: switches, sliders, navigation bars, dialogs. Tactile gives you the behaviour and no components at all. They are not alternatives; if you want the widgets, use the widget set, and take Tactile for the motion and haptics if you want Apple's numbers under your own components. Tactile does not include blur, glass, icons or page transitions, and it will not.</p>
-
-<h2>When not to use it</h2>
+<h2 id="when-not-to-use-it">When not to use it</h2>
 <ul><li>You need a widget set, not an interaction layer.</li><li>You target Compose Multiplatform or iOS.</li><li>You need continuous haptics, prepared effects, or iOS's soft and rigid impact styles. Android has no equivalent constants and Tactile does not pretend it does.</li><li>You are on a Compose version older than the one the library compiles against and cannot raise it.</li><li>You want keyframe or tween animation. That is Compose's animation library, and Tactile has nothing to add to it.</li></ul>
 
-<nav class="pager" aria-label="Pages"><a class="prev" href="changelog.html"><span>Previous</span>Changelog</a></nav>
-</main>
+<nav class="pager" aria-label="Pages"><a class="prev" href="./api-reference.html"><span>Previous</span>API reference</a><a class="next" href="./changelog.html"><span>Next</span>Changelog</a></nav>
+    </main>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#against-compose-s-own-facilities">Against Compose's own facilities</a></li><li><a href="#against-apple-s-model">Against Apple's model</a></li><li><a href="#against-a-cupertino-widget-set">Against a Cupertino widget set</a></li><li><a href="#when-not-to-use-it">When not to use it</a></li></ul></nav>
+  </div>
 </div>
 <footer class="foot">
   <div class="built">
-    <img class="avatar big" src="assets/avatar-192.webp" width="46" height="46" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w, assets/avatar-384.webp 384w" sizes="46px">
+    <img class="avatar" src="./assets/avatar-192.webp" width="44" height="44" alt="Eyad (eyadmkv)" srcset="./assets/avatar-96.webp 96w, ./assets/avatar-192.webp 192w, ./assets/avatar-384.webp 384w" sizes="44px">
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
-      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a><span aria-hidden="true">/</span><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
-  Set in Inter and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+  Set in IBM Plex Sans and IBM Plex Mono, both under the SIL Open Font License 1.1.</p>
 </footer>
-<script src="app.js" defer></script>
+<script src="./js/site.js" defer></script>
 </body>
 </html>
