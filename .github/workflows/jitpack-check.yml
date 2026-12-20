@@ -23,3 +23,5 @@ jobs:
           test -f ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.aar
           test -f ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom
           grep -q '<artifactId>tactile</artifactId>' ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom
+      - name: Check the declared dependencies
+        run: python3 scripts/check-published-pom.py ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom

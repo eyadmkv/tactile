@@ -273,7 +273,7 @@ Passing it to the container is the whole contract: the container feeds it scroll
 
 ## Performance
 
-Press, drag and offset animations are implemented as `Modifier.Node`s and read their state inside `graphicsLayer`/draw lambdas, so pressing does not recompose your content. The unit tests count compositions to keep that true.
+Press, drag and offset animations are implemented as `Modifier.Node`s and read their state inside `graphicsLayer`/draw lambdas, so moving content does not recompose it. The unit tests count compositions for a press, a drag and a spring offset to keep that true. Releasing a drag changes the current anchor once, and that is the only composition a gesture costs.
 
 ## Accessibility and compatibility
 
@@ -286,6 +286,7 @@ Press, drag and offset animations are implemented as `Modifier.Node`s and read t
 ## Demo app and docs
 
 - **Demo app.** Motion lab (race springs, tune response and damping, see the derived stiffness), haptics bench, and an interaction playground, each with copyable code. Build it with `./gradlew -p demo assembleDebug`.
+- **Social preview.** `docs/assets/social-preview.png`, 1280x640, for the repository's social preview setting and for link cards.
 - **Docs site.** Component pages with the recorded previews, code and parameter tables. The site is in `site/` and the `pages` workflow publishes it to https://eyadmkv.github.io/tactile once GitHub Pages is switched on for this repository (Settings, Pages, Source: GitHub Actions).
 - **API reference.** Dokka is not set up yet, so there is no generated reference to link to. Until then, the sources and the KDoc are the reference.
 

@@ -15,13 +15,17 @@ inferred. Where something has not been run, it says so.
 
 | Command | Result |
 | --- | --- |
-| `./gradlew :testDebugUnitTest` | BUILD SUCCESSFUL, 95 tests, 0 failures |
+| `./gradlew :testDebugUnitTest` | BUILD SUCCESSFUL, 104 tests, 0 failures |
 
-The 95 are: `TactileSpringTest` 14, `HapticMappingTest` 7, `TactileHapticsTest` 5,
-`InteractionTest` 5, `TactileDraggableTest` 12, `TactileSwipeToDismissTest` 12,
+The 104 are: `TactileSpringTest` 14, `HapticMappingTest` 7, `TactileHapticsTest` 5,
+`InteractionTest` 8, `TactileDraggableTest` 12, `TactileSwipeToDismissTest` 12,
 `TactileOverscrollComposeTest` 4, `TactileOverscrollEffectTest` 5, `TactileRubberBandTest` 5,
-`ComponentRenderTest` 26. The render tests assert what they render: that each file was written, that
+`ComponentRenderTest` 32. The render tests assert what they render: that each file was written, that
 a clip wrote every frame it was asked for, and that a press produces one click.
+
+The composition tests count how often the content of a modifier recomposes. A press, a drag and a
+spring offset all move content without recomposing it; releasing a drag updates the current anchor
+once, which is the only composition a gesture costs.
 
 These tests caught two defects that reading the code had not:
 
@@ -46,6 +50,16 @@ The stills were opened and checked by eye: press scale resting and held down, sp
 140 ms into the flight, tactileDraggable past the 100 dp anchor, tactileSwipeToDismiss past the
 threshold, the overscroll effect pulled past the top. In each one the caption matches the state the
 picture shows, the component is centred, and the resting and pressed stills differ.
+
+## Published artifact
+
+| Command | Result |
+| --- | --- |
+| `./gradlew publishToMavenLocal -x test` | BUILD SUCCESSFUL |
+| `python3 scripts/check-published-pom.py ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom` | only Compose ui, foundation, animation and the Kotlin runtime are declared |
+
+The `jitpack-check` workflow runs both after it publishes, so the README's dependency claim fails the
+build if a dependency is ever added to it.
 
 ## README contract
 

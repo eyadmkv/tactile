@@ -13,6 +13,11 @@ expected, not a fault.
 6. `VERSION_NAME` in `gradle.properties` is the version being released.
 7. The `build` and `previews` workflows are green on `main`, and the `jitpack-check` workflow is green on the commit being tagged.
 
+## Repository settings that are not in the tree
+
+- Social preview: upload `docs/assets/social-preview.png` in Settings, Social preview. GitHub has no API for it, so it is a one-time click.
+- GitHub Pages: set Settings, Pages, Source to GitHub Actions before expecting the site to publish.
+
 ## Tagging
 
 ```bash
@@ -26,8 +31,9 @@ version endpoint answers 404, which is what makes the badge red.
 ## After tagging
 
 1. Confirm the artifact resolves: `com.github.eyadmkv:tactile:v0.1.0`. The `jitpack-check` workflow does this on every push, and the tag run repeats it.
-2. Write release notes from the commits since the last tag. Say what is new, what changed in the API, and what is still not verified.
-3. Update the README badge line if the coordinate or the version in the install snippet changed.
+2. Write release notes from the commits since the last tag, and move the Unreleased section of CHANGELOG.md under the new version.
+3. The coordinate is only proven once the tag build finishes. Before that, `com.github.eyadmkv:tactile:v0.1.0` is a promise, not a fact. Say what is new, what changed in the API, and what is still not verified.
+4. Update the README badge line if the coordinate or the version in the install snippet changed.
 
 ## What a release must not claim
 
