@@ -42,7 +42,7 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Space.gutter)
-            .padding(top = Space.l, bottom = Space.xxl)
+            .padding(top = Space.l, bottom = Space.xxl + Space.l)
             .testTag("screen-haptics"),
     ) {
         Text("Haptics bench", style = Type.display, color = palette.text)

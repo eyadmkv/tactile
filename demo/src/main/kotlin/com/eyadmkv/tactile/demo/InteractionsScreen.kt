@@ -33,14 +33,14 @@ internal fun InteractionsScreen() {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Space.gutter)
-            .padding(top = Space.l, bottom = Space.xxl)
+            .padding(top = Space.l, bottom = Space.xxl + Space.l)
             .testTag("screen-interactions"),
     ) {
         Text("Interactions", style = Type.display, color = palette.text)
         Spacer(Modifier.height(Space.s))
         Text(
             "The modifiers, each on its own, so the difference between them is visible. " +
-                "Every gesture here also exposes an accessibility action.",
+                "Swipe and drag expose accessibility actions, so TalkBack never needs the gesture.",
             style = Type.small,
             color = palette.muted,
         )

@@ -43,7 +43,7 @@ internal fun AboutScreen() {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Space.gutter)
-            .padding(top = Space.l, bottom = Space.xxl)
+            .padding(top = Space.l, bottom = Space.xxl + Space.l)
             .testTag("screen-about"),
     ) {
         Text("About", style = Type.display, color = palette.text)
@@ -63,7 +63,7 @@ internal fun AboutScreen() {
             Column(Modifier.padding(horizontal = Space.m, vertical = Space.xs)) {
                 KeyValueRow("Demo version", "0.1.0")
                 Rule()
-                KeyValueRow("Library", "com.eyadmkv:tactile 0.1.0")
+                KeyValueRow("Library", "0.1.0, not on JitPack yet")
                 Rule()
                 KeyValueRow("Minimum SDK", "24")
                 Rule()
@@ -76,7 +76,7 @@ internal fun AboutScreen() {
         }
 
         Spacer(Modifier.height(Space.xl))
-        MicroLabel("Install")
+        MicroLabel("Install once 0.1.0 is tagged")
         Spacer(Modifier.height(Space.s))
         CopyLine(label = "Gradle", value = DEPENDENCY, tag = "copy-dependency")
         Spacer(Modifier.height(Space.s))

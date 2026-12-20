@@ -63,7 +63,7 @@ internal fun MotionLabScreen(reduceMotion: Boolean, onReduceMotion: (Boolean) ->
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Space.gutter)
-            .padding(top = Space.l, bottom = Space.xxl)
+            .padding(top = Space.l, bottom = Space.xxl + Space.l)
             .testTag("screen-motion"),
     ) {
         Text("Motion lab", style = Type.display, color = palette.text)

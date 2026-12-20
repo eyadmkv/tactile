@@ -9,12 +9,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +59,9 @@ internal fun TactileDemo(startScreen: Int = 0, startDark: Boolean = true) {
                 Modifier
                     .fillMaxSize()
                     .background(palette.background)
+                    // The bar and the header sit inside the safe area, so a gesture bar, a
+                    // three-button bar or a cutout can never sit on top of a screen's content.
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
                     .testTag("root"),
             ) {
                 Header(
@@ -63,7 +69,9 @@ internal fun TactileDemo(startScreen: Int = 0, startDark: Boolean = true) {
                     onToggleTheme = { dark = !dark },
                 )
                 Rule()
-                Box(Modifier.weight(1f)) {
+                // A gap above the bar, so a screen that scrolls ends clear of the rule instead of
+                // butting into it.
+                Box(Modifier.weight(1f).padding(bottom = Space.m)) {
                     when (screen) {
                         0 -> MotionLabScreen(reduceMotion = reduceMotion, onReduceMotion = { reduceMotion = it })
                         1 -> HapticsBenchScreen(hapticsEnabled = hapticsEnabled, onHapticsEnabled = { hapticsEnabled = it })

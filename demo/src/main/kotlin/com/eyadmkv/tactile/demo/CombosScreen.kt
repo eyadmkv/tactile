@@ -43,7 +43,7 @@ internal fun CombosScreen() {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Space.gutter)
-            .padding(top = Space.l, bottom = Space.xxl)
+            .padding(top = Space.l, bottom = Space.xxl + Space.l)
             .testTag("screen-combos"),
     ) {
         Text("Combos", style = Type.display, color = palette.text)
