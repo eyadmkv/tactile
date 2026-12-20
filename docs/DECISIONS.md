@@ -59,6 +59,15 @@ with no overshoot when reduce motion is on, and the states read `LocalTactileMot
 animation respects the setting as well as a gesture. A test caught this: a programmatic
 `animateToAnchor` used to overshoot a Bouncy spring to 103.6 px for a 100 px target.
 
+## Haptics are on by default
+
+`LocalTactileHaptics` used to default to a disabled instance, so `tactileClickable` was silent until an
+app provided `rememberTactileHaptics()`. For a library whose point is haptics, that meant adding the
+dependency and getting nothing, with no clue why. The local now holds a marker until something
+provides it, and a component that finds the marker builds haptics on its own view. The system haptics
+setting still applies underneath, because the View path honours it, and `TactileHaptics.Disabled`
+stays available for an app that wants silence.
+
 ## Test doubles
 
 `TactileHaptics` is an open class with an open `perform`, so a test can record what a component asked

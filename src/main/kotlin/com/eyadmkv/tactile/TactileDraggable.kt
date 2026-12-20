@@ -36,7 +36,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.haptics.TactileHaptic
-import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.NodeHaptics
 
 private const val NextAnchorLabel: String = "Next position"
 private const val PreviousAnchorLabel: String = "Previous position"
@@ -102,6 +102,7 @@ private class TactileDraggableNode(
 
     private val vertical: Boolean get() = axis == Orientation.Vertical
     private val velocityTracker = VelocityTracker()
+    private val haptics = NodeHaptics()
     private var dragLock: Job? = null
 
     private val anchorActions: List<CustomAccessibilityAction> = listOf(
@@ -205,7 +206,7 @@ private class TactileDraggableNode(
         for (i in 0 until count) {
             val anchor = state.anchorPx(i)
             if ((previous < anchor && next >= anchor) || (previous > anchor && next <= anchor)) {
-                currentValueOf(LocalTactileHaptics).perform(TactileHaptic.Tick)
+                haptics.current(this).perform(TactileHaptic.Tick)
             }
         }
     }

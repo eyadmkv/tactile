@@ -31,6 +31,9 @@ import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.motion.TactileMotion
 import com.eyadmkv.tactile.motion.animatedSpec
 import org.junit.Assert.assertEquals
+import com.eyadmkv.tactile.haptics.TactileHaptics
+import com.eyadmkv.tactile.haptics.rememberCurrentTactileHaptics
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test

@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.haptics.TactileHaptic
-import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.NodeHaptics
 
 // A release faster than this dismisses even if the travel threshold was not reached.
 private const val VelocityThresholdDpPerSecond: Float = 700f
@@ -125,6 +125,7 @@ private class TactileSwipeToDismissNode(
     CompositionLocalConsumerModifierNode {
 
     private val velocityTracker = VelocityTracker()
+    private val haptics = NodeHaptics()
     private var pastThreshold = false
     private var dragLock: Job? = null
 
@@ -277,6 +278,6 @@ private class TactileSwipeToDismissNode(
     }
 
     private fun fire(event: TactileHaptic?) {
-        if (event != null) currentValueOf(LocalTactileHaptics).perform(event)
+        if (event != null) haptics.current(this).perform(event)
     }
 }

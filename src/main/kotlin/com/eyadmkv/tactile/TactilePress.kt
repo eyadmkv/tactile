@@ -8,7 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.semantics.Role
-import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.rememberCurrentTactileHaptics
 import com.eyadmkv.tactile.haptics.TactileHaptic
 
 /**
@@ -38,7 +38,7 @@ public fun Modifier.tactileClickable(
     haptic: TactileHaptic? = TactileHaptic.ImpactLight,
 ): Modifier = composed {
     val source = interactionSource ?: remember { MutableInteractionSource() }
-    val haptics = LocalTactileHaptics.current
+    val haptics = rememberCurrentTactileHaptics()
 
     LaunchedEffect(source, haptic, enabled) {
         if (!enabled || haptic == null) return@LaunchedEffect

@@ -88,11 +88,30 @@ public open class TactileHaptics internal constructor(
 }
 
 /**
- * The haptics for this part of the composition. Defaults to [TactileHaptics.Disabled], so a call
- * outside a provider is a no-op rather than a crash.
+ * The haptics for this part of the composition.
+ *
+ * Nothing has to provide it: a component that finds no provider builds one on the current view, so
+ * adding the dependency is enough for haptics to play. Provide your own to route events through a
+ * custom [HapticSink], to use a different config, or to silence a whole tree with
+ * [TactileHaptics.Disabled].
  */
 public val LocalTactileHaptics: ProvidableCompositionLocal<TactileHaptics> =
-    staticCompositionLocalOf { TactileHaptics.Disabled }
+    staticCompositionLocalOf { UnprovidedTactileHaptics }
+
+// A marker, not a value anyone should use. It is what the local holds until something provides it.
+internal val UnprovidedTactileHaptics: TactileHaptics =
+    TactileHaptics(sink = NoOpHapticSink, config = TactileHapticsConfig.Default)
+
+internal val TactileHaptics.isUnprovided: Boolean get() = this === UnprovidedTactileHaptics
+
+/**
+ * The haptics for this part of the composition: whatever was provided, or one bound to this view.
+ */
+@Composable
+internal fun rememberCurrentTactileHaptics(): TactileHaptics {
+    val provided = LocalTactileHaptics.current
+    return if (provided.isUnprovided) rememberTactileHaptics() else provided
+}
 
 /**
  * The config used by [rememberTactileHaptics] when no config is passed. Provide your own at the

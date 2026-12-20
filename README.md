@@ -175,6 +175,8 @@ val capabilities = rememberTactileHaptics().capabilities
 // API level, vibrator present, primitive support, which events use a fallback
 ```
 
+Haptics are on by default: a component plays its event as soon as the dependency is there, through the view it is attached to, and the system haptics setting still applies. Provide `LocalTactileHaptics` to route events elsewhere, or `TactileHaptics.Disabled` to silence a tree.
+
 Haptics are never required to understand an interaction. Don't rely on them to communicate state.
 
 ## Interaction modifiers
