@@ -122,19 +122,20 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p class="lede">Four composition locals, two factories and a handful of per-call parameters. There is no theme to learn, because the library draws almost nothing.</p>
 
 <h2 id="the-root-setup">The root setup</h2>
-<p>Haptics work with no setup at all: a component builds them on its own view. The root is where you change the policy for the whole app and where reduce motion starts applying. Everything else in this page assumes it.</p>
-<figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>@Composable
-fun TactileRoot(content: @Composable () -&gt; Unit) {
-    val haptics = rememberTactileHaptics()
-    val motion = rememberTactileMotion()
+<p>Haptics work with no setup at all: a component builds them on its own view. <code>TactileRoot</code> is where you change the policy for the whole app and where reduce motion starts applying. Everything else in this page assumes it.</p>
+<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>import com.eyadmkv.tactile.TactileRoot
+import com.eyadmkv.tactile.haptics.TactileHapticsConfig
+import com.eyadmkv.tactile.motion.rememberTactileMotion
 
-    CompositionLocalProvider(
-        LocalTactileHaptics provides haptics,
-        LocalTactileMotion provides motion,
-        content = content,
-    )
+setContent {
+    TactileRoot(
+        haptics = TactileHapticsConfig(enabled = userPrefersHaptics),
+        motion = rememberTactileMotion(reduceMotion = userPrefersReducedMotion),
+    ) {
+        App()
+    }
 }</code></pre></figure>
-<p class="note">The function is yours to name. What matters is that both locals sit above the screens, and the code here is the whole of it.</p>
+<p>Both parameters have defaults that suit most apps: haptics on with the platform constants, and motion read from the system setting. It provides one haptics instance for the tree, the config beside it, and the motion policy, so nothing below has to think about any of them.</p>
 <h2 id="per-call">Per call</h2>
 <p>Every component takes its behaviour as parameters, so a single screen can differ from the rest of the app without touching a global.</p>
 <div class="table-wrap params"><table><thead><tr><th scope="col">What you want</th><th scope="col">How</th></tr></thead><tbody><tr><td data-label="What you want">A press with no scale</td><td data-label="How"><code>tactileClickable(pressScale = null)</code></td></tr><tr><td data-label="What you want">A press with no haptic</td><td data-label="How"><code>tactileClickable(haptic = null)</code></td></tr><tr><td data-label="What you want">A different spring on one element</td><td data-label="How"><code>spring = TactileSpring.Elastic</code></td></tr><tr><td data-label="What you want">A gentler press</td><td data-label="How"><code>pressScale = 0.98f</code></td></tr><tr><td data-label="What you want">A swipe that needs more travel</td><td data-label="How"><code>tactileSwipeToDismiss(threshold = 0.6f)</code></td></tr><tr><td data-label="What you want">A horizontal drag</td><td data-label="How"><code>tactileDraggable(axis = Orientation.Horizontal)</code></td></tr><tr><td data-label="What you want">A disabled component</td><td data-label="How"><code>enabled = false</code>, which withdraws clicks, scales, haptics and accessibility actions together</td></tr><tr><td data-label="What you want">Your own click handling</td><td data-label="How"><a href="./press-scale.html">pressScale</a> with a shared <code>InteractionSource</code></td></tr></tbody></table></div>

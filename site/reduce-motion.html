@@ -127,18 +127,21 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.reduceMotionEnabled
 
 val reduced = reduceMotionEnabled(context)</code></pre></figure>
-<p>Normally you do not call that yourself. One provider at the root is enough:</p>
-<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
-import com.eyadmkv.tactile.motion.rememberTactileMotion
+<p>Normally you do not call that yourself. <code>TactileRoot</code> reads the setting and provides it to everything inside:</p>
+<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>import com.eyadmkv.tactile.TactileRoot
 
-val motion = rememberTactileMotion() // follows the system setting
-
-CompositionLocalProvider(LocalTactileMotion provides motion) {
-    App()
+setContent {
+    TactileRoot {
+        App()
+    }
 }</code></pre></figure>
 <p>To let an in-app switch win over the system setting, pass the value in. <code>null</code> means "follow the system".</p>
-<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val motion = rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code></pre></figure>
-<p class="note"><strong>Provide it at the root.</strong> <code>LocalTactileMotion</code> defaults to <code>TactileMotion.Default</code>, which allows motion. If the local is never provided, the system setting is ignored entirely, so an app that skips this step has no reduce-motion support at all.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>setContent {
+    TactileRoot(motion = rememberTactileMotion(reduceMotion = userPrefersReducedMotion)) {
+        App()
+    }
+}</code></pre></figure>
+<p class="note"><strong>Without <code>TactileRoot</code>, nothing reads the setting.</strong> The components still work: haptics resolve on their own view and every spring animates. But <code>LocalTactileMotion</code> defaults to <code>TactileMotion.Default</code>, which allows motion, so a tree that never wraps the app ignores the system reduce-motion setting entirely.</p>
 
 <h2 id="what-changes">What changes</h2>
 <p>Reduced motion is not "the same animation, faster". The overshoot goes away, because overshoot is the part that makes people unwell.</p>

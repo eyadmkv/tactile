@@ -129,18 +129,14 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h2 id="where-haptics-come-from">Where haptics come from</h2>
 <p>Nothing has to be provided. A component that finds no <code>LocalTactileHaptics</code> builds an instance bound to the current view, keeps it until the view changes, and plays through <code>View.performHapticFeedback</code>. Adding the dependency is enough for a haptic to play.</p>
-<p>Provide the local when you want something else: one instance shared across the tree, a different config, or <code>TactileHaptics.Disabled</code> to silence a subtree.</p>
-<figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>@Composable
-fun TactileRoot(content: @Composable () -&gt; Unit) {
-    val haptics = rememberTactileHaptics()
-    val motion = rememberTactileMotion()
+<p>Provide the local when you want something else: one instance shared across the tree, a different config, or <code>TactileHaptics.Disabled</code> to silence a subtree. <code>TactileRoot</code> does the first two in one call.</p>
+<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>import com.eyadmkv.tactile.TactileRoot
 
-    CompositionLocalProvider(
-        LocalTactileHaptics provides haptics,
-        LocalTactileMotion provides motion,
-        content = content,
-    )
-}</code></pre></figure><p class="note">The function is yours to name. What matters is that both locals sit above the screens, and the code here is the whole of it.</p><p><code>rememberTactileHaptics()</code> binds the instance to the current view and context, so it has to be called inside the composition, not remembered in a singleton. The instance Tactile builds on its own reads <code>LocalTactileHapticsConfig</code>, so the config below reaches it without providing haptics at all.</p>
+setContent {
+    TactileRoot {
+        App()
+    }
+}</code></pre></figure><p>It builds one <code>TactileHaptics</code> for the tree, bound to the view, and provides the config beside it, so a settings row changes the policy everywhere. Without it each component builds its own instance on its own view, which is why haptics work with no setup at all.</p>
 
 <h2 id="the-mapping">The mapping</h2>
 <p>Every event goes through <code>View.performHapticFeedback</code> with a <code>HapticFeedbackConstants</code> value. That path needs no VIBRATE permission, honours the system touch-feedback setting, and lets the platform substitute its own effect when the device cannot produce the one requested. The constants differ by API level, so each event has an ordered chain.</p>

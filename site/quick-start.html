@@ -127,33 +127,16 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 }</code></pre></figure>
 <p>If this is the first time the project has used JitPack, <a href="./installation.html">Installation</a> has the repository block. There is no tag yet, so this will not resolve today: use that version number once it exists, or the branch snapshot until then.</p>
 
-<h2 id="2-provide-the-composition-locals">2. Provide the composition locals</h2>
-<p>Haptics work without this step. Reduce motion does not: <code>LocalTactileMotion</code> is what makes the system animator duration scale reach the library. The haptics local is how you set the policy once for the whole app instead of per call.</p>
-<figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import com.eyadmkv.tactile.haptics.LocalTactileHaptics
-import com.eyadmkv.tactile.haptics.rememberTactileHaptics
-import com.eyadmkv.tactile.motion.LocalTactileMotion
-import com.eyadmkv.tactile.motion.rememberTactileMotion
+<h2 id="2-wrap-the-app-in-tactileroot">2. Wrap the app in TactileRoot</h2>
+<p>Haptics work without this step. Reduce motion does not: <code>TactileRoot</code> is what makes the system animator duration scale reach the library, and it installs one haptics instance for the whole tree.</p>
+<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>import com.eyadmkv.tactile.TactileRoot
 
-@Composable
-fun TactileRoot(content: @Composable () -&gt; Unit) {
-    val haptics = rememberTactileHaptics()
-    val motion = rememberTactileMotion()
-
-    CompositionLocalProvider(
-        LocalTactileHaptics provides haptics,
-        LocalTactileMotion provides motion,
-        content = content,
-    )
-}</code></pre></figure>
-<p class="note">The function is yours to name. What matters is that both locals sit above the screens, and the code here is the whole of it.</p>
-<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>setContent {
+setContent {
     TactileRoot {
         App()
     }
 }</code></pre></figure>
-<p><code>rememberTactileMotion()</code> reads the system animator duration scale. To let an in-app switch win, pass the value: <code>rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code>. <a href="./reduce-motion.html">Reduce motion</a> lists what changes in each component.</p>
+<p>Both are parameters. <code>TactileRoot(haptics = TactileHapticsConfig(enabled = on), motion = rememberTactileMotion(reduceMotion = reduced))</code> wires an in-app setting through. <a href="./reduce-motion.html">Reduce motion</a> lists what changes in each component.</p>
 
 <h2 id="3-make-one-thing-clickable">3. Make one thing clickable</h2>
 <p><code>tactileClickable</code> is the standard <code>clickable</code> with a press scale and a haptic added. It keeps the semantics, the focus behaviour and the keyboard activation of the modifier it wraps.</p>
@@ -241,7 +224,7 @@ Tactile is a Jetpack Compose library for Apple-calibrated spring motion and sema
 <nav class="pager" aria-label="Pages"><a class="prev" href="./installation.html"><span>Previous</span>Installation</a><a class="next" href="./springs.html"><span>Next</span>Springs</a></nav>
 <p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/quick-start.html">Edit this page on GitHub</a></p>
     </main>
-    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-add-the-dependency">1. Add the dependency</a></li><li><a href="#2-provide-the-composition-locals">2. Provide the composition locals</a></li><li><a href="#3-make-one-thing-clickable">3. Make one thing clickable</a></li><li><a href="#4-pick-a-spring">4. Pick a spring</a></li><li><a href="#5-add-a-haptic-where-it-means-something">5. Add a haptic where it means something</a></li><li><a href="#a-whole-screen">A whole screen</a></li><li><a href="#where-next">Where next</a></li></ul></nav>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-add-the-dependency">1. Add the dependency</a></li><li><a href="#2-wrap-the-app-in-tactileroot">2. Wrap the app in TactileRoot</a></li><li><a href="#3-make-one-thing-clickable">3. Make one thing clickable</a></li><li><a href="#4-pick-a-spring">4. Pick a spring</a></li><li><a href="#5-add-a-haptic-where-it-means-something">5. Add a haptic where it means something</a></li><li><a href="#a-whole-screen">A whole screen</a></li><li><a href="#where-next">Where next</a></li></ul></nav>
   </div>
 </div>
 <footer class="foot">

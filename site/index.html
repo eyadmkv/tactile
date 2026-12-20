@@ -176,21 +176,16 @@ Tactile is a Jetpack Compose library for Apple-calibrated spring motion and sema
 </div>
 
 <h2 id="configuration-at-the-root">Configuration at the root</h2>
-<p>Nothing has to be provided for a component to work. One that finds no <code>LocalTactileHaptics</code> builds haptics on its own view, so a click plays its haptic as soon as the dependency is on the classpath.</p>
-<p>Provide the locals when you want something different: to follow the system reduce-motion setting, to wire haptics to a settings row, or to share one instance across the tree.</p>
-<figure class="code"><figcaption>TactileRoot.kt</figcaption><pre tabindex="0" role="region" aria-label="TactileRoot.kt"><code>@Composable
-fun TactileRoot(content: @Composable () -&gt; Unit) {
-    val haptics = rememberTactileHaptics()
-    val motion = rememberTactileMotion()
+<p>Components work with no setup: a click plays its haptic as soon as the dependency is on the classpath. Wrap the app in <code>TactileRoot</code> to make the system reduce-motion setting apply and to set the haptics policy once.</p>
+<figure class="code"><figcaption>MainActivity.kt</figcaption><pre tabindex="0" role="region" aria-label="MainActivity.kt"><code>import com.eyadmkv.tactile.TactileRoot
 
-    CompositionLocalProvider(
-        LocalTactileHaptics provides haptics,
-        LocalTactileMotion provides motion,
-        content = content,
-    )
+setContent {
+    TactileRoot {
+        App()
+    }
 }</code></pre></figure>
-<p class="note">The function is yours to name. What matters is that both locals sit above the screens, and the code here is the whole of it.</p>
-<p class="note"><strong>What each local does.</strong> <code>LocalTactileMotion</code> is what lets the system animator duration scale reach the library; without it a component animates at its normal duration. <code>LocalTactileHaptics</code> replaces the per-view instance with one you built, and <code>LocalTactileHapticsConfig</code> changes the policy of the instance Tactile builds itself.</p>
+<p>It installs one haptics instance for the tree, reads the system animator duration scale, and provides both to everything inside. With the scale at zero the springs collapse to a snap. Without it the components still work, but nothing reads the system setting.</p>
+<p>Both are parameters, so an in-app setting can win: <code>TactileRoot(haptics = TactileHapticsConfig(enabled = on), motion = rememberTactileMotion(reduceMotion = reduced))</code>.</p>
 
 <h2 id="what-it-is-not">What it is not</h2>
 <p>Tactile is a motion kit, not a widget set. It has no buttons, switches, sliders, dialogs or navigation bars, no blur or glass, no icons, and no page transitions. If you want a full Cupertino-styled widget set, compose-cupertino is the project you are looking for; Tactile is meant to sit under your own components and make them behave.</p>
