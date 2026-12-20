@@ -64,6 +64,9 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  var closeBtn = document.querySelector(".drawer-close");
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+
   if (menuBtn && sidebar) {
     menuBtn.addEventListener("click", function () {
       if (drawerOpen()) closeDrawer();

@@ -111,7 +111,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -313,6 +313,38 @@ a:hover {
   font-family: var(--mono);
   font-size: 0.79rem;
   letter-spacing: -0.01em;
+}
+
+.drawer-head {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.drawer-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.drawer-close:hover {
+  color: var(--ink);
+  border-color: var(--line-2);
 }
 
 .side-foot {
@@ -1109,6 +1141,10 @@ input[type="range"] {
 
   .menu-btn {
     display: inline-flex;
+  }
+
+  .drawer-head {
+    display: flex;
   }
 
   main {
