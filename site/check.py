@@ -135,12 +135,114 @@ def check_text():
     return failures
 
 
+# ---------------------------------------------------------------- contrast
+
+def _tokens(css, block_start):
+    """Read the custom properties declared in the block that starts at block_start."""
+    end = css.index("}", block_start)
+    body = css[block_start:end]
+    out = {}
+    for line in body.splitlines():
+        line = line.strip()
+        if line.startswith("--") and ":" in line:
+            name, value = line.split(":", 1)
+            out[name.strip()] = value.strip().rstrip(";")
+    return out
+
+
+def _rgb(value, seen=None):
+    value = value.strip()
+    if value.startswith("#"):
+        value = value[1:]
+        if len(value) == 3:
+            value = "".join(c * 2 for c in value)
+        return [int(value[i:i + 2], 16) for i in (0, 2, 4)], 1.0
+    if value.startswith("rgba"):
+        parts = value[value.index("(") + 1:value.index(")")].split(",")
+        return [float(p) for p in parts[:3]], float(parts[3])
+    if value.startswith("rgb"):
+        parts = value[value.index("(") + 1:value.index(")")].split(",")
+        return [float(p) for p in parts[:3]], 1.0
+    if value.startswith("var("):
+        return None
+    return None
+
+
+def _resolve(name, theme, depth=0):
+    if depth > 4:
+        return None
+    value = theme.get(name)
+    if value is None:
+        return None
+    if value.startswith("var("):
+        inner = value[value.index("(") + 1:value.index(")")].strip()
+        return _resolve(inner, theme, depth + 1)
+    return _rgb(value)
+
+
+def _lum(rgb):
+    def f(v):
+        v = v / 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _ratio(fg, bg):
+    (a, alpha) = fg
+    b, _ = bg
+    if alpha < 1:
+        a = [a[i] * alpha + b[i] * (1 - alpha) for i in range(3)]
+    l1, l2 = _lum(a), _lum(b)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def check_contrast():
+    css = open(os.path.join(SITE, "style.css"), encoding="utf-8").read()
+    dark = _tokens(css, css.index(":root {"))
+    light_media = _tokens(css, css.index("@media (prefers-color-scheme: light)") + 40)
+    light_explicit = _tokens(css, css.index(':root[data-theme="light"]'))
+    light = dict(dark)
+    light.update(light_media)
+    light.update(light_explicit)
+
+    # (label, foreground token, background token, minimum ratio)
+    # Text needs 4.5, a control boundary or a meaningful graphic needs 3.
+    pairs = [
+        ("body text", "--fg", "--bg", 4.5),
+        ("muted text", "--muted", "--bg", 4.5),
+        ("link text", "--muted", "--bg", 4.5),
+        ("accent graphic", "--coral-ink", "--bg", 3.0),
+        ("accent text", "--coral-ink", "--bg", 4.5),
+        ("button label", "--ink", "--coral", 4.5),
+        ("control border", "--control", "--bg", 3.0),
+        ("selected chip border", "--coral-ink", "--bg", 3.0),
+        ("hairline", "--rule-strong", "--bg", 1.0),
+    ]
+    problems = []
+    for theme_name, theme in (("dark", dark), ("light", light)):
+        for label, fg, bg, minimum in pairs:
+            f = _resolve(fg, theme)
+            b = _resolve(bg, theme)
+            if not f or not b:
+                problems.append(f"{theme_name}: cannot resolve {label} ({fg} on {bg})")
+                continue
+            ratio = _ratio(f, b)
+            if ratio + 0.005 < minimum:
+                problems.append(
+                    f"{theme_name}: {label} {ratio:.2f}:1, needs {minimum}:1 ({fg} on {bg})"
+                )
+    return problems
+
+
 def main():
     failed = False
     for title, check in [
         ("links", check_links),
         ("pages", check_pages),
         ("text", check_text),
+        ("contrast", check_contrast),
     ]:
         problems = check()
         if problems:

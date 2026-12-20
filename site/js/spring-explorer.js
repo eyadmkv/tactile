@@ -58,7 +58,7 @@
       strong: read("--rule-strong", "rgba(244,241,234,.3)"),
       muted: read("--muted", "rgba(244,241,234,.64)"),
       fg: read("--fg", "#f4f1ea"),
-      coral: read("--coral", "#ff5a4e"),
+      coral: read("--coral-ink", read("--coral", "#ff5a4e")),
       surface: read("--surface", "rgba(244,241,234,.045)"),
     };
   }

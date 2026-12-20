@@ -27,7 +27,7 @@
     return {
       fg: read("--fg", "#f4f1ea"),
       rule: read("--rule", "rgba(244,241,234,0.14)"),
-      coral: read("--coral", "#ff5a4e"),
+      coral: read("--coral-ink", read("--coral", "#ff5a4e")),
       muted: read("--muted", "rgba(244,241,234,0.64)"),
     };
   }
