@@ -120,6 +120,23 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h1>tactileDraggable</h1>
 <p class="lede">Drags an element between anchors, rubber-bands past the ends, ticks at every anchor crossed, and lets the release velocity choose where it lands.</p>
+<details class="install-reminder">
+<summary>Install</summary>
+<p>Add JitPack to <code>settings.gradle.kts</code> and the dependency to the module. No tag is published yet, so the version resolves once one exists, and the branch snapshot works today.</p>
+<pre tabindex="0" role="region" aria-label="Install"><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}</code></pre>
+<p><a href="./installation.html">Installation</a> has the branch snapshot and what to do when the dependency will not resolve.</p>
+</details>
+
 <div class="preview"><div class="preview-media"><figure class="phone"><div class="screen"><video controls playsinline preload="none" poster="./assets/previews/stills/draggable-01-resting.png" aria-label="The recorded clip, 1.5 s. The drag runs from 0.1 s to 0.7 s and the settle follows the release."><source src="./assets/previews/clips/drag.mp4" type="video/mp4"></video><img class="still" src="./assets/previews/stills/draggable-01-resting.png" alt="The card at the first anchor" width="822" height="1782"></div><figcaption>At rest: the card sits on the first anchor.</figcaption></figure><div class="states" role="group" aria-label="State"><button class="chip" type="button" data-state data-src="./assets/previews/stills/draggable-01-resting.png" data-alt="The card at the first anchor" data-caption="At rest: the card sits on the first anchor." aria-pressed="true">At rest</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/draggable-02-mid-drag.png" data-alt="The card following the finger between anchors" data-caption="Dragging: the card follows the finger between anchors." aria-pressed="false">Dragging</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/draggable-03-past-anchor.png" data-alt="The card dragged past an anchor" data-caption="Past the anchor: the finger has crossed the next anchor and a tick has played." aria-pressed="false">Past the anchor</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/draggable-04-settled.png" data-alt="The card settled on an anchor" data-caption="Settled: the release velocity chose the anchor and the spring arrived." aria-pressed="false">Settled</button></div><button class="watch" type="button" data-watch>Watch the recording</button></div><div class="preview-code"><figure class="code"><figcaption>Three anchors, vertical</figcaption><pre tabindex="0" role="region" aria-label="Three anchors, vertical"><code>val state = rememberTactileDragState(anchors = listOf(0.dp, 120.dp, 240.dp))
 
 Box(
@@ -148,6 +165,7 @@ Box(
 <ul><li><a href="./overscroll.html">Overscroll</a>, which uses the same rubber band curve.</li><li><a href="./springs.html">Springs</a> for the Interactive preset used for the settle.</li><li><a href="./accessibility.html">Accessibility</a> for the custom actions every gesture modifier attaches.</li><li>Source: <code>src/main/kotlin/com/eyadmkv/tactile/TactileDraggable.kt</code> and <code>TactileDragState.kt</code>.</li></ul>
 
 <nav class="pager" aria-label="Pages"><a class="prev" href="./spring-offset.html"><span>Previous</span>springOffset</a><a class="next" href="./tactile-swipe-to-dismiss.html"><span>Next</span>tactileSwipeToDismiss</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/tactile-draggable.html">Edit this page on GitHub</a></p>
     </main>
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#parameters">Parameters</a></li><li><a href="#behaviour-and-states">Behaviour and states</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#related-apis">Related APIs</a></li></ul></nav>
   </div>
@@ -158,6 +176,7 @@ Box(
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>

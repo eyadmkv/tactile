@@ -120,6 +120,23 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h1>tactileClickable</h1>
 <p class="lede">A standard Compose click with an optional press scale and an optional haptic, built on the platform <code>clickable</code> so nothing about semantics, focus or TalkBack changes.</p>
+<details class="install-reminder">
+<summary>Install</summary>
+<p>Add JitPack to <code>settings.gradle.kts</code> and the dependency to the module. No tag is published yet, so the version resolves once one exists, and the branch snapshot works today.</p>
+<pre tabindex="0" role="region" aria-label="Install"><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}</code></pre>
+<p><a href="./installation.html">Installation</a> has the branch snapshot and what to do when the dependency will not resolve.</p>
+</details>
+
 <div class="preview"><div class="preview-media"><figure class="phone"><div class="screen"><video controls playsinline preload="none" poster="./assets/previews/stills/clickable-01-resting.png" aria-label="The recorded clip, 1.0 s. The press starts at 0.1 s and the release at 0.6 s. It has no sound, and it says nothing about haptics."><source src="./assets/previews/clips/press.mp4" type="video/mp4"></video><img class="still" src="./assets/previews/stills/clickable-01-resting.png" alt="A card at rest, before the press" width="822" height="1782"></div><figcaption>Resting: the card at full scale.</figcaption></figure><div class="states" role="group" aria-label="State"><button class="chip" type="button" data-state data-src="./assets/previews/stills/clickable-01-resting.png" data-alt="A card at rest, before the press" data-caption="Resting: the card at full scale." aria-pressed="true">Resting</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/clickable-02-pressed.png" data-alt="The card held down, scaled to 0.9" data-caption="Pressed: the card at 0.9 of its size." aria-pressed="false">Pressed</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/clickable-03-released.png" data-alt="The card after release, on its way back" data-caption="Released: the card springing back to full scale." aria-pressed="false">Released</button></div><button class="watch" type="button" data-watch>Watch the recording</button></div><div class="preview-code"><figure class="code"><figcaption>Every parameter</figcaption><pre tabindex="0" role="region" aria-label="Every parameter"><code>Modifier.tactileClickable(
     onClick = { open(item) },
     enabled = true,
@@ -150,6 +167,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <ul><li><a href="./press-scale.html">pressScale</a> for the scale alone, with your own click handling.</li><li><a href="./haptics.html">Haptics</a> for the event vocabulary and the composition local.</li><li><a href="./quick-start.html">Quick start</a> for the root setup that makes the haptic play.</li><li>Source: <code>src/main/kotlin/com/eyadmkv/tactile/TactilePress.kt</code>.</li></ul>
 
 <nav class="pager" aria-label="Pages"><a class="prev" href="./press-scale.html"><span>Previous</span>pressScale</a><a class="next" href="./spring-offset.html"><span>Next</span>springOffset</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/tactile-clickable.html">Edit this page on GitHub</a></p>
     </main>
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#parameters">Parameters</a></li><li><a href="#behaviour-and-states">Behaviour and states</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#related-apis">Related APIs</a></li></ul></nav>
   </div>
@@ -160,6 +178,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>

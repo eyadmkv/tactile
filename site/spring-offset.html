@@ -120,6 +120,23 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h1>springOffset</h1>
 <p class="lede">Springs the element to a target offset, and keeps its velocity when the target changes mid flight. The offset is applied while drawing, so moving does not recompose the content.</p>
+<details class="install-reminder">
+<summary>Install</summary>
+<p>Add JitPack to <code>settings.gradle.kts</code> and the dependency to the module. No tag is published yet, so the version resolves once one exists, and the branch snapshot works today.</p>
+<pre tabindex="0" role="region" aria-label="Install"><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}</code></pre>
+<p><a href="./installation.html">Installation</a> has the branch snapshot and what to do when the dependency will not resolve.</p>
+</details>
+
 <div class="preview"><div class="preview-media"><figure class="phone"><div class="screen"><video controls playsinline preload="none" poster="./assets/previews/stills/spring-bouncy-midflight.png" aria-label="springOffset on the Bouncy spring"><source src="./assets/previews/clips/spring-bouncy.mp4" type="video/mp4"></video><img class="still" src="./assets/previews/stills/spring-bouncy-midflight.png" alt="Mid flight on the Bouncy spring, past the target" width="822" height="1782"></div><figcaption>Bouncy, 140 ms into the flight: past the target.</figcaption></figure><div class="states" role="group" aria-label="State"><button class="chip" type="button" data-state data-src="./assets/previews/stills/spring-bouncy-midflight.png" data-alt="Mid flight on the Bouncy spring, past the target" data-caption="Bouncy, 140 ms into the flight: past the target." data-clip="./assets/previews/clips/spring-bouncy.mp4" data-clip-label="springOffset on the Bouncy spring" aria-pressed="true">Bouncy</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/spring-snappy-midflight.png" data-alt="Mid flight on the Snappy spring" data-caption="Snappy, 140 ms into the flight: almost at the target." data-clip="./assets/previews/clips/spring-snappy.mp4" data-clip-label="springOffset on the Snappy spring" aria-pressed="false">Snappy</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/spring-smooth-midflight.png" data-alt="Mid flight on the Smooth spring" data-caption="Smooth, 140 ms into the flight: no overshoot." data-clip="./assets/previews/clips/spring-smooth.mp4" data-clip-label="springOffset on the Smooth spring" aria-pressed="false">Smooth</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/spring-interactive-midflight.png" data-alt="Mid flight on the Interactive spring" data-caption="Interactive, 140 ms into the flight: settled already." data-clip="./assets/previews/clips/spring-interactive.mp4" data-clip-label="springOffset on the Interactive spring" aria-pressed="false">Interactive</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/spring-soft-midflight.png" data-alt="Mid flight on the Soft spring" data-caption="Soft, 140 ms into the flight: barely moved." data-clip="./assets/previews/clips/spring-soft.mp4" data-clip-label="springOffset on the Soft spring" aria-pressed="false">Soft</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/spring-elastic-midflight.png" data-alt="Mid flight on the Elastic spring" data-caption="Elastic, 140 ms into the flight: well past the target." data-clip="./assets/previews/clips/spring-elastic.mp4" data-clip-label="springOffset on the Elastic spring" aria-pressed="false">Elastic</button></div><button class="watch" type="button" data-watch>Watch the recording</button></div><div class="preview-code"><figure class="code"><figcaption>springOffset</figcaption><pre tabindex="0" role="region" aria-label="springOffset"><code>val offset = if (open) IntOffset(0, -24.dp.roundToPx()) else IntOffset.Zero
 
 Box(
@@ -147,6 +164,7 @@ Box(
 <ul><li><a href="./springs.html">Springs</a> for the presets used above and the live explorer.</li><li><a href="./tactile-draggable.html">tactileDraggable</a>, which uses the same spring machinery for a finger-driven offset.</li><li><a href="./reduce-motion.html">Reduce motion</a> for the snap path.</li><li>Source: <code>src/main/kotlin/com/eyadmkv/tactile/TactileGestures.kt</code>.</li></ul>
 
 <nav class="pager" aria-label="Pages"><a class="prev" href="./tactile-clickable.html"><span>Previous</span>tactileClickable</a><a class="next" href="./tactile-draggable.html"><span>Next</span>tactileDraggable</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/spring-offset.html">Edit this page on GitHub</a></p>
     </main>
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#parameters">Parameters</a></li><li><a href="#behaviour-and-states">Behaviour and states</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#related-apis">Related APIs</a></li></ul></nav>
   </div>
@@ -157,6 +175,7 @@ Box(
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>

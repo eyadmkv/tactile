@@ -1366,3 +1366,53 @@ input[type="range"] {
     display: none;
   }
 }
+
+/* ---------- home teaser ---------- */
+
+.teaser {
+  margin: 18px 0 28px;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.teaser-canvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+
+.teaser-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.teaser-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.teaser-label output {
+  font-family: var(--mono);
+  color: var(--fg);
+}
+
+.teaser-range {
+  flex: 1;
+  min-width: 160px;
+  accent-color: var(--coral);
+}
+
+.teaser-controls .watch {
+  margin-top: 0;
+}
+
+.teaser-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}

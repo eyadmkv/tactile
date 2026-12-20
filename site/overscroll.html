@@ -120,6 +120,23 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h1>Overscroll</h1>
 <p class="lede">A rubber band in place of the platform glow. It is an <code>OverscrollEffect</code>, so it is handed to a scroll container rather than applied as a modifier.</p>
+<details class="install-reminder">
+<summary>Install</summary>
+<p>Add JitPack to <code>settings.gradle.kts</code> and the dependency to the module. No tag is published yet, so the version resolves once one exists, and the branch snapshot works today.</p>
+<pre tabindex="0" role="region" aria-label="Install"><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}</code></pre>
+<p><a href="./installation.html">Installation</a> has the branch snapshot and what to do when the dependency will not resolve.</p>
+</details>
+
 <div class="preview"><div class="preview-media"><figure class="phone"><div class="screen"><video controls playsinline preload="none" poster="./assets/previews/stills/overscroll-01-resting.png" aria-label="The recorded clip, 1.5 s. The pull starts at 0.1 s, the finger lifts at 0.5 s, and the content springs back."><source src="./assets/previews/clips/overscroll.mp4" type="video/mp4"></video><img class="still" src="./assets/previews/stills/overscroll-01-resting.png" alt="The list at rest" width="822" height="1782"></div><figcaption>Resting: the list at its normal position.</figcaption></figure><div class="states" role="group" aria-label="State"><button class="chip" type="button" data-state data-src="./assets/previews/stills/overscroll-01-resting.png" data-alt="The list at rest" data-caption="Resting: the list at its normal position." aria-pressed="true">Resting</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/overscroll-02-pulled.png" data-alt="The list pulled past its top edge" data-caption="Pulled: the list has moved past the top edge with a rubber band." aria-pressed="false">Pulled</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/overscroll-03-released.png" data-alt="The list springing back" data-caption="Released: the list is springing back to rest." aria-pressed="false">Released</button></div><button class="watch" type="button" data-watch>Watch the recording</button></div><div class="preview-code"><figure class="code"><figcaption>Two ways to install it</figcaption><pre tabindex="0" role="region" aria-label="Two ways to install it"><code>// One container
 LazyColumn(
     overscrollEffect = rememberTactileOverscrollEffect(),
@@ -147,6 +164,7 @@ ProvideTactileOverscroll {
 <ul><li><a href="./tactile-draggable.html">tactileDraggable</a>, which uses the same rubber band curve between anchors.</li><li><a href="./customization.html">Customization</a> for providing the factory yourself.</li><li><a href="./reduce-motion.html">Reduce motion</a> for the reduced settle.</li><li>Source: <code>src/main/kotlin/com/eyadmkv/tactile/TactileOverscroll.kt</code>.</li></ul>
 
 <nav class="pager" aria-label="Pages"><a class="prev" href="./tactile-swipe-to-dismiss.html"><span>Previous</span>tactileSwipeToDismiss</a><a class="next" href="./accessibility.html"><span>Next</span>Accessibility</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/overscroll.html">Edit this page on GitHub</a></p>
     </main>
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#parameters">Parameters</a></li><li><a href="#behaviour-and-states">Behaviour and states</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#related-apis">Related APIs</a></li></ul></nav>
   </div>
@@ -157,6 +175,7 @@ ProvideTactileOverscroll {
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>

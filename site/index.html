@@ -163,6 +163,18 @@ Tactile is a Jetpack Compose library for Apple-calibrated spring motion and sema
 <li><a href="./reduce-motion.html">Reduce motion</a>. Follows the system animator duration scale, with one override for an in-app setting.</li>
 </ul>
 
+<h2 id="try-one-spring">Try one spring</h2>
+<p>One slider and one ball. The curve is the same equation the library solves, run here in the browser, so what you see is what the Compose spring does at that response and damping ratio. <a href="./springs.html">Springs</a> has the full explorer, the presets and the numbers.</p>
+<div class="teaser" id="spring-teaser">
+  <canvas id="teaser-canvas" class="teaser-canvas" width="640" height="120" aria-hidden="true"></canvas>
+  <div class="teaser-controls">
+    <label class="teaser-label" for="teaser-damping">Damping ratio <output id="teaser-damping-value" for="teaser-damping">0.70</output></label>
+    <input class="teaser-range" id="teaser-damping" type="range" min="0.2" max="1.2" step="0.05" value="0.7">
+    <button class="watch" id="teaser-run" type="button">Run it</button>
+  </div>
+  <p class="teaser-note">Response is fixed at 0.50 s. Below 1.0 the ball crosses the target and rings; at 1.0 and above it settles without crossing it.</p>
+</div>
+
 <h2 id="configuration-at-the-root">Configuration at the root</h2>
 <p>Nothing has to be provided for a component to work. One that finds no <code>LocalTactileHaptics</code> builds haptics on its own view, so a click plays its haptic as soon as the dependency is on the classpath.</p>
 <p>Provide the locals when you want something different: to follow the system reduce-motion setting, to wire haptics to a settings row, or to share one instance across the tree.</p>
@@ -191,8 +203,9 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
 <ul><li>The version in <code>gradle.properties</code> is 0.1.0. There is no tag yet, so JitPack has not built it; a branch build is available until one exists.</li><li>Motion is covered by unit and UI tests, and every preview on this site is rendered from the components themselves on the JVM.</li><li>Haptics can only be judged on hardware. Real reports are collected in <a href="https://github.com/eyadmkv/tactile/blob/main/docs/DEVICE_RESULTS.md">docs/DEVICE_RESULTS.md</a>, and that table is empty until people send some.</li><li>Nothing has run on a device or an emulator. <a href="./device-compatibility.html">Device compatibility</a> says exactly what has and has not been checked.</li><li>Dokka is not set up, so the <a href="./api-reference.html">API reference</a> here is written by hand from the sources. When the two disagree, the sources win.</li></ul>
 
 <nav class="pager" aria-label="Pages"><span></span><a class="next" href="./installation.html"><span>Next</span>Installation</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/index.html">Edit this page on GitHub</a></p>
     </main>
-    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-provides">What it provides</a></li><li><a href="#configuration-at-the-root">Configuration at the root</a></li><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#status">Status</a></li></ul></nav>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-provides">What it provides</a></li><li><a href="#try-one-spring">Try one spring</a></li><li><a href="#configuration-at-the-root">Configuration at the root</a></li><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#status">Status</a></li></ul></nav>
   </div>
 </div>
 <footer class="foot">
@@ -201,6 +214,7 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
@@ -208,5 +222,7 @@ fun TactileRoot(content: @Composable () -&gt; Unit) {
 </footer>
 <script src="./js/site.js" defer></script>
 <script src="./js/search.js" defer></script>
+<script src="./js/spring-math.js" defer></script>
+<script src="./js/spring-teaser.js" defer></script>
 </body>
 </html>

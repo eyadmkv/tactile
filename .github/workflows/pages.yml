@@ -34,6 +34,10 @@ jobs:
       # emoji or marketing word that should not be on the site.
       - name: Check the site
         run: python3 site/check.py
+      # The explorer claims to run the same spring the library does. This samples
+      # both across a grid of responses and damping ratios and fails on divergence.
+      - name: Spring parity
+        run: node site/tests/spring-parity.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -46,3 +50,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Records the four Lighthouse scores in the run summary, so the numbers exist
+  # rather than being asserted. It does not gate the deploy.
+  lighthouse:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Audit the deployed site
+        run: |
+          npm install -g lighthouse@12
+          lighthouse https://eyadmkv.github.io/tactile/ \
+            --quiet \
+            --chrome-flags="--headless=new --no-sandbox" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output-path=lighthouse.json
+          node -e "const r=require('./lighthouse.json');const c=r.categories;const names=['performance','accessibility','best-practices','seo'];const lines=['| Category | Score |','| --- | --- |'].concat(names.map(n=>'| '+n+' | '+Math.round(c[n].score*100)+' |'));require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');console.log(lines.join('\n'));"

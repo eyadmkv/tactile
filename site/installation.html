@@ -188,6 +188,7 @@ cd tactile
 <div class="table-wrap"><table><thead><tr><th scope="col">Symptom</th><th scope="col">What it usually is</th></tr></thead><tbody><tr><td data-label="Symptom"><code>Could not find com.github.eyadmkv:tactile</code></td><td data-label="What it usually is">JitPack is not in the repositories list for the module that declares the dependency. Gradle looks in the repository block of the project or of the settings file, not both.</td></tr><tr><td data-label="Symptom">The dependency resolves but the first build takes minutes</td><td data-label="What it usually is">JitPack is building the tag for the first time. Later builds are cached.</td></tr><tr><td data-label="Symptom"><code>No matching variant</code> or a Kotlin metadata error</td><td data-label="What it usually is">The consuming project is on an older Kotlin or Compose than the library was compiled with. Raise it, or use the source.</td></tr><tr><td data-label="Symptom"><code>ClassNotFoundException</code> for a Compose class at runtime</td><td data-label="What it usually is">A Compose artifact is excluded somewhere in the project. Tactile needs foundation, ui and animation at runtime.</td></tr></tbody></table></div>
 
 <nav class="pager" aria-label="Pages"><a class="prev" href="./index.html"><span>Previous</span>Introduction</a><a class="next" href="./quick-start.html"><span>Next</span>Quick start</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/installation.html">Edit this page on GitHub</a></p>
     </main>
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add-jitpack">Add JitPack</a></li><li><a href="#add-the-dependency">Add the dependency</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#before-the-first-jitpack-build">Before the first JitPack build</a></li><li><a href="#check-that-it-works">Check that it works</a></li><li><a href="#working-on-the-library-itself">Working on the library itself</a></li><li><a href="#when-it-will-not-resolve">When it will not resolve</a></li></ul></nav>
   </div>
@@ -198,6 +199,7 @@ cd tactile
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>

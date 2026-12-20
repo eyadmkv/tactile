@@ -120,6 +120,23 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h1>pressScale</h1>
 <p class="lede">Scales the element down while it is pressed and springs it back on release. It is visual only: it does not handle clicks, so it can sit on any element that already has its own click behaviour.</p>
+<details class="install-reminder">
+<summary>Install</summary>
+<p>Add JitPack to <code>settings.gradle.kts</code> and the dependency to the module. No tag is published yet, so the version resolves once one exists, and the branch snapshot works today.</p>
+<pre tabindex="0" role="region" aria-label="Install"><code>// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.eyadmkv:tactile:v0.1.0")
+}</code></pre>
+<p><a href="./installation.html">Installation</a> has the branch snapshot and what to do when the dependency will not resolve.</p>
+</details>
+
 <div class="preview"><div class="preview-media"><figure class="phone"><div class="screen"><img class="still" src="./assets/previews/stills/press-scale-01-resting.png" alt="A card at rest, at full scale" width="822" height="1782"></div><figcaption>Resting: the card at full scale, scale 1.</figcaption></figure><div class="states" role="group" aria-label="State"><button class="chip" type="button" data-state data-src="./assets/previews/stills/press-scale-01-resting.png" data-alt="A card at rest, at full scale" data-caption="Resting: the card at full scale, scale 1." aria-pressed="true">Resting</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/press-scale-02-pressed.png" data-alt="The same card held down, scaled to 0.9" data-caption="Pressed: the card at 0.9 of its size, held down." aria-pressed="false">Pressed</button><button class="chip" type="button" data-state data-src="./assets/previews/stills/press-scale-03-released.png" data-alt="The card after release, on its way back to full scale" data-caption="Released: the card springing back towards full scale." aria-pressed="false">Released</button></div></div><div class="preview-code"><figure class="code"><figcaption>pressScale with your own click</figcaption><pre tabindex="0" role="region" aria-label="pressScale with your own click"><code>val source = remember { MutableInteractionSource() }
 
 Box(
@@ -151,6 +168,7 @@ Box(
 <ul><li><a href="./tactile-clickable.html">tactileClickable</a>, which wraps this modifier and a click.</li><li><a href="./springs.html">Springs</a> for the numbers behind <code>TactileSpring.Snappy</code>.</li><li><a href="./reduce-motion.html">Reduce motion</a> for what changes when motion is reduced.</li><li>Source: <code>src/main/kotlin/com/eyadmkv/tactile/PressScale.kt</code>.</li></ul>
 
 <nav class="pager" aria-label="Pages"><a class="prev" href="./haptics.html"><span>Previous</span>Haptics</a><a class="next" href="./tactile-clickable.html"><span>Next</span>tactileClickable</a></nav>
+<p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/press-scale.html">Edit this page on GitHub</a></p>
     </main>
     <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#parameters">Parameters</a></li><li><a href="#behaviour-and-states">Behaviour and states</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#related-apis">Related APIs</a></li></ul></nav>
   </div>
@@ -161,6 +179,7 @@ Box(
     <div>
       <p class="built-name">Built by Eyad (eyadmkv)</p>
       <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a> / <a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+      <p class="bio">[Bio goes here. Eyad writes this line.]</p>
     </div>
   </div>
   <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
