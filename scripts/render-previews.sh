@@ -4,6 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+command -v ffmpeg >/dev/null 2>&1 || {
+  echo "ffmpeg is required to build the clips" >&2
+  exit 1
+}
+
 # Maven Central answers a busy CI runner with 429 often enough to matter, and a
 # preview job that dies on one 429 keeps dying. Retry a bounded number of times.
 run_tests() {

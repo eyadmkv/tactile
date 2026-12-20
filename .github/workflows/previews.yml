@@ -25,6 +25,8 @@ jobs:
           key: gradle-deps-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: |
             gradle-deps-${{ runner.os }}-
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Render stills and clips
         run: bash scripts/render-previews.sh
       # Only on success: a failed run should look failed, not half-populated.
