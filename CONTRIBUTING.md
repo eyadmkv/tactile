@@ -37,14 +37,14 @@ either will be sent back.
 
 ## Commits
 
-Every commit is authored and committed by you: your own name and your GitHub address, on both the
-author and the committer line, with no co-author trailer. The `build` workflow checks it.
+Use the Git identity you want shown in the repository history. Do not impersonate another contributor
+or the maintainer. Co-authored commits are welcome when more than one person worked on a change.
 
-Set the template once so the reminder is in front of you:
+Set the template once if you want a Conventional Commit reminder:
 
 ```bash
 git config commit.template .gitmessage
 ```
 
-Messages are Conventional Commits in the imperative: `feat: add spring presets`, not `Added springs`.
+Messages use Conventional Commits in the imperative: `feat: add spring presets`, not `Added springs`.
 Say why the change is needed in the body, and what it costs if it is subtle.

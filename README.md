@@ -52,6 +52,12 @@ dependencies {
 }
 ```
 
+No `v0.1.0` tag has been published yet, so this coordinate will not resolve until that tag exists.
+To try the current branch before the first release, use
+`implementation("com.github.eyadmkv:tactile:main-SNAPSHOT")`. See the
+[installation guide](https://eyadmkv.github.io/tactile/installation.html) for the repository block
+and snapshot details.
+
 Requirements: minSdk 24, Jetpack Compose (foundation, ui, animation). No Material dependency, no other transitive dependencies.
 
 ## Quick start
@@ -299,10 +305,14 @@ Press, drag and offset animations are `Modifier.Node`s that write their animated
 
 ## Demo app and docs
 
-- **Demo app.** Motion lab (race springs, tune response and damping, see the derived stiffness), haptics bench, and an interaction playground, each with copyable code. Build it with `./gradlew -p demo assembleDebug`.
+- **Demo app.** Five screens: Motion lab, Haptics bench, Interactions, Combos and About. Every screen has a copyable code panel. Build it with `./gradlew -p demo assembleDebug`.
 - **Social preview.** `docs/assets/social-preview.png`, 1280x640, for the repository's social preview setting and for link cards.
 - **Docs site.** Component pages with the recorded previews, code and parameter tables: https://eyadmkv.github.io/tactile
-- **API reference.** Dokka is not set up yet, so there is no generated reference to link to. The sources and the KDoc are the reference for now.
+- **API reference.** The [hand-written API reference](https://eyadmkv.github.io/tactile/api-reference.html) lists the public declarations. Dokka generation is still deferred, so the source and KDoc remain authoritative.
+
+## Comparison
+
+Tactile adds motion and interaction behaviour beneath your own Compose components. It does not provide a Cupertino widget set. The [comparison page](https://eyadmkv.github.io/tactile/comparison.html) describes its scope and trade-offs against native Compose and widget libraries.
 
 ## Non-goals
 

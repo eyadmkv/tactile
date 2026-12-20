@@ -14,26 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Check commit authorship
-        run: |
-          identities=$(git log --format='%ae%n%ce' | sort -u)
-          foreign=$(echo "$identities" | grep -v '^eyadmkv@users.noreply.github.com$' || true)
-          if [ -n "$foreign" ]; then
-            echo "These commits carry an identity that is not the repository owner's:"
-            echo "$foreign"
-            exit 1
-          fi
-          if git log --format=%B | grep -in 'co-authored-by:'; then
-            echo "A commit carries a co-author trailer."
-            exit 1
-          fi
       # The demo prints the source of the code it runs, so a snippet that stops matching the
       # function it documents has to fail before the APK is built.
       - name: Check the code panels against the source

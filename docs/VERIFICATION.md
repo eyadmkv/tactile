@@ -97,15 +97,15 @@ in.
 
 ## Continuous integration
 
-All five workflows on the head at the time of writing:
+All five workflows on commit `5ad223bd`:
 
 | Workflow | Commit | Result |
 | --- | --- | --- |
-| build | `744b821` | success, https://github.com/eyadmkv/tactile/actions/runs/50689438080 |
-| jitpack-check | `744b821` | success, https://github.com/eyadmkv/tactile/actions/runs/50689438128 |
-| previews | `744b821` | success, https://github.com/eyadmkv/tactile/actions/runs/50689438065 |
-| demo | `05cd091` | success, https://github.com/eyadmkv/tactile/actions/runs/50689744404 |
-| pages | `05cd091` | success, https://github.com/eyadmkv/tactile/actions/runs/50689744402 |
+| build | `5ad223bd` | success, https://github.com/eyadmkv/tactile/actions/runs/50690467755 |
+| jitpack-check | `5ad223bd` | success, https://github.com/eyadmkv/tactile/actions/runs/50690467774 |
+| previews | `5ad223bd` | success, https://github.com/eyadmkv/tactile/actions/runs/50690467736 |
+| demo | `5ad223bd` | success, https://github.com/eyadmkv/tactile/actions/runs/50690467749 |
+| pages | `5ad223bd` | pending when checked, https://github.com/eyadmkv/tactile/actions/runs/50690467735 |
 
 Earlier runs that failed, and what fixed them:
 
