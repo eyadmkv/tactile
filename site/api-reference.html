@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference - Tactile</title>
+<meta name="description" content="Every public declaration in Tactile 0.1.0, by package, with signatures and what each one does.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var r=document.documentElement,q=null,s=null;
+try{q=new URLSearchParams(location.search).get('theme')}catch(e){}
+try{s=localStorage.getItem('tactile-theme')}catch(e){}
+if(q==='light'||q==='dark'){r.setAttribute('data-theme',q)}
+else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+    <span>Menu</span>
+  </button>
+  <a class="brand" href="index.html">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="3.1" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="brand-name">Tactile</span>
+    <span class="ver">0.1.0</span>
+  </a>
+  <nav class="topnav" aria-label="Elsewhere">
+    <a class="plain" href="https://github.com/eyadmkv/tactile">GitHub</a>
+    <a class="avatar-link" href="https://github.com/eyadmkv"><img class="avatar" src="assets/avatar-96.webp" width="26" height="26" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w" sizes="26px"></a>
+    <button class="theme-btn" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></button>
+  </nav>
+</header>
+<div class="backdrop" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav aria-label="Documentation">
+<p class="nav-label">Getting started</p><ul class="nav-list">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="installation.html">Installation</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+</ul>
+<p class="nav-label">Foundations</p><ul class="nav-list">
+<li><a href="springs.html">Springs</a></li>
+<li><a href="haptics.html">Haptics</a></li>
+<li><a href="reduce-motion.html">Reduce motion</a></li>
+</ul>
+<p class="nav-label">Components</p><ul class="nav-list">
+<li><a href="press-scale.html"><span class="mono">pressScale</span></a></li>
+<li><a href="tactile-clickable.html"><span class="mono">tactileClickable</span></a></li>
+<li><a href="spring-offset.html"><span class="mono">springOffset</span></a></li>
+<li><a href="tactile-draggable.html"><span class="mono">tactileDraggable</span></a></li>
+<li><a href="swipe-to-dismiss.html"><span class="mono">tactileSwipeToDismiss</span></a></li>
+<li><a href="overscroll.html">Overscroll</a></li>
+</ul>
+<p class="nav-label">Reference</p><ul class="nav-list">
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="compatibility.html">Device compatibility</a></li>
+<li><a href="customization.html">Customization</a></li>
+<li><a href="api-reference.html" class="is-here" aria-current="page">API reference</a></li>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="comparison.html">Comparison</a></li>
+</ul>
+</nav>
+<p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
+</aside>
+<main id="main" tabindex="-1">
+
+<p class="eyebrow">Reference</p>
+<h1>API reference</h1>
+<p class="lede">Every public declaration in the library, by package. Written by hand from the sources, because Dokka is not set up yet.</p>
+<p class="note">The signatures here are copied from the source files, not generated. When they disagree with the code, the code is right and this page is a bug.</p>
+
+<h2>com.eyadmkv.tactile</h2>
+
+<h3>class TactileSpring</h3>
+<figure class="code"><pre><code>@Immutable
+data class TactileSpring(response: Float, dampingRatio: Float)</code></pre></figure>
+<p>A spring described the way Apple describes springs, plus the Compose spec it produces. <code>response</code> must be greater than 0; <code>dampingRatio</code> must be 0 or greater.</p>
+<div class="table-wrap params"><table><thead><tr><th scope="col">Member</th><th scope="col">Signature</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>response</td><td><code>val response: Float</code></td><td>The perceptual duration of one oscillation, in seconds.</td></tr><tr><td>dampingRatio</td><td><code>val dampingRatio: Float</code></td><td>1.0 settles without overshooting, lower values bounce.</td></tr><tr><td>stiffness</td><td><code>val stiffness: Float</code></td><td><code>(2 * PI / response) ^ 2</code>.</td></tr><tr><td>damping</td><td><code>val damping: Float</code></td><td><code>4 * PI * dampingRatio / response</code>.</td></tr><tr><td>overshoot</td><td><code>val overshoot: Float</code></td><td>Peak past the target as a fraction of the distance. 0 when the damping ratio is 1 or more.</td></tr><tr><td>settlingDuration</td><td><code>val settlingDuration: Float</code></td><td>Seconds until the motion stays inside 1% of the target.</td></tr><tr><td>duration</td><td><code>val duration: Float</code></td><td>The iOS 17 duration, the same number as the response.</td></tr><tr><td>bounce</td><td><code>val bounce: Float</code></td><td>The iOS 17 bounce, the inverse of the damping ratio.</td></tr><tr><td>spec</td><td><code>fun spec(): SpringSpec&lt;Float&gt;</code></td><td>The Compose spec for <code>Float</code>.</td></tr><tr><td>spec</td><td><code>fun &lt;T&gt; spec(visibilityThreshold: T? = null): SpringSpec&lt;T&gt;</code></td><td>The Compose spec for any type, with an optional threshold.</td></tr><tr><td>withResponse</td><td><code>fun withResponse(response: Float): TactileSpring</code></td><td>A copy with a different response.</td></tr><tr><td>withDampingRatio</td><td><code>fun withDampingRatio(dampingRatio: Float): TactileSpring</code></td><td>A copy with a different damping ratio.</td></tr></tbody></table></div>
+<p>Companion: <code>Smooth</code>, <code>Snappy</code>, <code>Bouncy</code>, <code>Interactive</code>, <code>Soft</code>, <code>Elastic</code>, plus <code>of(response, damping)</code> for SwiftUI's vocabulary and <code>from(duration, bounce)</code> for iOS 17's. A bounce of 1 or less, and greater than -1, is accepted.</p>
+
+<h3>fun Modifier.pressScale</h3>
+<figure class="code"><pre><code>fun Modifier.pressScale(
+    interactionSource: InteractionSource,
+    pressedScale: Float = 0.96f,
+    spring: TactileSpring = TactileSpring.Snappy,
+    enabled: Boolean = true,
+): Modifier</code></pre></figure>
+<p>Scales the element while it is pressed and springs it back. Visual only: it handles no clicks. See <a href="press-scale.html">pressScale</a>.</p>
+
+<h3>fun Modifier.tactileClickable</h3>
+<figure class="code"><pre><code>fun Modifier.tactileClickable(
+    onClick: () -&gt; Unit,
+    enabled: Boolean = true,
+    onClickLabel: String? = null,
+    role: Role? = null,
+    interactionSource: MutableInteractionSource? = null,
+    pressScale: Float? = 0.96f,
+    spring: TactileSpring = TactileSpring.Snappy,
+    haptic: TactileHaptic? = TactileHaptic.ImpactLight,
+): Modifier</code></pre></figure>
+<p>The platform <code>clickable</code> with a press scale and one haptic. See <a href="tactile-clickable.html">tactileClickable</a>.</p>
+
+<h3>fun Modifier.springOffset</h3>
+<figure class="code"><pre><code>fun Modifier.springOffset(
+    targetOffset: IntOffset,
+    spring: TactileSpring = TactileSpring.Snappy,
+): Modifier</code></pre></figure>
+<p>Springs to a target offset and carries velocity across retargets. See <a href="spring-offset.html">springOffset</a>.</p>
+
+<h3>class TactileDragState</h3>
+<figure class="code"><pre><code>@Stable
+class TactileDragState(anchors: List&lt;Dp&gt;)
+
+@Composable
+fun rememberTactileDragState(anchors: List&lt;Dp&gt;): TactileDragState</code></pre></figure>
+<p>State for <a href="tactile-draggable.html">tactileDraggable</a>. Anchors must be non-empty and strictly ascending. Members: <code>anchors</code>, <code>currentAnchor</code>, <code>offset</code>, and <code>suspend fun animateToAnchor(index: Int)</code>.</p>
+
+<h3>fun Modifier.tactileDraggable</h3>
+<figure class="code"><pre><code>fun Modifier.tactileDraggable(
+    state: TactileDragState,
+    spring: TactileSpring = TactileSpring.Interactive,
+    axis: Orientation = Orientation.Vertical,
+    enabled: Boolean = true,
+): Modifier</code></pre></figure>
+<p>Drag between anchors with a rubber band past the ends. See <a href="tactile-draggable.html">tactileDraggable</a>.</p>
+
+<h3>class TactileSwipeState</h3>
+<figure class="code"><pre><code>@Stable
+class TactileSwipeState
+
+@Composable
+fun rememberTactileSwipeState(): TactileSwipeState</code></pre></figure>
+<p>State for <a href="swipe-to-dismiss.html">tactileSwipeToDismiss</a>. Members: <code>offset</code>, <code>progress</code>, <code>isDismissed</code>, and <code>suspend fun reset()</code>.</p>
+
+<h3>fun Modifier.tactileSwipeToDismiss</h3>
+<figure class="code"><pre><code>fun Modifier.tactileSwipeToDismiss(
+    state: TactileSwipeState,
+    onDismiss: () -&gt; Unit,
+    threshold: Float = 0.4f,
+    enabled: Boolean = true,
+    haptic: TactileHaptic? = TactileHaptic.ImpactLight,
+): Modifier</code></pre></figure>
+<p>Horizontal dismissal by travel or velocity, with a "Dismiss" accessibility action. The threshold must be in (0, 1]. See <a href="swipe-to-dismiss.html">tactileSwipeToDismiss</a>.</p>
+
+<h3>Overscroll</h3>
+<figure class="code"><pre><code>val TactileOverscrollFactory: OverscrollFactory
+
+@Composable
+fun ProvideTactileOverscroll(content: @Composable () -&gt; Unit)
+
+@Composable
+fun rememberTactileOverscrollEffect(): OverscrollEffect</code></pre></figure>
+<p>A rubber band <code>OverscrollEffect</code>. See <a href="overscroll.html">Overscroll</a>.</p>
+
+<h2>com.eyadmkv.tactile.haptics</h2>
+
+<h3>enum class TactileHaptic</h3>
+<figure class="code"><pre><code>enum class TactileHaptic {
+    Selection, Tick, ImpactLight, ImpactMedium, ImpactHeavy, Success, Warning, Error
+}</code></pre></figure>
+<p>The eight events, and the only vocabulary the library plays. See <a href="haptics.html">Haptics</a>.</p>
+
+<h3>class HapticCapabilities</h3>
+<figure class="code"><pre><code>@Immutable
+data class HapticCapabilities(
+    apiLevel: Int,
+    hasVibrator: Boolean,
+    hasAmplitudeControl: Boolean,
+    primitivesSupported: Boolean,
+    eventsUsingFallback: Set&lt;TactileHaptic&gt;,
+)</code></pre></figure>
+<p>What the device can do. Also <code>val isFullySupported: Boolean</code> and the companion value <code>Unavailable</code>.</p>
+
+<h3>interface HapticSink</h3>
+<figure class="code"><pre><code>interface HapticSink {
+    val capabilities: HapticCapabilities
+    fun perform(type: TactileHaptic): Boolean
+}</code></pre></figure>
+<p>Where an event goes. The default implementation plays through <code>View.performHapticFeedback</code>. Public, but not reachable in 0.1.0: see the note on <a href="customization.html">Customization</a>.</p>
+
+<h3>class TactileHaptics</h3>
+<figure class="code"><pre><code>open class TactileHaptics internal constructor(sink: HapticSink, config: TactileHapticsConfig)
+
+val LocalTactileHaptics: ProvidableCompositionLocal&lt;TactileHaptics&gt;
+val LocalTactileHapticsConfig: ProvidableCompositionLocal&lt;TactileHapticsConfig&gt;
+
+@Composable
+fun rememberTactileHaptics(
+    config: TactileHapticsConfig = LocalTactileHapticsConfig.current,
+): TactileHaptics</code></pre></figure>
+<p>Members: <code>capabilities</code>, <code>open fun perform(type: TactileHaptic): Boolean</code>, and the helpers <code>selection()</code>, <code>tick()</code>, <code>impactLight()</code>, <code>impactMedium()</code>, <code>impactHeavy()</code>, <code>success()</code>, <code>warning()</code>, <code>error()</code>. Companion value <code>Disabled</code>, which is also the default for <code>LocalTactileHaptics</code>, so a call outside a provider is a no-op rather than a crash.</p>
+
+<h3>class TactileHapticsConfig</h3>
+<figure class="code"><pre><code>@Immutable
+data class TactileHapticsConfig(
+    enabled: Boolean = true,
+    useCustomEffects: Boolean = false,
+)</code></pre></figure>
+<p>Companion value <code>Default</code>: enabled, constants only.</p>
+
+<h2>com.eyadmkv.tactile.motion</h2>
+
+<h3>class TactileMotion</h3>
+<figure class="code"><pre><code>@Immutable
+data class TactileMotion(reduceMotion: Boolean)
+
+val LocalTactileMotion: ProvidableCompositionLocal&lt;TactileMotion&gt;
+
+@Composable
+fun rememberTactileMotion(reduceMotion: Boolean? = null): TactileMotion
+
+fun reduceMotionEnabled(context: Context): Boolean</code></pre></figure>
+<p>Companion values <code>Default</code> and <code>Reduced</code>. <code>rememberTactileMotion(null)</code> follows the system animator duration scale. See <a href="reduce-motion.html">Reduce motion</a>.</p>
+
+<h3>animatedSpec</h3>
+<figure class="code"><pre><code>@Composable
+fun TactileSpring.animatedSpec(): FiniteAnimationSpec&lt;Float&gt;
+
+@Composable
+fun &lt;T&gt; TactileSpring.animatedSpec(visibilityThreshold: T?): FiniteAnimationSpec&lt;T&gt;</code></pre></figure>
+<p>The spring as a Compose spec, or <code>snap()</code> when motion is reduced. Use it for your own animations.</p>
+
+<h2>Not public</h2>
+<p>The mapping from an event to a <code>HapticFeedbackConstants</code> value is internal, as are the sinks, the rubber band functions and the overscroll effect class. The mapping is documented in full on the <a href="haptics.html">Haptics</a> page, and the rubber band formula on the <a href="overscroll.html">Overscroll</a> page, because both are behaviour you can observe even though they are not API.</p>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="customization.html"><span>Previous</span>Customization</a><a class="next" href="changelog.html"><span>Next</span>Changelog</a></nav>
+</main>
+</div>
+<footer class="foot">
+  <div class="built">
+    <img class="avatar big" src="assets/avatar-192.webp" width="46" height="46" alt="Eyad (eyadmkv)" srcset="assets/avatar-96.webp 96w, assets/avatar-192.webp 192w, assets/avatar-384.webp 384w" sizes="46px">
+    <div>
+      <p class="built-name">Built by Eyad (eyadmkv)</p>
+      <p class="built-links"><a href="https://eyadmkv.vercel.app">eyadmkv.vercel.app</a><span aria-hidden="true">/</span><a href="https://github.com/eyadmkv/tactile">github.com/eyadmkv/tactile</a></p>
+    </div>
+  </div>
+  <p class="license">Apache License 2.0. Not affiliated with or endorsed by Apple or Google.<br>
+  Set in Inter and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
