@@ -438,7 +438,7 @@ pre {
   border: 1px solid var(--rule);
   border-radius: 2px;
   padding: 1px 4px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 pre {
@@ -542,6 +542,7 @@ td:first-child {
 
 td code {
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .kind {
@@ -1077,5 +1078,18 @@ input[type="range"] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-wrap table {
+    min-width: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
   }
 }
