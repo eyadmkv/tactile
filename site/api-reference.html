@@ -79,14 +79,14 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <h2>com.eyadmkv.tactile</h2>
 
 <h3>class TactileSpring</h3>
-<figure class="code"><pre><code>@Immutable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Immutable
 data class TactileSpring(response: Float, dampingRatio: Float)</code></pre></figure>
 <p>A spring described the way Apple describes springs, plus the Compose spec it produces. <code>response</code> must be greater than 0; <code>dampingRatio</code> must be 0 or greater.</p>
 <div class="table-wrap params"><table><thead><tr><th scope="col">Member</th><th scope="col">Signature</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-label="Member">response</td><td data-label="Signature"><code>val response: Float</code></td><td data-label="What it does">The perceptual duration of one oscillation, in seconds.</td></tr><tr><td data-label="Member">dampingRatio</td><td data-label="Signature"><code>val dampingRatio: Float</code></td><td data-label="What it does">1.0 settles without overshooting, lower values bounce.</td></tr><tr><td data-label="Member">stiffness</td><td data-label="Signature"><code>val stiffness: Float</code></td><td data-label="What it does"><code>(2 * PI / response) ^ 2</code>.</td></tr><tr><td data-label="Member">damping</td><td data-label="Signature"><code>val damping: Float</code></td><td data-label="What it does"><code>4 * PI * dampingRatio / response</code>.</td></tr><tr><td data-label="Member">overshoot</td><td data-label="Signature"><code>val overshoot: Float</code></td><td data-label="What it does">Peak past the target as a fraction of the distance. 0 when the damping ratio is 1 or more.</td></tr><tr><td data-label="Member">settlingDuration</td><td data-label="Signature"><code>val settlingDuration: Float</code></td><td data-label="What it does">Seconds until the motion stays inside 1% of the target.</td></tr><tr><td data-label="Member">duration</td><td data-label="Signature"><code>val duration: Float</code></td><td data-label="What it does">The iOS 17 duration, the same number as the response.</td></tr><tr><td data-label="Member">bounce</td><td data-label="Signature"><code>val bounce: Float</code></td><td data-label="What it does">The iOS 17 bounce, the inverse of the damping ratio.</td></tr><tr><td data-label="Member">spec</td><td data-label="Signature"><code>fun spec(): SpringSpec&lt;Float&gt;</code></td><td data-label="What it does">The Compose spec for <code>Float</code>.</td></tr><tr><td data-label="Member">spec</td><td data-label="Signature"><code>fun &lt;T&gt; spec(visibilityThreshold: T? = null): SpringSpec&lt;T&gt;</code></td><td data-label="What it does">The Compose spec for any type, with an optional threshold.</td></tr><tr><td data-label="Member">withResponse</td><td data-label="Signature"><code>fun withResponse(response: Float): TactileSpring</code></td><td data-label="What it does">A copy with a different response.</td></tr><tr><td data-label="Member">withDampingRatio</td><td data-label="Signature"><code>fun withDampingRatio(dampingRatio: Float): TactileSpring</code></td><td data-label="What it does">A copy with a different damping ratio.</td></tr></tbody></table></div>
 <p>Companion: <code>Smooth</code>, <code>Snappy</code>, <code>Bouncy</code>, <code>Interactive</code>, <code>Soft</code>, <code>Elastic</code>, plus <code>of(response, damping)</code> for SwiftUI's vocabulary and <code>from(duration, bounce)</code> for iOS 17's. A bounce of 1 or less, and greater than -1, is accepted.</p>
 
 <h3>fun Modifier.pressScale</h3>
-<figure class="code"><pre><code>fun Modifier.pressScale(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>fun Modifier.pressScale(
     interactionSource: InteractionSource,
     pressedScale: Float = 0.96f,
     spring: TactileSpring = TactileSpring.Snappy,
@@ -95,7 +95,7 @@ data class TactileSpring(response: Float, dampingRatio: Float)</code></pre></fig
 <p>Scales the element while it is pressed and springs it back. Visual only: it handles no clicks. See <a href="press-scale.html">pressScale</a>.</p>
 
 <h3>fun Modifier.tactileClickable</h3>
-<figure class="code"><pre><code>fun Modifier.tactileClickable(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>fun Modifier.tactileClickable(
     onClick: () -&gt; Unit,
     enabled: Boolean = true,
     onClickLabel: String? = null,
@@ -108,14 +108,14 @@ data class TactileSpring(response: Float, dampingRatio: Float)</code></pre></fig
 <p>The platform <code>clickable</code> with a press scale and one haptic. See <a href="tactile-clickable.html">tactileClickable</a>.</p>
 
 <h3>fun Modifier.springOffset</h3>
-<figure class="code"><pre><code>fun Modifier.springOffset(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>fun Modifier.springOffset(
     targetOffset: IntOffset,
     spring: TactileSpring = TactileSpring.Snappy,
 ): Modifier</code></pre></figure>
 <p>Springs to a target offset and carries velocity across retargets. See <a href="spring-offset.html">springOffset</a>.</p>
 
 <h3>class TactileDragState</h3>
-<figure class="code"><pre><code>@Stable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Stable
 class TactileDragState(anchors: List&lt;Dp&gt;)
 
 @Composable
@@ -123,7 +123,7 @@ fun rememberTactileDragState(anchors: List&lt;Dp&gt;): TactileDragState</code></
 <p>State for <a href="tactile-draggable.html">tactileDraggable</a>. Anchors must be non-empty and strictly ascending. Members: <code>anchors</code>, <code>currentAnchor</code>, <code>offset</code>, and <code>suspend fun animateToAnchor(index: Int)</code>.</p>
 
 <h3>fun Modifier.tactileDraggable</h3>
-<figure class="code"><pre><code>fun Modifier.tactileDraggable(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>fun Modifier.tactileDraggable(
     state: TactileDragState,
     spring: TactileSpring = TactileSpring.Interactive,
     axis: Orientation = Orientation.Vertical,
@@ -132,7 +132,7 @@ fun rememberTactileDragState(anchors: List&lt;Dp&gt;): TactileDragState</code></
 <p>Drag between anchors with a rubber band past the ends. See <a href="tactile-draggable.html">tactileDraggable</a>.</p>
 
 <h3>class TactileSwipeState</h3>
-<figure class="code"><pre><code>@Stable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Stable
 class TactileSwipeState
 
 @Composable
@@ -140,7 +140,7 @@ fun rememberTactileSwipeState(): TactileSwipeState</code></pre></figure>
 <p>State for <a href="swipe-to-dismiss.html">tactileSwipeToDismiss</a>. Members: <code>offset</code>, <code>progress</code>, <code>isDismissed</code>, and <code>suspend fun reset()</code>.</p>
 
 <h3>fun Modifier.tactileSwipeToDismiss</h3>
-<figure class="code"><pre><code>fun Modifier.tactileSwipeToDismiss(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>fun Modifier.tactileSwipeToDismiss(
     state: TactileSwipeState,
     onDismiss: () -&gt; Unit,
     threshold: Float = 0.4f,
@@ -150,7 +150,7 @@ fun rememberTactileSwipeState(): TactileSwipeState</code></pre></figure>
 <p>Horizontal dismissal by travel or velocity, with a "Dismiss" accessibility action. The threshold must be in (0, 1]. See <a href="swipe-to-dismiss.html">tactileSwipeToDismiss</a>.</p>
 
 <h3>Overscroll</h3>
-<figure class="code"><pre><code>val TactileOverscrollFactory: OverscrollFactory
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val TactileOverscrollFactory: OverscrollFactory
 
 @Composable
 fun ProvideTactileOverscroll(content: @Composable () -&gt; Unit)
@@ -162,13 +162,13 @@ fun rememberTactileOverscrollEffect(): OverscrollEffect</code></pre></figure>
 <h2>com.eyadmkv.tactile.haptics</h2>
 
 <h3>enum class TactileHaptic</h3>
-<figure class="code"><pre><code>enum class TactileHaptic {
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>enum class TactileHaptic {
     Selection, Tick, ImpactLight, ImpactMedium, ImpactHeavy, Success, Warning, Error
 }</code></pre></figure>
 <p>The eight events, and the only vocabulary the library plays. See <a href="haptics.html">Haptics</a>.</p>
 
 <h3>class HapticCapabilities</h3>
-<figure class="code"><pre><code>@Immutable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Immutable
 data class HapticCapabilities(
     apiLevel: Int,
     hasVibrator: Boolean,
@@ -179,14 +179,14 @@ data class HapticCapabilities(
 <p>What the device can do. Also <code>val isFullySupported: Boolean</code> and the companion value <code>Unavailable</code>.</p>
 
 <h3>interface HapticSink</h3>
-<figure class="code"><pre><code>interface HapticSink {
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>interface HapticSink {
     val capabilities: HapticCapabilities
     fun perform(type: TactileHaptic): Boolean
 }</code></pre></figure>
 <p>Where an event goes. The default implementation plays through <code>View.performHapticFeedback</code>. Public, but not reachable in 0.1.0: see the note on <a href="customization.html">Customization</a>.</p>
 
 <h3>class TactileHaptics</h3>
-<figure class="code"><pre><code>open class TactileHaptics internal constructor(sink: HapticSink, config: TactileHapticsConfig)
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>open class TactileHaptics internal constructor(sink: HapticSink, config: TactileHapticsConfig)
 
 val LocalTactileHaptics: ProvidableCompositionLocal&lt;TactileHaptics&gt;
 val LocalTactileHapticsConfig: ProvidableCompositionLocal&lt;TactileHapticsConfig&gt;
@@ -198,7 +198,7 @@ fun rememberTactileHaptics(
 <p>Members: <code>capabilities</code>, <code>open fun perform(type: TactileHaptic): Boolean</code>, and the helpers <code>selection()</code>, <code>tick()</code>, <code>impactLight()</code>, <code>impactMedium()</code>, <code>impactHeavy()</code>, <code>success()</code>, <code>warning()</code>, <code>error()</code>. Companion value <code>Disabled</code>, which is also the default for <code>LocalTactileHaptics</code>, so a call outside a provider is a no-op rather than a crash.</p>
 
 <h3>class TactileHapticsConfig</h3>
-<figure class="code"><pre><code>@Immutable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Immutable
 data class TactileHapticsConfig(
     enabled: Boolean = true,
     useCustomEffects: Boolean = false,
@@ -208,7 +208,7 @@ data class TactileHapticsConfig(
 <h2>com.eyadmkv.tactile.motion</h2>
 
 <h3>class TactileMotion</h3>
-<figure class="code"><pre><code>@Immutable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Immutable
 data class TactileMotion(reduceMotion: Boolean)
 
 val LocalTactileMotion: ProvidableCompositionLocal&lt;TactileMotion&gt;
@@ -220,7 +220,7 @@ fun reduceMotionEnabled(context: Context): Boolean</code></pre></figure>
 <p>Companion values <code>Default</code> and <code>Reduced</code>. <code>rememberTactileMotion(null)</code> follows the system animator duration scale. See <a href="reduce-motion.html">Reduce motion</a>.</p>
 
 <h3>animatedSpec</h3>
-<figure class="code"><pre><code>@Composable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>@Composable
 fun TactileSpring.animatedSpec(): FiniteAnimationSpec&lt;Float&gt;
 
 @Composable

@@ -85,7 +85,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h2>Haptics on real hardware</h2>
 <p>Android phones use linear resonant actuators, eccentric rotating masses, or nothing. An LRA can produce a sharp, controllable click; an ERM can only spin up and buzz. The same <code>HapticFeedbackConstants</code> value can therefore feel precise on one phone and mushy on another, and on a phone with no vibrator it produces nothing at all.</p>
-<figure class="code"><pre><code>val capabilities = rememberTactileHaptics().capabilities
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val capabilities = rememberTactileHaptics().capabilities
 
 capabilities.hasVibrator          // is there anything to play on
 capabilities.hasAmplitudeControl  // can it vary intensity

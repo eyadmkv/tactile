@@ -88,7 +88,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p><code>HapticCapabilities.eventsUsingFallback</code> reports which of these are on a fallback on the device in hand, so an app can explain itself rather than guess.</p>
 
 <h2>Playing one</h2>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.haptics.TactileHaptic
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.haptics.rememberTactileHaptics
 
 val haptics = rememberTactileHaptics()
@@ -97,14 +97,14 @@ haptics.perform(TactileHaptic.Selection)
 haptics.perform(TactileHaptic.ImpactMedium)
 haptics.perform(TactileHaptic.Success)</code></pre></figure>
 <p>Each event also has a named helper, which reads better at a call site than an enum constant: <code>selection()</code>, <code>tick()</code>, <code>impactLight()</code>, <code>impactMedium()</code>, <code>impactHeavy()</code>, <code>success()</code>, <code>warning()</code> and <code>error()</code>. All of them return a <code>Boolean</code>.</p>
-<figure class="code"><pre><code>if (!haptics.impactLight()) {
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>if (!haptics.impactLight()) {
     // The platform declined it, or haptics are off. Do not retry; do not care.
 }</code></pre></figure>
 <p class="caution"><strong>A false result is not an error.</strong> It means the view was not attached, the system touch-feedback setting is off, haptics are disabled in the config, or the device declined the effect. Nothing in an interface should depend on the return value.</p>
 
 <h2>Turning them off</h2>
 <p>One switch at the root covers the whole app, and it is the same switch you would wire to a settings row.</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.haptics.LocalTactileHapticsConfig
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.haptics.LocalTactileHapticsConfig
 import com.eyadmkv.tactile.haptics.TactileHapticsConfig
 
 CompositionLocalProvider(
@@ -122,8 +122,8 @@ CompositionLocalProvider(
 
 <h2>Composed effects, off by default</h2>
 <p><code>TactileHapticsConfig(useCustomEffects = true)</code> composes Android's haptic primitives for Success, Warning and Error where the device supports them. It needs the <code>VIBRATE</code> permission and API 30 or later; with neither it falls back to the constants above rather than failing.</p>
-<figure class="code"><figcaption>AndroidManifest.xml</figcaption><pre><code>&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;</code></pre></figure>
-<figure class="code"><pre><code>CompositionLocalProvider(
+<figure class="code"><figcaption>AndroidManifest.xml</figcaption><pre tabindex="0" role="region" aria-label="AndroidManifest.xml"><code>&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;</code></pre></figure>
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>CompositionLocalProvider(
     LocalTactileHapticsConfig provides TactileHapticsConfig(
         enabled = true,
         useCustomEffects = true,

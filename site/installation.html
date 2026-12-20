@@ -76,7 +76,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p class="lede">Tactile is published from JitPack, so it needs one repository line and one dependency line.</p>
 
 <h2>Add JitPack</h2>
-<figure class="code"><figcaption>settings.gradle.kts</figcaption><pre><code>// settings.gradle.kts
+<figure class="code"><figcaption>settings.gradle.kts</figcaption><pre tabindex="0" role="region" aria-label="settings.gradle.kts"><code>// settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
         google()
@@ -87,7 +87,7 @@ dependencyResolutionManagement {
 <p>If your project declares repositories inside <code>allprojects</code> instead, put the same <code>maven("https://jitpack.io")</code> line there.</p>
 
 <h2>Add the dependency</h2>
-<figure class="code"><figcaption>build.gradle.kts</figcaption><pre><code>// build.gradle.kts
+<figure class="code"><figcaption>build.gradle.kts</figcaption><pre tabindex="0" role="region" aria-label="build.gradle.kts"><code>// build.gradle.kts
 dependencies {
     implementation("com.github.eyadmkv:tactile:v0.1.0")
 }</code></pre></figure>
@@ -99,14 +99,14 @@ dependencies {
 
 <h2>Before the first JitPack build</h2>
 <p>JitPack builds a version on demand. The first request for <code>v0.1.0</code> can take a few minutes, and until it finishes the dependency does not resolve. If you need the library before that, JitPack also builds branches, which you can depend on as a snapshot:</p>
-<figure class="code"><figcaption>A branch build</figcaption><pre><code>dependencies {
+<figure class="code"><figcaption>A branch build</figcaption><pre tabindex="0" role="region" aria-label="A branch build"><code>dependencies {
     implementation("com.github.eyadmkv:tactile:main-SNAPSHOT")
 }</code></pre></figure>
 <p class="note">A snapshot moves with the branch. Pin a tag as soon as one resolves.</p>
 
 <h2>Check that it works</h2>
 <p>The smallest thing that proves the dependency is on the classpath: a card that scales and plays one haptic when you press it.</p>
-<figure class="code"><figcaption>TapTarget.kt</figcaption><pre><code>import androidx.compose.foundation.layout.Box
+<figure class="code"><figcaption>TapTarget.kt</figcaption><pre tabindex="0" role="region" aria-label="TapTarget.kt"><code>import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -134,7 +134,7 @@ fun TapTarget() {
 
 <h2>Working on the library itself</h2>
 <p>Clone the repository and build the demo app. It has a motion lab, a haptics bench and a gestures screen, and it is the fastest way to see a change.</p>
-<figure class="code"><figcaption>Shell</figcaption><pre><code>git clone https://github.com/eyadmkv/tactile.git
+<figure class="code"><figcaption>Shell</figcaption><pre tabindex="0" role="region" aria-label="Shell"><code>git clone https://github.com/eyadmkv/tactile.git
 cd tactile
 ./gradlew :assembleDebug :testDebugUnitTest
 ./gradlew -p demo :assembleDebug</code></pre></figure>

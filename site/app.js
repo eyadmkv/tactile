@@ -149,30 +149,44 @@
 
   /* ---------- clips ---------- */
 
-  var videos = Array.prototype.slice.call(document.querySelectorAll(".phone video"));
+  var clips = Array.prototype.slice.call(document.querySelectorAll(".phone[data-clip]"));
 
-  videos.forEach(function (video) {
-    var phone = video.closest(".phone");
-    var play = phone ? phone.querySelector(".play") : null;
-    if (play) {
-      play.addEventListener("click", function () {
-        if (video.paused) video.play();
-        else video.pause();
-      });
-    }
+  clips.forEach(function (button) {
+    var video = button.querySelector("video");
+    var label = button.getAttribute("data-label") || "The clip";
+    if (!video) return;
     var setPlaying = function (playing) {
-      if (!play) return;
-      play.setAttribute("data-playing", playing ? "true" : "false");
-      play.setAttribute("aria-label", playing ? "Pause the clip" : "Play the clip");
+      button.setAttribute("data-playing", playing ? "true" : "false");
+      button.setAttribute("aria-label", label + (playing ? ". Pause the clip" : ". Play the clip"));
     };
+    button.addEventListener("click", function () {
+      if (video.paused) video.play();
+      else video.pause();
+    });
     video.addEventListener("play", function () {
-      videos.forEach(function (other) {
-        if (other !== video) other.pause();
+      clips.forEach(function (other) {
+        if (other === button) return;
+        var otherVideo = other.querySelector("video");
+        if (otherVideo) otherVideo.pause();
       });
       setPlaying(true);
     });
     video.addEventListener("pause", function () {
       setPlaying(false);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".phone[data-cycle]"), function (button) {
+    button.addEventListener("click", function () {
+      var media = button.closest(".split-media") || button.closest("figure");
+      if (!media) return;
+      var chips = media.querySelectorAll("[data-still-src]");
+      if (!chips.length) return;
+      var index = 0;
+      Array.prototype.forEach.call(chips, function (chip, i) {
+        if (chip.getAttribute("aria-pressed") === "true") index = i;
+      });
+      chips[(index + 1) % chips.length].click();
     });
   });
 

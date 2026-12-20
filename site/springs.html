@@ -77,7 +77,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h2>The two numbers</h2>
 <p>Apple describes a spring with a <strong>response</strong>, the perceptual duration of one oscillation in seconds, and a <strong>damping ratio</strong>, where 1.0 settles without overshooting and lower values bounce. Compose takes a damping ratio and a stiffness. With unit mass the two descriptions are the same system:</p>
-<figure class="code"><pre><code>stiffness = (2 * PI / response) ^ 2
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>stiffness = (2 * PI / response) ^ 2
 damping   = 4 * PI * dampingRatio / response</code></pre></figure>
 <p>Apple documents the conversion by worked example: <code>Spring(duration: 0.5, bounce: 0.3)</code> is stiffness 157.9 and damping 17.6. <code>TactileSpring(response = 0.5f, dampingRatio = 0.7f).stiffness</code> is 157.9 and <code>.damping</code> is 17.6, which is the same spring.</p>
 
@@ -118,7 +118,7 @@ damping   = 4 * PI * dampingRatio / response</code></pre></figure>
 
 <h2>Using a spring</h2>
 <p>Anywhere Compose takes an animation spec, a <code>TactileSpring</code> can give you one.</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.TactileSpring
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.TactileSpring
 
 val spring = TactileSpring.Bouncy
 
@@ -128,20 +128,20 @@ val scale by animateFloatAsState(
     label = "scale",
 )</code></pre></figure>
 <p><code>spec()</code> is typed for <code>Float</code>; the generic overload covers everything else and takes an optional visibility threshold:</p>
-<figure class="code"><pre><code>val offsetSpec = spring.spec&lt;IntOffset&gt;()
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val offsetSpec = spring.spec&lt;IntOffset&gt;()
 val colorSpec = spring.spec&lt;Color&gt;()
 
 // A smaller threshold means the animation keeps running until it is closer to the target.
 val precise = spring.spec&lt;Float&gt;(visibilityThreshold = 0.001f)</code></pre></figure>
 <p>Inside a composition, <code>animatedSpec()</code> is the one to use, because it reads the current <a href="reduce-motion.html">reduce motion</a> setting:</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.motion.animatedSpec
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.animatedSpec
 
 val spec = TactileSpring.Snappy.animatedSpec()</code></pre></figure>
 <p class="note"><code>spec()</code> cannot read a composition local, because it is not a composable function. That is why the reduce-motion decision lives in <code>animatedSpec()</code> and in the components, and never inside the spring itself.</p>
 
 <h2>Custom springs</h2>
 <p>Both of Apple's vocabularies are available, plus a copy with one number changed.</p>
-<figure class="code"><pre><code>// SwiftUI style
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>// SwiftUI style
 val a = TactileSpring.of(response = 0.35f, damping = 0.8f)
 
 // iOS 17 style

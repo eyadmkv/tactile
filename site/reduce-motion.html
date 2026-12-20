@@ -77,11 +77,11 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 
 <h2>Reading the setting</h2>
 <p>Two Android settings set the scale to zero: the accessibility setting "Remove animations" and the developer option "Animator duration scale: off". From API 26, <code>ValueAnimator.areAnimatorsEnabled()</code> reports it directly. Below that, the scale is read from <code>Settings.Global.ANIMATOR_DURATION_SCALE</code>.</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.motion.reduceMotionEnabled
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.reduceMotionEnabled
 
 val reduced = reduceMotionEnabled(context)</code></pre></figure>
 <p>Normally you do not call that yourself. One provider at the root is enough:</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.motion.rememberTactileMotion
 
 val motion = rememberTactileMotion() // follows the system setting
@@ -90,7 +90,7 @@ CompositionLocalProvider(LocalTactileMotion provides motion) {
     App()
 }</code></pre></figure>
 <p>To let an in-app switch win over the system setting, pass the value in. <code>null</code> means "follow the system".</p>
-<figure class="code"><pre><code>val motion = rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code></pre></figure>
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val motion = rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code></pre></figure>
 <p><code>LocalTactileMotion</code> defaults to <code>TactileMotion.Default</code>, which allows motion. If you never provide it, components animate normally and the system setting is ignored, so providing it at the root is the reliable route.</p>
 
 <h2>What changes</h2>
@@ -100,7 +100,7 @@ CompositionLocalProvider(LocalTactileMotion provides motion) {
 
 <h2>Your own animations</h2>
 <p>If you animate with a <code>TactileSpring</code> directly, use <code>animatedSpec()</code>, which resolves the setting for you:</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.motion.animatedSpec
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.animatedSpec
 
 val alpha by animateFloatAsState(
     targetValue = if (visible) 1f else 0f,

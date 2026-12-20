@@ -76,14 +76,14 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p class="lede">Five steps: add the dependency, make one thing clickable, pick a spring, add haptics where they mean something, and honour reduce motion once at the root.</p>
 
 <h2>1. Add the dependency</h2>
-<figure class="code"><figcaption>build.gradle.kts</figcaption><pre><code>dependencies {
+<figure class="code"><figcaption>build.gradle.kts</figcaption><pre tabindex="0" role="region" aria-label="build.gradle.kts"><code>dependencies {
     implementation("com.github.eyadmkv:tactile:v0.1.0")
 }</code></pre></figure>
 <p>If that is the first time this project has used JitPack, <a href="installation.html">Installation</a> has the repository block.</p>
 
 <h2>2. Make one thing clickable</h2>
 <p><code>tactileClickable</code> is the standard <code>clickable</code> with a press scale and a haptic added. It keeps the semantics, the focus behaviour and the keyboard activation of the modifier it wraps.</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.tactileClickable
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.tactileClickable
 
 Box(
     Modifier
@@ -96,7 +96,7 @@ Box(
 
 <h2>3. Pick a spring</h2>
 <p>Every preset is a <code>TactileSpring</code>, and every place that animates takes one. The presets are Apple's numbers where Apple has a name for them, plus two of Tactile's own.</p>
-<figure class="code"><pre><code>val press = Modifier.tactileClickable(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>val press = Modifier.tactileClickable(
     onClick = { open() },
     pressScale = 0.94f,
     spring = TactileSpring.Bouncy,
@@ -104,7 +104,7 @@ Box(
 <p>Snappy is the default for presses. Bouncy suits something arriving. Smooth is for layout changes where an overshoot would be noise. The <a href="springs.html">Springs</a> page has the numbers and a live explorer.</p>
 
 <h2>4. Add a haptic where it means something</h2>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.haptics.TactileHaptic
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.haptics.TactileHaptic
 import com.eyadmkv.tactile.haptics.rememberTactileHaptics
 
 val haptics = rememberTactileHaptics()
@@ -119,7 +119,7 @@ haptics.perform(TactileHaptic.Success)</code></pre></figure>
 
 <h2>5. Honour reduce motion once</h2>
 <p>Put this at the root of the app, or wherever your own settings screen decides. Everything inside follows it, including the gesture settle animations.</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.motion.TactileMotion
 import com.eyadmkv.tactile.motion.rememberTactileMotion
 
@@ -131,7 +131,7 @@ CompositionLocalProvider(LocalTactileMotion provides motion) {
 <p>To let an in-app switch override the system setting, pass the value in: <code>rememberTactileMotion(reduceMotion = userPrefersReducedMotion)</code>. <a href="reduce-motion.html">Reduce motion</a> lists what changes in each component.</p>
 
 <h2>A whole screen</h2>
-<figure class="code"><figcaption>Inbox.kt</figcaption><pre><code>@Composable
+<figure class="code"><figcaption>Inbox.kt</figcaption><pre tabindex="0" role="region" aria-label="Inbox.kt"><code>@Composable
 fun Inbox(rows: List&lt;Message&gt;, onOpen: (Message) -&gt; Unit, onArchive: (Message) -&gt; Unit) {
     val haptics = rememberTactileHaptics()
 

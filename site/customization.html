@@ -80,7 +80,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <div class="table-wrap params"><table><thead><tr><th scope="col">What you want</th><th scope="col">How</th></tr></thead><tbody><tr><td data-label="What you want">A press with no scale</td><td data-label="How"><code>tactileClickable(pressScale = null)</code></td></tr><tr><td data-label="What you want">A press with no haptic</td><td data-label="How"><code>tactileClickable(haptic = null)</code></td></tr><tr><td data-label="What you want">A different spring on one element</td><td data-label="How"><code>spring = TactileSpring.Elastic</code></td></tr><tr><td data-label="What you want">A gentler press</td><td data-label="How"><code>pressScale = 0.98f</code></td></tr><tr><td data-label="What you want">A swipe that needs more travel</td><td data-label="How"><code>tactileSwipeToDismiss(threshold = 0.6f)</code></td></tr><tr><td data-label="What you want">A horizontal drag</td><td data-label="How"><code>tactileDraggable(axis = Orientation.Horizontal)</code></td></tr><tr><td data-label="What you want">A disabled component</td><td data-label="How"><code>enabled = false</code>, which withdraws clicks, scales, haptics and accessibility actions together</td></tr><tr><td data-label="What you want">Your own click handling</td><td data-label="How"><a href="press-scale.html">pressScale</a> with a shared <code>InteractionSource</code></td></tr></tbody></table></div>
 <h2>Motion</h2>
 <p>One local decides whether anything animates. Provide it at the root, or around one screen.</p>
-<figure class="code"><pre><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.motion.LocalTactileMotion
 import com.eyadmkv.tactile.motion.TactileMotion
 
 // Follow the system setting
@@ -93,7 +93,7 @@ CompositionLocalProvider(LocalTactileMotion provides TactileMotion(reduceMotion 
 <p><code>TactileMotion.Default</code> allows motion, <code>TactileMotion.Reduced</code> removes it, and the data class takes a <code>Boolean</code> if you prefer to build your own. The details of what changes are on <a href="reduce-motion.html">Reduce motion</a>.</p>
 
 <h2>Haptics</h2>
-<figure class="code"><pre><code>CompositionLocalProvider(
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>CompositionLocalProvider(
     LocalTactileHapticsConfig provides TactileHapticsConfig(
         enabled = userPrefersHaptics,
         useCustomEffects = false,
@@ -106,7 +106,7 @@ CompositionLocalProvider(LocalTactileMotion provides TactileMotion(reduceMotion 
 
 <h2>Overscroll</h2>
 <p>Provide the factory, or hand the effect to one container.</p>
-<figure class="code"><pre><code>import androidx.compose.foundation.LocalOverscrollFactory
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import androidx.compose.foundation.LocalOverscrollFactory
 import com.eyadmkv.tactile.TactileOverscrollFactory
 
 // Everything inside
@@ -118,7 +118,7 @@ CompositionLocalProvider(LocalOverscrollFactory provides TactileOverscrollFactor
 LazyColumn(overscrollEffect = rememberTactileOverscrollEffect()) { /* items */ }</code></pre></figure>
 <h2>Your own components</h2>
 <p>The springs are the reusable part. Any <code>Animatable</code> can take one, and <code>animatedSpec()</code> keeps it honest about reduce motion.</p>
-<figure class="code"><figcaption>A component built on the same spring</figcaption><pre><code>@Composable
+<figure class="code"><figcaption>A component built on the same spring</figcaption><pre tabindex="0" role="region" aria-label="A component built on the same spring"><code>@Composable
 fun LiftCard(raised: Boolean) {
     val lift = remember { Animatable(0f) }
 
