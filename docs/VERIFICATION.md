@@ -15,12 +15,14 @@ the workflow run that produced them. Where something has not been run, it says s
 
 | Command | Result |
 | --- | --- |
-| `./gradlew :testDebugUnitTest` | BUILD SUCCESSFUL, 111 tests, 0 failures |
+| `./gradlew :testDebugUnitTest` | BUILD SUCCESSFUL, 125 tests, 0 failures |
 
-The 111 are: `TactileSpringTest` 14, `HapticMappingTest` 7, `TactileHapticsTest` 5,
-`TactileRootTest` 5, `InteractionTest` 8, `TactileDraggableTest` 13, `TactileSwipeToDismissTest` 13,
+The 125 are: `TactileSpringTest` 14, `SpringFixtureTest` 1, `HapticMappingTest` 7,
+`HapticPatternTest` 11, `HapticSinksApi24Test` 2, `TactileHapticsTest` 5, `TactileRootTest` 5,
+`InteractionTest` 8, `TactileDraggableTest` 13, `TactileSwipeToDismissTest` 13,
 `TactileOverscrollComposeTest` 4, `TactileOverscrollEffectTest` 5, `TactileRubberBandTest` 5,
-`ComponentRenderTest` 32.
+`ComponentRenderTest` 32. `HapticSinksApi24Test` runs at `@Config(sdk = [24])`, which is the point
+of it: the amplitude-control guard is the code under test.
 
 What the suite pins:
 

@@ -35,6 +35,22 @@ Warning and Error where the device supports them. That path needs the `VIBRATE` 
 30 or later; without either it falls back to the constants above rather than failing. The composed
 patterns are short on purpose: Android's guidance is that long vibrations read as buzzy.
 
+## What an event plays
+
+`HapticPattern.forEvent(event, apiLevel)` is the one description of an event on a device: the
+`HapticFeedbackConstants` value the default path performs, whether that constant is a fallback at
+that API level, and the steps of the composed effect when there is one. The demo's haptics bench
+reads it, which is how the bench explains why the same event feels different on two phones.
+
+A step is a duration, an intensity from 0 to 1, and a sharpness from 0 to 1. Sharpness is what picks
+the primitive, a click at the top of the range, a tick in the middle, a thud at the bottom, and
+intensity becomes the primitive's scale. That is the same axis iOS calls sharpness, borrowed as a
+description and not as an engine: the composed effects here are two transients 40 ms apart, not a
+continuous haptic.
+
+Events without a composed effect have an empty step list, because Android's constants already carry
+a character for a key press, a context click and a long press.
+
 ## Testing haptics
 
 They cannot be tested off-device. `docs/DEVICE_RESULTS.md` collects real results, and the device
