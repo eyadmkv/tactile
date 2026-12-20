@@ -48,6 +48,16 @@ class DemoRenderTest {
         render("screens-full")
     }
 
+    /** The same motion lab with the switch thrown, so the difference is a picture and not a claim. */
+    @Test
+    @Config(sdk = [34], qualifiers = "w390dp-h2200dp-xhdpi")
+    fun rendersReducedMotion() {
+        rule.setContent { TactileDemo() }
+        rule.onNodeWithTag("reduce-motion").performClick()
+        rule.waitForIdle()
+        capture("screens-full", "7-motion-reduced-dark")
+    }
+
     private fun render(folder: String) {
         val names = listOf("motion-lab", "haptics-bench", "interactions", "combos", "about")
         for (dark in listOf(true, false)) {
