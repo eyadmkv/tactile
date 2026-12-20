@@ -96,4 +96,4 @@ job used to look half-populated.
 
 - `TactileSheet`: planned for v0.2. Not started.
 - Dokka API reference, binary-compatibility baseline, detekt/ktlint: not started.
-- The docs site: not started.
+- The static docs site is published at https://eyadmkv.github.io/tactile/ and uses generated search, sitemap and robots files.

@@ -75,14 +75,13 @@ have, that file stops compiling. It compiles.
 
 | Command | Result |
 | --- | --- |
-| `google-chrome --headless=new --screenshot` over `site/index.html`, with `docs/assets` copied to `assets` | rendered at 1280 wide; the top, the previews, the components and the tables were inspected |
+| `google-chrome --headless=new --screenshot` over `site/index.html`, with `docs/assets` copied to `assets` | rendered at 1280 wide; the top, the previews, the components and the tables were inspected |\n| `python3 site/check.py` in the Pages deployment for `a388a4d3` | passed; links, page coverage and text checks |
 
 Two things the render showed and that were fixed: the cream monochrome mark was invisible on the
 cream page, so the header uses the coral one, and the phone-sized stills left most of each panel
 empty, so they are cropped to the band the component sits in.
 
-GitHub Pages is not enabled for this repository yet, so the site is not published. The `pages`
-workflow runs on demand until it is.
+GitHub Pages is enabled and the site is published at https://eyadmkv.github.io/tactile/. The Pages deployment for commit a388a4d3 completed successfully: https://github.com/eyadmkv/tactile/actions/runs/50689249882.
 
 ## Continuous integration
 
