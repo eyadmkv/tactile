@@ -45,6 +45,128 @@
     });
   }
 
+
+  /* client-side documentation search */
+
+  var topnav = document.querySelector(".topnav");
+  var searchButton = document.createElement("button");
+  searchButton.type = "button";
+  searchButton.className = "search-btn";
+  searchButton.setAttribute("aria-label", "Search documentation");
+  searchButton.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+  searchButton.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.2 4.2"></path></svg>' +
+    '<span class="search-label">Search</span><kbd>Ctrl K / ⌘K</kbd>';
+
+  var searchDialog = document.createElement("dialog");
+  searchDialog.className = "search-dialog";
+  searchDialog.setAttribute("aria-labelledby", "search-dialog-title");
+  searchDialog.innerHTML =
+    '<div class="search-dialog-head"><div><h2 class="search-dialog-title" id="search-dialog-title">Search documentation</h2><p class="search-dialog-subtitle">Find a page by component, parameter or topic.</p></div><button class="search-close" type="button" data-search-close>Close</button></div>' +
+    '<label class="visually-hidden" for="docs-search-input">Search documentation</label>' +
+    '<input class="search-input" id="docs-search-input" type="search" autocomplete="off" placeholder="Try tactileClickable or damping ratio">' +
+    '<p class="search-status" id="docs-search-status" role="status" aria-live="polite">Loading the page index…</p>' +
+    '<ul class="search-results" id="docs-search-results"></ul>';
+
+  var searchInput = searchDialog.querySelector("#docs-search-input");
+  var searchStatus = searchDialog.querySelector("#docs-search-status");
+  var searchResults = searchDialog.querySelector("#docs-search-results");
+  var searchEntries = [];
+  var searchLoaded = false;
+  var searchFailed = false;
+
+  if (topnav) {
+    topnav.insertBefore(searchButton, themeBtn || null);
+    document.body.appendChild(searchDialog);
+  }
+
+  function renderSearchResults() {
+    if (!searchLoaded) {
+      searchStatus.textContent = "Loading the page index…";
+      return;
+    }
+    if (searchFailed) {
+      searchStatus.textContent = "The search index could not be loaded.";
+      return;
+    }
+
+    var query = searchInput.value.trim().toLowerCase();
+    var matches = searchEntries.filter(function (entry) {
+      var haystack = [entry.title, entry.description, entry.keywords].join(" ").toLowerCase();
+      return !query || haystack.indexOf(query) !== -1;
+    }).slice(0, 8);
+
+    searchResults.textContent = "";
+    if (!matches.length) {
+      searchStatus.textContent = "No pages match “" + searchInput.value.trim() + "”.";
+      return;
+    }
+
+    searchStatus.textContent = query
+      ? matches.length + " matching page" + (matches.length === 1 ? "" : "s")
+      : "All documentation pages";
+
+    matches.forEach(function (entry) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      var title = document.createElement("span");
+      var description = document.createElement("span");
+      link.className = "search-result";
+      link.href = "./" + entry.path;
+      title.className = "search-result-title";
+      title.textContent = entry.title;
+      description.className = "search-result-description";
+      description.textContent = entry.description;
+      link.appendChild(title);
+      link.appendChild(description);
+      item.appendChild(link);
+      searchResults.appendChild(item);
+    });
+  }
+
+  function openSearch() {
+    if (!searchDialog.isConnected || searchDialog.open) return;
+    searchDialog.showModal();
+    searchInput.focus();
+    renderSearchResults();
+  }
+
+  searchButton.addEventListener("click", openSearch);
+  searchDialog.querySelector("[data-search-close]").addEventListener("click", function () {
+    searchDialog.close();
+  });
+  searchDialog.addEventListener("close", function () {
+    searchButton.focus();
+  });
+  searchDialog.addEventListener("click", function (event) {
+    if (event.target === searchDialog) searchDialog.close();
+  });
+  searchInput.addEventListener("input", renderSearchResults);
+  document.addEventListener("keydown", function (event) {
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+
+  if (topnav) {
+    fetch("./search-index.json")
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (entries) {
+        searchEntries = entries;
+        searchLoaded = true;
+        if (searchDialog.open) renderSearchResults();
+      })
+      .catch(function () {
+        searchLoaded = true;
+        searchFailed = true;
+        if (searchDialog.open) renderSearchResults();
+      });
+  }
+
   /* copy buttons, with a spoken confirmation */
 
   var live = document.createElement("p");

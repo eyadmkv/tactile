@@ -1233,3 +1233,69 @@ input[type="range"] {
     min-width: 660px;
   }
 }
+
+
+/* ---------- documentation search ---------- */
+.search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--fg);
+  font: 14px var(--sans);
+  cursor: pointer;
+}
+.search-btn:hover { border-color: var(--rule-strong); background: var(--surface); }
+.search-btn svg { width: 15px; height: 15px; flex: none; }
+.search-btn kbd { padding: 1px 5px; border: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
+.search-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(78vh, 680px);
+  margin: 12vh auto auto;
+  padding: 20px;
+  overflow: auto;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  color: var(--fg);
+}
+.search-dialog::backdrop { background: rgba(15, 17, 21, 0.76); }
+.search-dialog:focus { outline: none; }
+.search-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.search-dialog-title { margin: 0; padding: 0; border: 0; font-size: 20px; }
+.search-dialog-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.search-close {
+  min-width: 40px; min-height: 40px;
+  border: 1px solid var(--rule); background: transparent; color: var(--fg); cursor: pointer;
+}
+.search-input {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  border: 1px solid var(--rule-strong); border-radius: 0;
+  background: var(--surface); color: var(--fg); font: 16px var(--sans);
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.search-status { margin: 12px 0 6px; color: var(--muted); font-size: 12px; }
+.search-results { list-style: none; margin: 0; padding: 0; }
+.search-result {
+  display: block; padding: 12px 8px; border-bottom: 1px solid var(--rule);
+  color: var(--fg); text-decoration: none;
+}
+.search-result:hover, .search-result:focus-visible { background: var(--surface); text-decoration: none; }
+.search-result-title { display: block; margin-bottom: 2px; font-weight: 600; }
+.search-result-description { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+@media (max-width: 640px) {
+  .search-btn { width: 40px; min-width: 40px; padding: 0; }
+  .search-label, .search-btn kbd { display: none; }
+  .search-dialog { margin: 8vh auto auto; padding: 16px; }
+}

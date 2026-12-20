@@ -19,6 +19,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Check docs links
         run: python3 scripts/check-docs-links.py
+      - name: Check documentation site
+        run: python3 site/check.py
       - name: Check commit authorship
         run: |
           identities=$(git log --format='%ae%n%ce' | sort -u)

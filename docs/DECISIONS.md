@@ -96,4 +96,4 @@ job used to look half-populated.
 
 - `TactileSheet`: planned for v0.2. Not started.
 - Dokka API reference, binary-compatibility baseline, detekt/ktlint: not started.
-- The docs site: not started.
+- The static docs site is deployed at https://eyadmkv.github.io/tactile/. Search indexing and a sitemap are maintained in `site/`; a project-page `robots.txt` is omitted because GitHub Pages cannot publish the origin-level `/robots.txt` from this repository path.

@@ -1,0 +1,110 @@
+[
+  {
+    "path": "index.html",
+    "title": "Introduction",
+    "description": "What Tactile provides, platform requirements and project status.",
+    "keywords": "overview Android Jetpack Compose library features"
+  },
+  {
+    "path": "installation.html",
+    "title": "Installation",
+    "description": "Configure JitPack, add the dependency and verify resolution.",
+    "keywords": "Gradle dependency repository artifact version install"
+  },
+  {
+    "path": "quick-start.html",
+    "title": "Quick start",
+    "description": "Add Tactile, configure composition locals and apply a tactile modifier.",
+    "keywords": "TactileRoot clickable first interaction example setup"
+  },
+  {
+    "path": "springs.html",
+    "title": "Springs",
+    "description": "Response, damping ratio, presets, Apple parameter mapping and the spring explorer.",
+    "keywords": "TactileSpring stiffness damping coefficient bounce response overshoot settling duration curve"
+  },
+  {
+    "path": "haptics.html",
+    "title": "Haptics",
+    "description": "Semantic haptic events, Android constants, fallbacks and capability reporting.",
+    "keywords": "Selection Tick Impact Success Warning Error Vibrator API View.performHapticFeedback"
+  },
+  {
+    "path": "reduce-motion.html",
+    "title": "Reduce motion",
+    "description": "Follow the system animator scale and override motion policy.",
+    "keywords": "accessibility animation snap LocalTactileMotion animator duration scale"
+  },
+  {
+    "path": "press-scale.html",
+    "title": "pressScale",
+    "description": "Animate a visual press state from an InteractionSource.",
+    "keywords": "modifier scale press release interaction source spring"
+  },
+  {
+    "path": "tactile-clickable.html",
+    "title": "tactileClickable",
+    "description": "Platform click semantics with optional scale and haptic feedback.",
+    "keywords": "modifier button keyboard TalkBack onClick role press"
+  },
+  {
+    "path": "spring-offset.html",
+    "title": "springOffset",
+    "description": "Animate an offset to a target and preserve velocity when retargeting.",
+    "keywords": "Modifier Offset IntOffset Animatable velocity"
+  },
+  {
+    "path": "tactile-draggable.html",
+    "title": "tactileDraggable",
+    "description": "Drag between anchors, project release velocity and report threshold ticks.",
+    "keywords": "gesture anchors rubber band release velocity axis"
+  },
+  {
+    "path": "tactile-swipe-to-dismiss.html",
+    "title": "tactileSwipeToDismiss",
+    "description": "Dismiss by travel threshold or velocity with an accessibility action.",
+    "keywords": "swipe dismiss threshold velocity TalkBack accessibility action"
+  },
+  {
+    "path": "overscroll.html",
+    "title": "Overscroll",
+    "description": "Use Tactile's rubber-band OverscrollEffect in one or many scroll containers.",
+    "keywords": "tactileOverscrollEffect scrollable LazyColumn nested scroll rubber band"
+  },
+  {
+    "path": "accessibility.html",
+    "title": "Accessibility",
+    "description": "Semantics, keyboard access, custom actions, haptic alternatives and reduced motion.",
+    "keywords": "WCAG TalkBack screen reader keyboard semantics focus"
+  },
+  {
+    "path": "device-compatibility.html",
+    "title": "Device compatibility",
+    "description": "Android API levels, haptic fallback behavior and real-device verification status.",
+    "keywords": "minSdk 24 vibrator API 30 34 actuator hardware compatibility reports"
+  },
+  {
+    "path": "customization.html",
+    "title": "Customization",
+    "description": "Configure springs, haptic sinks, composition locals and component behavior.",
+    "keywords": "TactileHapticsConfig HapticSink TactileMotion LocalTactileHaptics"
+  },
+  {
+    "path": "api-reference.html",
+    "title": "API reference",
+    "description": "Public types, functions, modifiers, state holders and defaults.",
+    "keywords": "Kotlin API signatures parameters TactileSpring HapticCapabilities"
+  },
+  {
+    "path": "changelog.html",
+    "title": "Changelog",
+    "description": "Version history and pre-1.0 API changes.",
+    "keywords": "release versions 0.1.0 history changes"
+  },
+  {
+    "path": "comparison.html",
+    "title": "Comparison",
+    "description": "Where Tactile fits beside native Compose and Cupertino-style libraries.",
+    "keywords": "alternatives compose-cupertino comparison tradeoffs"
+  }
+]

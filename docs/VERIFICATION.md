@@ -75,17 +75,15 @@ have, that file stops compiling. It compiles.
 
 | Command | Result |
 | --- | --- |
-| `google-chrome --headless=new --screenshot` over `site/index.html`, with `docs/assets` copied to `assets` | rendered at 1280 wide; the top, the previews, the components and the tables were inspected |
+| `google-chrome --headless=new --screenshot` over `site/index.html`, with `docs/assets` copied to `assets` | rendered at 1280 wide; the top, the previews, the components and the tables were inspected |\n| `python3 site/check.py` on the Pages workflow for `a388a4d3` | passed; local links, sidebar coverage and text checks |
 
 Two things the render showed and that were fixed: the cream monochrome mark was invisible on the
 cream page, so the header uses the coral one, and the phone-sized stills left most of each panel
 empty, so they are cropped to the band the component sits in.
 
-GitHub Pages is not enabled for this repository yet, so the site is not published. The `pages`
-workflow runs on demand until it is.
+GitHub Pages is enabled and the site is published at https://eyadmkv.github.io/tactile/. The deployment on commit a388a4d3 completed successfully: https://github.com/eyadmkv/tactile/actions/runs/50689249882. A later deployment for commit 05cd091b was still running at the time of this verification snapshot.
 
-## Continuous integration
-
+## Current CI snapshot\n\nThe latest main commit checked was `05cd091b`. Its build, demo, preview and JitPack workflows were still in progress when inspected. The Pages deployment for that commit was also in progress. No result is claimed for those runs here.\n\n## Continuous integration\n
 | Run | Result |
 | --- | --- |
 | `build` on `5cada70` | success |
