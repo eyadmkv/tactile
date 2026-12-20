@@ -1,0 +1,25 @@
+name: jitpack-check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish-local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run the command JitPack runs
+        run: ./gradlew publishToMavenLocal -x test --no-daemon
+      - name: Check the artifact and its coordinates
+        run: |
+          set -e
+          test -f ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.aar
+          test -f ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom
+          grep -q '<artifactId>tactile</artifactId>' ~/.m2/repository/com/github/eyadmkv/tactile/0.1.0/tactile-0.1.0.pom
