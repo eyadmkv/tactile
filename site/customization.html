@@ -163,12 +163,12 @@ CompositionLocalProvider(LocalTactileMotion provides TactileMotion(reduceMotion 
 <p class="caution"><strong>A custom <code>HapticSink</code> is not wired yet.</strong> <code>HapticSink</code> is a public interface, and the KDoc on <code>TactileHaptics</code> suggests providing your own through <code>LocalTactileHaptics</code>, but the constructor of <code>TactileHaptics</code> is internal in 0.1.0, so a sink written outside the module cannot be attached to one. Use the config, or call <code>haptics.perform</code> from your own code. The visibility is the thing to change if you need it.</p>
 
 <h2 id="overscroll">Overscroll</h2>
-<p>Provide the factory, or hand the effect to one container.</p>
-<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import androidx.compose.foundation.LocalOverscrollFactory
-import com.eyadmkv.tactile.TactileOverscrollFactory
+<p>Wrap a screen in <code>ProvideTactileOverscroll</code>, or hand one effect to one container. There is no modifier to apply.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="code"><code>import com.eyadmkv.tactile.ProvideTactileOverscroll
+import com.eyadmkv.tactile.rememberTactileOverscrollEffect
 
-// Everything inside
-CompositionLocalProvider(LocalOverscrollFactory provides TactileOverscrollFactory) {
+// Every scroll container inside
+ProvideTactileOverscroll {
     App()
 }
 

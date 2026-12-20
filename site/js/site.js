@@ -53,7 +53,7 @@
   live.setAttribute("aria-live", "polite");
   document.body.appendChild(live);
 
-  function copyButton(pre, idle, spoken) {
+  function copyButton(source, idle, spoken) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "copy";
@@ -69,30 +69,38 @@
         button.removeAttribute("data-copied");
       }, 2000);
     };
+    var read = function () {
+      return source.tagName === "TEXTAREA" ? source.value : source.innerText;
+    };
     button.addEventListener("click", function () {
-      var text = pre.innerText;
+      var text = read();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
           function () {
             flash("Copied", spoken + " copied to the clipboard");
           },
           function () {
-            select(pre, button, flash, spoken);
+            select(source, button, flash, spoken);
           }
         );
       } else {
-        select(pre, button, flash, spoken);
+        select(source, button, flash, spoken);
       }
     });
     return button;
   }
 
-  function select(pre, button, flash, spoken) {
-    var range = document.createRange();
-    range.selectNodeContents(pre);
-    var selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
+  function select(source, button, flash, spoken) {
+    if (source.tagName === "TEXTAREA") {
+      source.focus();
+      source.select();
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(source);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
     try {
       document.execCommand("copy");
       flash("Copied", spoken + " copied to the clipboard");
@@ -107,11 +115,13 @@
     figure.appendChild(copyButton(pre, "Copy", "Code"));
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("figure.prompt"), function (figure) {
-    var pre = figure.querySelector("pre");
-    var caption = figure.querySelector("figcaption");
-    if (!pre || !caption) return;
-    caption.appendChild(copyButton(pre, "Copy prompt", "Prompt"));
+  Array.prototype.forEach.call(document.querySelectorAll(".prompt-block"), function (block) {
+    var payload = block.querySelector(".prompt-payload");
+    var actions = block.querySelector(".prompt-actions");
+    if (!payload || !actions) return;
+    var button = copyButton(payload, "Copy prompt for Claude Code", "Prompt");
+    button.className = "copy copy-primary";
+    actions.appendChild(button);
   });
 
   /* state selectors: swap the still frame and its accessible text */

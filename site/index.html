@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tactile documentation</title>
-<meta name="description" content="Tactile is an Android library for Jetpack Compose: Apple's spring vocabulary, semantic haptics with a documented fallback chain, and four gesture modifiers. minSdk 24, no Material dependency, pre-1.0.">
+<meta name="description" content="Tactile is an Android library for Jetpack Compose: Apple's spring vocabulary, semantic haptics with a documented fallback chain, and six components: four gestures, plus press and click feedback. minSdk 24, no Material dependency, pre-1.0.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tactile">
 <meta property="og:title" content="Tactile documentation">
-<meta property="og:description" content="Tactile is an Android library for Jetpack Compose: Apple's spring vocabulary, semantic haptics with a documented fallback chain, and four gesture modifiers. minSdk 24, no Material dependency, pre-1.0.">
+<meta property="og:description" content="Tactile is an Android library for Jetpack Compose: Apple's spring vocabulary, semantic haptics with a documented fallback chain, and six components: four gestures, plus press and click feedback. minSdk 24, no Material dependency, pre-1.0.">
 <meta property="og:url" content="https://eyadmkv.github.io/tactile/">
 <meta property="og:image" content="https://eyadmkv.github.io/tactile/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -118,7 +118,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <p class="breadcrumb"><a href="./index.html">Docs</a></p>
 
 <h1>Spring motion and haptic feedback for Jetpack Compose.</h1>
-<p class="lede">Tactile is a small Android library for the part of an interface you feel rather than read. It gives you Apple's spring numbers, one haptic API with a fallback chain you can inspect, and the four gestures that otherwise get rewritten in every app.</p>
+<p class="lede">Tactile is a small Android library for the part of an interface you feel rather than read. It gives you Apple's spring numbers, one haptic API with a fallback chain you can inspect, and six components: four gestures that otherwise get rewritten in every app, and the press and click feedback underneath them.</p>
 <p>Android only. minSdk 24. No Material dependency and no other transitive dependencies. Pre-1.0, so the API can change between minor versions.</p>
 <figure class="code"><figcaption>The whole installation</figcaption><pre tabindex="0" role="region" aria-label="The whole installation"><code>// settings.gradle.kts
 dependencyResolutionManagement {
@@ -133,7 +133,21 @@ dependencyResolutionManagement {
 dependencies {
     implementation("com.github.eyadmkv:tactile:v0.1.0")
 }</code></pre></figure>
+<p class="note">No tag is published yet, so <code>v0.1.0</code> will not resolve today. Use that version number once the tag exists, or depend on the branch snapshot in the meantime: <a href="./installation.html#before-the-first-jitpack-build">Installation</a> has both.</p>
 <p><a href="./installation.html">Installation</a> has the requirements, the JitPack caveats and a way to check that the dependency resolved. <a href="./quick-start.html">Quick start</a> goes from there to a working press.</p>
+<p>Or hand the whole integration to Claude Code with the prompt below, which is the same text as on <a href="./quick-start.html#claude-code">Quick start</a>.</p>
+<div class="prompt-block"><div class="prompt-actions"></div><div class="prompt-body" role="group" aria-label="Prompt for Claude Code"><p>Add Tactile to this Android project.</p><p>Tactile is a Jetpack Compose library for Apple-calibrated spring motion and semantic haptics. Repo: github.com/eyadmkv/tactile. Docs: eyadmkv.github.io/tactile.</p><ol class="prompt-steps"><li><span class="num">1.</span><span class="step">In settings.gradle.kts, add maven("https://jitpack.io") to the dependencyResolutionManagement repositories.</span></li><li><span class="num">2.</span><span class="step">In the app module build file, add implementation("com.github.eyadmkv:tactile:v0.1.0").</span></li><li><span class="num">3.</span><span class="step">Wrap the root composable in TactileRoot so motion settings and a custom haptics policy can be installed:<span class="step-code"><code>@Composable fun App() { TactileRoot { /* your navigation and screens */ } }</code></span></span></li><li><span class="num">4.</span><span class="step">For press feedback on interactive elements, use Modifier.tactileClickable with a spring and a haptic, and keep the existing onClickLabel and role so semantics do not regress.</span></li><li><span class="num">5.</span><span class="step">For sheets, swipes and drags, use the library's state holders and modifiers instead of hand-rolled pointer input.</span></li><li><span class="num">6.</span><span class="step">Never let motion or haptics be the only signal that something happened, and do not work around the system reduce-motion handling.</span></li><li><span class="num">7.</span><span class="step">Build it and run the tests. If a parameter does not compile, check the component pages in the docs rather than guessing.</span></li></ol></div><textarea class="prompt-payload" readonly tabindex="-1" aria-hidden="true">Add Tactile to this Android project.
+
+Tactile is a Jetpack Compose library for Apple-calibrated spring motion and semantic haptics. Repo: github.com/eyadmkv/tactile. Docs: eyadmkv.github.io/tactile.
+
+1. In settings.gradle.kts, add maven("https://jitpack.io") to the dependencyResolutionManagement repositories.
+2. In the app module build file, add implementation("com.github.eyadmkv:tactile:v0.1.0").
+3. Wrap the root composable in TactileRoot so motion settings and a custom haptics policy can be installed:
+   @Composable fun App() { TactileRoot { /* your navigation and screens */ } }
+4. For press feedback on interactive elements, use Modifier.tactileClickable with a spring and a haptic, and keep the existing onClickLabel and role so semantics do not regress.
+5. For sheets, swipes and drags, use the library's state holders and modifiers instead of hand-rolled pointer input.
+6. Never let motion or haptics be the only signal that something happened, and do not work around the system reduce-motion handling.
+7. Build it and run the tests. If a parameter does not compile, check the component pages in the docs rather than guessing.</textarea></div>
 
 <h2 id="what-it-provides">What it provides</h2>
 <ul class="index">
@@ -147,8 +161,6 @@ dependencies {
 <li><a href="./overscroll.html">Overscroll</a>. An <code>OverscrollEffect</code> that rubber-bands instead of glowing, for one container or a whole screen.</li>
 <li><a href="./reduce-motion.html">Reduce motion</a>. Follows the system animator duration scale, with one override for an in-app setting.</li>
 </ul>
-
-<p>If an assistant is doing the integration, <a href="./quick-start.html#claude-code">Quick start has a prompt to paste</a>.</p>
 
 <h2 id="configuration-at-the-root">Configuration at the root</h2>
 <p>Nothing has to be provided for a component to work. One that finds no <code>LocalTactileHaptics</code> builds haptics on its own view, so a click plays its haptic as soon as the dependency is on the classpath.</p>

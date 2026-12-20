@@ -124,7 +124,7 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <figure class="code"><figcaption>build.gradle.kts</figcaption><pre tabindex="0" role="region" aria-label="build.gradle.kts"><code>dependencies {
     implementation("com.github.eyadmkv:tactile:v0.1.0")
 }</code></pre></figure>
-<p>If this is the first time the project has used JitPack, <a href="./installation.html">Installation</a> has the repository block.</p>
+<p>If this is the first time the project has used JitPack, <a href="./installation.html">Installation</a> has the repository block. There is no tag yet, so this will not resolve today: use that version number once it exists, or the branch snapshot until then.</p>
 
 <h2 id="2-provide-the-composition-locals">2. Provide the composition locals</h2>
 <p>Haptics work without this step. Reduce motion does not: <code>LocalTactileMotion</code> is what makes the system animator duration scale reach the library. The haptics local is how you set the policy once for the whole app instead of per call.</p>
@@ -219,7 +219,7 @@ fun Inbox(rows: List&lt;Message&gt;, onOpen: (Message) -&gt; Unit, onArchive: (M
 
 <h2 id="claude-code">Handing it to Claude Code</h2>
 <p>The five steps above, written as a prompt. Paste it into Claude Code with the project open and it does the wiring: the JitPack repository, the dependency, the root, and the modifiers.</p>
-<figure class="prompt"><figcaption>Prompt for Claude Code</figcaption><pre tabindex="0" role="region" aria-label="Prompt for Claude Code"><code>Add Tactile to this Android project.
+<div class="prompt-block"><div class="prompt-actions"></div><div class="prompt-body" role="group" aria-label="Prompt for Claude Code"><p>Add Tactile to this Android project.</p><p>Tactile is a Jetpack Compose library for Apple-calibrated spring motion and semantic haptics. Repo: github.com/eyadmkv/tactile. Docs: eyadmkv.github.io/tactile.</p><ol class="prompt-steps"><li><span class="num">1.</span><span class="step">In settings.gradle.kts, add maven("https://jitpack.io") to the dependencyResolutionManagement repositories.</span></li><li><span class="num">2.</span><span class="step">In the app module build file, add implementation("com.github.eyadmkv:tactile:v0.1.0").</span></li><li><span class="num">3.</span><span class="step">Wrap the root composable in TactileRoot so motion settings and a custom haptics policy can be installed:<span class="step-code"><code>@Composable fun App() { TactileRoot { /* your navigation and screens */ } }</code></span></span></li><li><span class="num">4.</span><span class="step">For press feedback on interactive elements, use Modifier.tactileClickable with a spring and a haptic, and keep the existing onClickLabel and role so semantics do not regress.</span></li><li><span class="num">5.</span><span class="step">For sheets, swipes and drags, use the library's state holders and modifiers instead of hand-rolled pointer input.</span></li><li><span class="num">6.</span><span class="step">Never let motion or haptics be the only signal that something happened, and do not work around the system reduce-motion handling.</span></li><li><span class="num">7.</span><span class="step">Build it and run the tests. If a parameter does not compile, check the component pages in the docs rather than guessing.</span></li></ol></div><textarea class="prompt-payload" readonly tabindex="-1" aria-hidden="true">Add Tactile to this Android project.
 
 Tactile is a Jetpack Compose library for Apple-calibrated spring motion and semantic haptics. Repo: github.com/eyadmkv/tactile. Docs: eyadmkv.github.io/tactile.
 
@@ -230,7 +230,7 @@ Tactile is a Jetpack Compose library for Apple-calibrated spring motion and sema
 4. For press feedback on interactive elements, use Modifier.tactileClickable with a spring and a haptic, and keep the existing onClickLabel and role so semantics do not regress.
 5. For sheets, swipes and drags, use the library's state holders and modifiers instead of hand-rolled pointer input.
 6. Never let motion or haptics be the only signal that something happened, and do not work around the system reduce-motion handling.
-7. Build it and run the tests. If a parameter does not compile, check the component pages in the docs rather than guessing.</code></pre></figure>
+7. Build it and run the tests. If a parameter does not compile, check the component pages in the docs rather than guessing.</textarea></div>
 <p class="note">Read what it changed before you commit. The prompt asks for the root and the modifiers, not for a rewrite of your screens.</p>
 
 <h2 id="where-next">Where next</h2>

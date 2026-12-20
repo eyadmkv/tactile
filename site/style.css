@@ -513,58 +513,134 @@ figure.code:not(:has(figcaption)) {
   padding-top: 40px;
 }
 
-figure.prompt {
-  margin: 16px 0 24px;
+.prompt-block {
+  position: relative;
+  margin: 20px 0 28px;
   max-width: 100%;
+  min-width: 0;
 }
 
-figure.prompt figcaption {
+.prompt-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 32px;
-  margin: 0 0 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
+  margin: 0 0 12px;
 }
 
-figure.prompt .copy {
+.copy-primary {
   position: static;
-  flex: none;
-}
-
-figure.prompt pre {
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
-}
-
-.copy {
-  position: absolute;
-  top: 0;
-  right: 0;
-  min-height: 32px;
-  padding: 0 8px;
-  font: 500 12px var(--sans);
-  color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--rule-strong);
+  min-height: 40px;
+  padding: 0 14px;
+  font: 500 13px var(--sans);
+  color: #0f1115;
+  background: var(--coral);
+  border: 1px solid var(--coral);
   border-radius: 2px;
   cursor: pointer;
 }
 
-figure.code:not(:has(figcaption)) .copy {
-  top: 0;
-  right: 0;
+.copy-primary:hover {
+  background: #ff6f63;
+  border-color: #ff6f63;
+  color: #0f1115;
 }
 
-.copy:hover {
-  border-color: var(--fg);
-}
-
-.copy[data-copied="true"] {
+.copy-primary[data-copied="true"] {
+  background: var(--coral);
   border-color: var(--coral);
+  color: #0f1115;
+}
+
+.prompt-body {
+  max-width: 100%;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.prompt-body p {
+  margin: 0 0 14px;
+  max-width: none;
+}
+
+.prompt-body p:last-child {
+  margin-bottom: 0;
+}
+
+.prompt-steps {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  list-style: none;
+}
+
+.prompt-steps li {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 12px;
+}
+
+.prompt-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.prompt-steps .num {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.prompt-steps .step {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.step-code {
+  display: block;
+  max-width: 100%;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  margin-top: 8px;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.step-code::-webkit-scrollbar {
+  height: 10px;
+}
+
+.step-code::-webkit-scrollbar-track {
+  background: var(--rule);
+}
+
+.step-code::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 4px;
+}
+
+.prompt-payload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: pre;
 }
 
 /* ---------- tables ---------- */
