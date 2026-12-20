@@ -29,7 +29,7 @@ class SpringMotionTest {
 
     @Test
     fun snappyArrivesAtTheTargetAndStaysThere() {
-        val trace = runSpring(TactileSpring.Snappy)
+        val trace = animate(listOf(TactileSpring.Snappy)).single()
 
         assertEquals(target, trace.last, 1f)
         assertTrue("the spring never moved", trace.peak > 1f)
@@ -37,8 +37,9 @@ class SpringMotionTest {
 
     @Test
     fun bouncyOvershootsAndSmoothDoesNot() {
-        val bouncy = runSpring(TactileSpring.Bouncy)
-        val smooth = runSpring(TactileSpring.Smooth)
+        val traces = animate(listOf(TactileSpring.Bouncy, TactileSpring.Smooth))
+        val bouncy = traces[0]
+        val smooth = traces[1]
 
         assertTrue(
             "Bouncy peaked at ${bouncy.peak}, which is not past the target $target",
@@ -52,15 +53,19 @@ class SpringMotionTest {
 
     @Test
     fun everyPresetSettlesOnTheTarget() {
-        listOf(
+        val springs = listOf(
             TactileSpring.Smooth,
             TactileSpring.Snappy,
             TactileSpring.Bouncy,
             TactileSpring.Soft,
             TactileSpring.Elastic,
             TactileSpring.Interactive,
-        ).forEach { spring ->
-            val trace = runSpring(spring)
+        )
+        val traces = animate(springs)
+
+        assertEquals(springs.size, traces.size)
+        traces.forEachIndexed { index, trace ->
+            val spring = springs[index]
             assertEquals(
                 "response ${spring.response}, damping ${spring.dampingRatio}",
                 target,
@@ -72,21 +77,29 @@ class SpringMotionTest {
 
     private class Trace(val last: Float, val peak: Float)
 
-    private fun runSpring(spring: TactileSpring): Trace {
-        var last = 0f
-        var peak = 0f
+    /**
+     * Runs each spring in turn on the same animatable and records where it ended and how far past
+     * the target it went. One composition, because the rule only takes one.
+     */
+    private fun animate(springs: List<TactileSpring>): List<Trace> {
+        val traces = mutableListOf<Trace>()
         rule.mainClock.autoAdvance = false
         rule.setContent {
             val offset = remember { Animatable(0f) }
-            last = offset.value
-            peak = max(peak, offset.value)
             LaunchedEffect(Unit) {
-                offset.animateTo(target, spring.spec())
+                springs.forEach { spring ->
+                    offset.snapTo(0f)
+                    var peak = 0f
+                    offset.animateTo(target, spring.spec()) {
+                        peak = max(peak, value)
+                    }
+                    traces.add(Trace(last = offset.value, peak = peak))
+                }
             }
         }
-        // Two seconds at 60Hz is longer than any preset here takes to settle.
-        repeat(120) { rule.mainClock.advanceTimeBy(16) }
+        // Three seconds at 60Hz is longer than any preset here takes to settle.
+        repeat(180) { rule.mainClock.advanceTimeBy(16) }
         rule.waitForIdle()
-        return Trace(last = last, peak = peak)
+        return traces
     }
 }
