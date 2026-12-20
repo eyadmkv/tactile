@@ -34,3 +34,17 @@ library through a composite build.
 Anything that adds motion must respect `LocalTactileMotion`, and anything that adds a gesture must
 expose an accessibility action so TalkBack users are not locked out of it. Pull requests that skip
 either will be sent back.
+
+## Commits
+
+Every commit is authored and committed by you: your own name and your GitHub address, on both the
+author and the committer line, with no co-author trailer. The `build` workflow checks it.
+
+Set the template once so the reminder is in front of you:
+
+```bash
+git config commit.template .gitmessage
+```
+
+Messages are Conventional Commits in the imperative: `feat: add spring presets`, not `Added springs`.
+Say why the change is needed in the body, and what it costs if it is subtle.
