@@ -43,6 +43,7 @@ class TactileSwipeToDismissTest {
         reduceMotion: Boolean = false,
         enabled: Boolean = true,
         haptic: TactileHaptic? = TactileHaptic.ImpactLight,
+        dismissActionLabel: String = "Dismiss",
     ) {
         rule.setContent {
             CompositionLocalProvider(
@@ -60,6 +61,7 @@ class TactileSwipeToDismissTest {
                             onDismiss = { dismissCount++ },
                             enabled = enabled,
                             haptic = haptic,
+                            dismissActionLabel = dismissActionLabel,
                         ),
                 )
             }
@@ -225,6 +227,24 @@ class TactileSwipeToDismissTest {
 
         assertFalse(state.isDismissed)
         assertEquals(0f, state.offset, 0.001f)
+    }
+
+    @Test
+    fun the_dismiss_action_uses_the_callers_label() {
+        setContent(dismissActionLabel = "Archive")
+        val actions = rule.onNodeWithTag(Tag).fetchSemanticsNode().config[SemanticsActions.CustomActions]
+        assertTrue(
+            "expected an Archive action, got ${actions.map { it.label }}",
+            actions.any { it.label == "Archive" },
+        )
+        assertFalse(actions.any { it.label == "Dismiss" })
+    }
+
+    @Test
+    fun the_dismiss_action_defaults_to_dismiss() {
+        setContent()
+        val actions = rule.onNodeWithTag(Tag).fetchSemanticsNode().config[SemanticsActions.CustomActions]
+        assertTrue(actions.any { it.label == "Dismiss" })
     }
 
     private companion object {

@@ -40,13 +40,13 @@ import com.eyadmkv.tactile.haptics.LocalTactileHaptics
 // A release faster than this dismisses even if the travel threshold was not reached.
 private const val VelocityThresholdDpPerSecond: Float = 700f
 
-private const val DismissActionLabel: String = "Dismiss"
-
 /**
  * Lets the element be dragged horizontally and dismissed by travel or velocity.
  *
  * @param threshold fraction of the element width that must be travelled to dismiss, in (0, 1].
  * @param haptic fired when the threshold is first crossed during a drag and again on dismiss.
+ * @param dismissActionLabel the label TalkBack reads for the dismiss action. Translate it with the
+ * rest of the app's strings.
  */
 public fun Modifier.tactileSwipeToDismiss(
     state: TactileSwipeState,
@@ -54,9 +54,17 @@ public fun Modifier.tactileSwipeToDismiss(
     threshold: Float = 0.4f,
     enabled: Boolean = true,
     haptic: TactileHaptic? = TactileHaptic.ImpactLight,
+    dismissActionLabel: String = "Dismiss",
 ): Modifier {
     require(threshold > 0f && threshold <= 1f) { "threshold must be in (0, 1], was $threshold" }
-    return this then TactileSwipeToDismissElement(state, onDismiss, threshold, enabled, haptic)
+    return this then TactileSwipeToDismissElement(
+        state = state,
+        onDismiss = onDismiss,
+        threshold = threshold,
+        enabled = enabled,
+        haptic = haptic,
+        dismissActionLabel = dismissActionLabel,
+    )
 }
 
 private class TactileSwipeToDismissElement(
@@ -65,12 +73,13 @@ private class TactileSwipeToDismissElement(
     val threshold: Float,
     val enabled: Boolean,
     val haptic: TactileHaptic?,
+    val dismissActionLabel: String,
 ) : ModifierNodeElement<TactileSwipeToDismissNode>() {
     override fun create(): TactileSwipeToDismissNode =
-        TactileSwipeToDismissNode(state, onDismiss, threshold, enabled, haptic)
+        TactileSwipeToDismissNode(state, onDismiss, threshold, enabled, haptic, dismissActionLabel)
 
     override fun update(node: TactileSwipeToDismissNode) {
-        node.update(state, onDismiss, threshold, enabled, haptic)
+        node.update(state, onDismiss, threshold, enabled, haptic, dismissActionLabel)
     }
 
     override fun InspectorInfo.inspectableProperties() {
@@ -78,6 +87,7 @@ private class TactileSwipeToDismissElement(
         properties["threshold"] = threshold
         properties["enabled"] = enabled
         properties["haptic"] = haptic
+        properties["dismissActionLabel"] = dismissActionLabel
     }
 
     override fun equals(other: Any?): Boolean {
@@ -87,7 +97,8 @@ private class TactileSwipeToDismissElement(
             onDismiss == other.onDismiss &&
             threshold == other.threshold &&
             enabled == other.enabled &&
-            haptic == other.haptic
+            haptic == other.haptic &&
+            dismissActionLabel == other.dismissActionLabel
     }
 
     override fun hashCode(): Int {
@@ -96,6 +107,7 @@ private class TactileSwipeToDismissElement(
         result = 31 * result + threshold.hashCode()
         result = 31 * result + enabled.hashCode()
         result = 31 * result + (haptic?.hashCode() ?: 0)
+        result = 31 * result + dismissActionLabel.hashCode()
         return result
     }
 }
@@ -106,6 +118,7 @@ private class TactileSwipeToDismissNode(
     var threshold: Float,
     var enabled: Boolean,
     var haptic: TactileHaptic?,
+    var dismissActionLabel: String,
 ) : DelegatingNode(),
     LayoutModifierNode,
     SemanticsModifierNode,
@@ -115,12 +128,13 @@ private class TactileSwipeToDismissNode(
     private var pastThreshold = false
     private var dragLock: Job? = null
 
-    private val dismissActions: List<CustomAccessibilityAction> = listOf(
-        CustomAccessibilityAction(DismissActionLabel) {
-            dismissFromAccessibility()
-            true
-        },
-    )
+    private val dismissActions: List<CustomAccessibilityAction>
+        get() = listOf(
+            CustomAccessibilityAction(dismissActionLabel) {
+                dismissFromAccessibility()
+                true
+            },
+        )
 
     private val layerBlock: GraphicsLayerScope.() -> Unit = { translationX = state.offset }
 
@@ -145,14 +159,18 @@ private class TactileSwipeToDismissNode(
         threshold: Float,
         enabled: Boolean,
         haptic: TactileHaptic?,
+        dismissActionLabel: String,
     ) {
         val stateChanged = this.state !== state
         val enabledChanged = this.enabled != enabled
+        val labelChanged = this.dismissActionLabel != dismissActionLabel
         this.state = state
         this.onDismiss = onDismiss
         this.threshold = threshold
         this.enabled = enabled
         this.haptic = haptic
+        this.dismissActionLabel = dismissActionLabel
+        if (labelChanged) invalidateSemantics()
         if (stateChanged) invalidateMeasurement()
         if (enabledChanged) {
             invalidateSemantics()

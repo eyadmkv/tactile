@@ -81,7 +81,7 @@ All Apple-derived presets use response = 0.5 s unless noted. Stiffness is (2π /
 | Smooth | 0.50 s | 1.00 | 157.9 | No overshoot, general transitions |
 | Snappy | 0.50 s | 0.85 | 157.9 | Fast, controlled, tiny overshoot |
 | Bouncy | 0.50 s | 0.70 | 157.9 | Noticeable overshoot |
-| Interactive | 0.15 s | 0.85 | 1754.6 | Tracks a finger, short and responsive |
+| Interactive | 0.15 s | 0.86 | 1754.6 | Tracks a finger, short and responsive |
 | Soft | 0.80 s | 1.00 | 61.7 | Gentle, restrained (Tactile's own preset) |
 | Elastic | 0.55 s | 0.45 | 130.5 | Exaggerated overshoot (Tactile's own preset) |
 
@@ -241,7 +241,8 @@ Modifier.tactileDraggable(
 Modifier.tactileSwipeToDismiss(
     state = swipeState,
     onDismiss = { archive(it) },
-    threshold = 0.4f, // 40% travel, or enough velocity
+    threshold = 0.4f,               // 40% travel, or enough velocity
+    dismissActionLabel = "Archive", // what TalkBack reads for the action
 )
 ```
 

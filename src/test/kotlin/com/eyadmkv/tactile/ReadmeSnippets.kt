@@ -154,6 +154,7 @@ internal object ReadmeSnippets {
                 state = swipeState,
                 onDismiss = archive,
                 threshold = 0.4f,
+                dismissActionLabel = "Archive",
             ),
         ) { }
     }

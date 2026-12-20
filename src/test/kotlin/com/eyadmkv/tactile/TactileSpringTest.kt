@@ -28,15 +28,20 @@ class TactileSpringTest {
     }
 
     @Test
-    fun presetStiffnessMatchesTheReadmeTable() {
-        // The README prints a stiffness for every preset. These are the same numbers, so the
-        // table cannot drift from the code.
-        assertEquals(157.9f, TactileSpring.Smooth.stiffness, 0.1f)
-        assertEquals(157.9f, TactileSpring.Snappy.stiffness, 0.1f)
-        assertEquals(157.9f, TactileSpring.Bouncy.stiffness, 0.1f)
-        assertEquals(1754.6f, TactileSpring.Interactive.stiffness, 0.1f)
-        assertEquals(61.7f, TactileSpring.Soft.stiffness, 0.1f)
-        assertEquals(130.5f, TactileSpring.Elastic.stiffness, 0.1f)
+    fun presetTableMatchesTheReadme() {
+        // Every row of the README table: stiffness and damping ratio. The README cannot drift
+        // away from the presets without failing here.
+        assertRow(TactileSpring.Smooth, stiffness = 157.9f, dampingRatio = 1.00f)
+        assertRow(TactileSpring.Snappy, stiffness = 157.9f, dampingRatio = 0.85f)
+        assertRow(TactileSpring.Bouncy, stiffness = 157.9f, dampingRatio = 0.70f)
+        assertRow(TactileSpring.Interactive, stiffness = 1754.6f, dampingRatio = 0.86f)
+        assertRow(TactileSpring.Soft, stiffness = 61.7f, dampingRatio = 1.00f)
+        assertRow(TactileSpring.Elastic, stiffness = 130.5f, dampingRatio = 0.45f)
+    }
+
+    private fun assertRow(spring: TactileSpring, stiffness: Float, dampingRatio: Float) {
+        assertEquals(stiffness, spring.stiffness, 0.1f)
+        assertEquals(dampingRatio, spring.dampingRatio, 0.0001f)
     }
 
     @Test
