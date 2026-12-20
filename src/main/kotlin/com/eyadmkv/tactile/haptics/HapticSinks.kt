@@ -10,6 +10,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.View
+import androidx.annotation.RequiresApi
 
 /**
  * The default [HapticSink]: Android's action-oriented haptic constants, played through a view.
@@ -145,6 +146,7 @@ internal class CompositionHapticSink(
      * Renders [pattern] with Android's primitives: a step's sharpness chooses the primitive, its
      * intensity becomes the primitive's scale, and its duration is the gap before the next step.
      */
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun compose(pattern: HapticPattern): VibrationEffect? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val composition = VibrationEffect.startComposition()
@@ -163,6 +165,7 @@ internal class CompositionHapticSink(
 
     // Each branch passes the platform constant literally: lint cannot check an Int that arrives
     // through a variable, and a wrong constant here is a silently different feel.
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun addPrimitive(
         composition: VibrationEffect.Composition,
         primitive: HapticPrimitives.Primitive,
