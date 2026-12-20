@@ -48,6 +48,29 @@ Bouncy 140 ms into the flight, tactileDraggable past the 100 dp anchor, tactileS
 the threshold, the overscroll effect pulled past the top. In each one the caption matches the state
 the picture shows, the component is centred, and the resting and pressed stills differ.
 
+## README contract
+
+| Command | Result |
+| --- | --- |
+| `./gradlew :compileDebugUnitTestKotlin` | BUILD SUCCESSFUL |
+
+`src/test/kotlin/com/eyadmkv/tactile/ReadmeSnippets.kt` writes out every code block in the README as
+compilable Kotlin. If the README names a parameter, a default or a function the library does not
+have, that file stops compiling. It compiles.
+
+## Site
+
+| Command | Result |
+| --- | --- |
+| `google-chrome --headless=new --screenshot` over `site/index.html` with `docs/assets` copied to `assets` | rendered at 1280 wide, inspected at the top, the previews, the components and the tables |
+
+I looked at the render and fixed two things it showed: the cream monochrome mark was invisible on the
+cream page, so the header uses the coral one, and the phone-sized stills left most of each panel
+empty, so they are cropped to the band the component sits in.
+
+GitHub Pages is off for this repository and the token used here cannot turn it on, so the site is not
+published. The `pages` workflow is ready and runs on demand until Pages is enabled.
+
 ## Continuous integration
 
 | Run | Result |
