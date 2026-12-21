@@ -70,6 +70,10 @@ def local_targets(html):
                 yield url
 
 
+# Built by the pages workflow, not present in site/: the Dokka API reference.
+GENERATED = ("api/",)
+
+
 def resolves(url):
     if url.startswith(("http://", "https://", "mailto:", "data:", "#", "tel:")):
         return True
@@ -77,6 +81,8 @@ def resolves(url):
     if clean.startswith("./"):
         clean = clean[2:]
     if not clean:
+        return True
+    if clean.startswith(GENERATED):
         return True
     if clean.startswith("/"):
         return False

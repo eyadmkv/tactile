@@ -66,9 +66,9 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <li><a href="./customization.html">Customization</a></li>
 </ul></div>
 <div class="nav-group"><h2>Reference</h2><ul class="nav-list">
-<li><a href="./api-reference.html">API reference</a></li>
 <li><a href="./comparison.html">Comparison</a></li>
 <li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./api/">API reference</a></li>
 </ul></div>
 </nav>
   </details>
@@ -107,9 +107,9 @@ else if(s==='light'||s==='dark'){r.setAttribute('data-theme',s)}})();
 <li><a href="./customization.html">Customization</a></li>
 </ul></div>
 <div class="nav-group"><h2>Reference</h2><ul class="nav-list">
-<li><a href="./api-reference.html">API reference</a></li>
 <li><a href="./comparison.html">Comparison</a></li>
 <li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./api/">API reference</a></li>
 </ul></div>
 </nav>
     <p class="side-foot"><a href="https://github.com/eyadmkv/tactile">Source on GitHub</a><br>Apache License 2.0</p>
@@ -194,7 +194,7 @@ setContent {
 <p>Apple documents a spring as a response in seconds and a damping ratio. Compose takes a damping ratio and a stiffness. With unit mass those are the same system, and the conversion is written out on the <a href="./springs.html">Springs</a> page. The parameters match Apple's; the solver does not. Compose ends an animation when the remaining distance falls under a visibility threshold, so a Compose spring can stop marginally earlier than the equivalent Apple spring. Nothing here claims otherwise.</p>
 
 <h2 id="status">Status</h2>
-<ul><li>The version in <code>gradle.properties</code> is 0.1.0. There is no tag yet, so JitPack has not built it; a branch build is available until one exists.</li><li>Motion is covered by unit and UI tests, and every preview on this site is rendered from the components themselves on the JVM.</li><li>Haptics can only be judged on hardware. Real reports are collected in <a href="https://github.com/eyadmkv/tactile/blob/main/docs/DEVICE_RESULTS.md">docs/DEVICE_RESULTS.md</a>, and that table is empty until people send some.</li><li>Nothing has run on a device or an emulator. <a href="./device-compatibility.html">Device compatibility</a> says exactly what has and has not been checked.</li><li>Dokka is not set up, so the <a href="./api-reference.html">API reference</a> here is written by hand from the sources. When the two disagree, the sources win.</li></ul>
+<ul><li>The version in <code>gradle.properties</code> is 0.1.0. There is no tag yet, so JitPack has not built it; a branch build is available until one exists.</li><li>Motion is covered by unit and UI tests, and every preview on this site is rendered from the components themselves on the JVM.</li><li>Haptics can only be judged on hardware. Real reports are collected in <a href="https://github.com/eyadmkv/tactile/blob/main/docs/DEVICE_RESULTS.md">docs/DEVICE_RESULTS.md</a>, and that table is empty until people send some.</li><li>Nothing has run on a device or an emulator. <a href="./device-compatibility.html">Device compatibility</a> says exactly what has and has not been checked.</li><li>The <a href="./api/">API reference</a> is generated from the sources with Dokka on every push, so it tracks the code rather than a description of it.</li></ul>
 
 <nav class="pager" aria-label="Pages"><span></span><a class="next" href="./installation.html"><span>Next</span>Installation</a></nav>
 <p class="edit"><a href="https://github.com/eyadmkv/tactile/blob/main/site/index.html">Edit this page on GitHub</a></p>

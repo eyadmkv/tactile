@@ -34,6 +34,22 @@ jobs:
       # emoji or marketing word that should not be on the site.
       - name: Check the site
         run: python3 site/check.py
+      # The API reference is the library's own Dokka output rather than a page
+      # written by hand. It is generated here and copied under /api/, where the
+      # navigation links to it. It never enters site/: the generated HTML carries
+      # dashes and punctuation the text check refuses, so it is assembled only
+      # after that check has passed.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Generate the API reference
+        run: ./gradlew :dokkaGenerateHtml --no-daemon
+      - name: Publish the API reference
+        run: |
+          mkdir -p _site/api
+          cp -r build/dokka/html/. _site/api/
       # The explorer claims to run the same spring the library does. This samples
       # both across a grid of responses and damping ratios and fails on divergence.
       - name: Spring parity
