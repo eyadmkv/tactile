@@ -50,6 +50,9 @@ jobs:
         run: |
           mkdir -p _site/api
           cp -r build/dokka/html/. _site/api/
+          # One sitemap entry for the reference as a whole. The class pages are
+          # generated and change with every release, so they are not enumerated.
+          sed -i 's|</urlset>|  <url><loc>https://eyadmkv.github.io/tactile/api/</loc></url>\n</urlset>|' _site/sitemap.xml
       # The explorer claims to run the same spring the library does. This samples
       # both across a grid of responses and damping ratios and fails on divergence.
       - name: Spring parity
