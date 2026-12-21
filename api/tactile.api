@@ -1,0 +1,384 @@
+# Tactile binary API surface.
+# Regenerate with ./gradlew :apiDump. Reviewed by hand when it changes.
+
+== com.eyadmkv.tactile.PressScaleKt
+public final class com.eyadmkv.tactile.PressScaleKt {
+  public static final androidx.compose.ui.Modifier pressScale(androidx.compose.ui.Modifier, androidx.compose.foundation.interaction.InteractionSource, float, com.eyadmkv.tactile.TactileSpring, boolean);
+  public static androidx.compose.ui.Modifier pressScale$default(androidx.compose.ui.Modifier, androidx.compose.foundation.interaction.InteractionSource, float, com.eyadmkv.tactile.TactileSpring, boolean, int, java.lang.Object);
+}
+
+== com.eyadmkv.tactile.TactileDragState
+public final class com.eyadmkv.tactile.TactileDragState {
+  public static final int $stable;
+  public com.eyadmkv.tactile.TactileDragState(java.util.List<androidx.compose.ui.unit.Dp>);
+  public final java.util.List<androidx.compose.ui.unit.Dp> getAnchors();
+  public final int getCurrentAnchor();
+  public final float getOffset();
+  public final java.lang.Object animateToAnchor(int, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+}
+
+== com.eyadmkv.tactile.TactileDragStateKt
+public final class com.eyadmkv.tactile.TactileDragStateKt {
+  public static final com.eyadmkv.tactile.TactileDragState rememberTactileDragState(java.util.List<androidx.compose.ui.unit.Dp>, androidx.compose.runtime.Composer, int);
+}
+
+== com.eyadmkv.tactile.TactileDraggableKt
+public final class com.eyadmkv.tactile.TactileDraggableKt {
+  public static final androidx.compose.ui.Modifier tactileDraggable(androidx.compose.ui.Modifier, com.eyadmkv.tactile.TactileDragState, com.eyadmkv.tactile.TactileSpring, androidx.compose.foundation.gestures.Orientation, boolean);
+  public static androidx.compose.ui.Modifier tactileDraggable$default(androidx.compose.ui.Modifier, com.eyadmkv.tactile.TactileDragState, com.eyadmkv.tactile.TactileSpring, androidx.compose.foundation.gestures.Orientation, boolean, int, java.lang.Object);
+}
+
+== com.eyadmkv.tactile.TactileGesturesKt
+public final class com.eyadmkv.tactile.TactileGesturesKt {
+  public static final androidx.compose.ui.Modifier springOffset-70tqf50(androidx.compose.ui.Modifier, long, com.eyadmkv.tactile.TactileSpring);
+  public static androidx.compose.ui.Modifier springOffset-70tqf50$default(androidx.compose.ui.Modifier, long, com.eyadmkv.tactile.TactileSpring, int, java.lang.Object);
+}
+
+== com.eyadmkv.tactile.TactileOverscrollEffect
+public final class com.eyadmkv.tactile.TactileOverscrollEffect implements androidx.compose.foundation.OverscrollEffect {
+  public static final int $stable;
+  public com.eyadmkv.tactile.TactileOverscrollEffect();
+  public boolean isInProgress();
+  public androidx.compose.ui.node.DelegatableNode getNode();
+  public long applyToScroll-Rhakbz0(long, int, kotlin.jvm.functions.Function1<? super androidx.compose.ui.geometry.Offset, androidx.compose.ui.geometry.Offset>);
+  public java.lang.Object applyToFling-BMRW4eQ(long, kotlin.jvm.functions.Function2<? super androidx.compose.ui.unit.Velocity, ? super kotlin.coroutines.Continuation<? super androidx.compose.ui.unit.Velocity>, ? extends java.lang.Object>, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public androidx.compose.ui.Modifier getEffectModifier();
+}
+
+== com.eyadmkv.tactile.TactileOverscrollKt
+public final class com.eyadmkv.tactile.TactileOverscrollKt {
+  public static final float iosRubberBand(float, float);
+  public static final float iosRubberBandInverse(float, float);
+  public static final float signedRubberBand(float, float);
+  public static final androidx.compose.foundation.OverscrollFactory getTactileOverscrollFactory();
+  public static final void ProvideTactileOverscroll(kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int);
+  public static final androidx.compose.foundation.OverscrollEffect rememberTactileOverscrollEffect(androidx.compose.runtime.Composer, int);
+}
+
+== com.eyadmkv.tactile.TactilePressKt
+public final class com.eyadmkv.tactile.TactilePressKt {
+  public static final androidx.compose.ui.Modifier tactileClickable-RlTB8q0(androidx.compose.ui.Modifier, kotlin.jvm.functions.Function0<kotlin.Unit>, boolean, java.lang.String, androidx.compose.ui.semantics.Role, androidx.compose.foundation.interaction.MutableInteractionSource, java.lang.Float, com.eyadmkv.tactile.TactileSpring, com.eyadmkv.tactile.haptics.TactileHaptic);
+  public static androidx.compose.ui.Modifier tactileClickable-RlTB8q0$default(androidx.compose.ui.Modifier, kotlin.jvm.functions.Function0, boolean, java.lang.String, androidx.compose.ui.semantics.Role, androidx.compose.foundation.interaction.MutableInteractionSource, java.lang.Float, com.eyadmkv.tactile.TactileSpring, com.eyadmkv.tactile.haptics.TactileHaptic, int, java.lang.Object);
+}
+
+== com.eyadmkv.tactile.TactileRootKt
+public final class com.eyadmkv.tactile.TactileRootKt {
+  public static final void TactileRoot(com.eyadmkv.tactile.haptics.TactileHapticsConfig, com.eyadmkv.tactile.motion.TactileMotion, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit>, androidx.compose.runtime.Composer, int, int);
+}
+
+== com.eyadmkv.tactile.TactileSpring
+public final class com.eyadmkv.tactile.TactileSpring {
+  public static final com.eyadmkv.tactile.TactileSpring$Companion Companion;
+  public static final int $stable;
+  public com.eyadmkv.tactile.TactileSpring(float, float);
+  public final float getResponse();
+  public final float getDampingRatio();
+  public final float getStiffness();
+  public final float getDamping();
+  public final float getOvershoot();
+  public final float getSettlingDuration();
+  public final androidx.compose.animation.core.SpringSpec<java.lang.Float> spec();
+  public final <T> androidx.compose.animation.core.SpringSpec<T> spec(T);
+  public static androidx.compose.animation.core.SpringSpec spec$default(com.eyadmkv.tactile.TactileSpring, java.lang.Object, int, java.lang.Object);
+  public final com.eyadmkv.tactile.TactileSpring withResponse(float);
+  public final com.eyadmkv.tactile.TactileSpring withDampingRatio(float);
+  public final float getDuration();
+  public final float getBounce();
+  public final float component1();
+  public final float component2();
+  public final com.eyadmkv.tactile.TactileSpring copy(float, float);
+  public static com.eyadmkv.tactile.TactileSpring copy$default(com.eyadmkv.tactile.TactileSpring, float, float, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+
+== com.eyadmkv.tactile.TactileSpring$Companion
+public final class com.eyadmkv.tactile.TactileSpring$Companion {
+  public final com.eyadmkv.tactile.TactileSpring getSmooth();
+  public final com.eyadmkv.tactile.TactileSpring getSnappy();
+  public final com.eyadmkv.tactile.TactileSpring getBouncy();
+  public final com.eyadmkv.tactile.TactileSpring getSoft();
+  public final com.eyadmkv.tactile.TactileSpring getElastic();
+  public final com.eyadmkv.tactile.TactileSpring getInteractive();
+  public final com.eyadmkv.tactile.TactileSpring of(float, float);
+  public final com.eyadmkv.tactile.TactileSpring from(float, float);
+  public com.eyadmkv.tactile.TactileSpring$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.TactileSwipeState
+public final class com.eyadmkv.tactile.TactileSwipeState {
+  public static final int $stable;
+  public com.eyadmkv.tactile.TactileSwipeState();
+  public final float getOffset();
+  public final float getProgress();
+  public final boolean isDismissed();
+  public final java.lang.Object reset(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+}
+
+== com.eyadmkv.tactile.TactileSwipeStateKt
+public final class com.eyadmkv.tactile.TactileSwipeStateKt {
+  public static final int ReducedMotionDurationMillis;
+  public static final androidx.compose.animation.core.AnimationSpec<java.lang.Float> motionAwareFloatSpec(com.eyadmkv.tactile.TactileSpring, boolean);
+  public static final com.eyadmkv.tactile.TactileSwipeState rememberTactileSwipeState(androidx.compose.runtime.Composer, int);
+}
+
+== com.eyadmkv.tactile.TactileSwipeToDismissKt
+public final class com.eyadmkv.tactile.TactileSwipeToDismissKt {
+  public static final androidx.compose.ui.Modifier tactileSwipeToDismiss(androidx.compose.ui.Modifier, com.eyadmkv.tactile.TactileSwipeState, kotlin.jvm.functions.Function0<kotlin.Unit>, float, boolean, com.eyadmkv.tactile.haptics.TactileHaptic, java.lang.String);
+  public static androidx.compose.ui.Modifier tactileSwipeToDismiss$default(androidx.compose.ui.Modifier, com.eyadmkv.tactile.TactileSwipeState, kotlin.jvm.functions.Function0, float, boolean, com.eyadmkv.tactile.haptics.TactileHaptic, java.lang.String, int, java.lang.Object);
+}
+
+== com.eyadmkv.tactile.haptics.CompositionHapticSink
+public final class com.eyadmkv.tactile.haptics.CompositionHapticSink implements com.eyadmkv.tactile.haptics.HapticSink {
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.CompositionHapticSink(android.view.View, android.content.Context);
+  public com.eyadmkv.tactile.haptics.HapticCapabilities getCapabilities();
+  public boolean perform(com.eyadmkv.tactile.haptics.TactileHaptic);
+}
+
+== com.eyadmkv.tactile.haptics.HapticCapabilities
+public final class com.eyadmkv.tactile.haptics.HapticCapabilities {
+  public static final com.eyadmkv.tactile.haptics.HapticCapabilities$Companion Companion;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.HapticCapabilities(int, boolean, boolean, boolean, java.util.Set<? extends com.eyadmkv.tactile.haptics.TactileHaptic>);
+  public final int getApiLevel();
+  public final boolean getHasVibrator();
+  public final boolean getHasAmplitudeControl();
+  public final boolean getPrimitivesSupported();
+  public final java.util.Set<com.eyadmkv.tactile.haptics.TactileHaptic> getEventsUsingFallback();
+  public final boolean isFullySupported();
+  public final int component1();
+  public final boolean component2();
+  public final boolean component3();
+  public final boolean component4();
+  public final java.util.Set<com.eyadmkv.tactile.haptics.TactileHaptic> component5();
+  public final com.eyadmkv.tactile.haptics.HapticCapabilities copy(int, boolean, boolean, boolean, java.util.Set<? extends com.eyadmkv.tactile.haptics.TactileHaptic>);
+  public static com.eyadmkv.tactile.haptics.HapticCapabilities copy$default(com.eyadmkv.tactile.haptics.HapticCapabilities, int, boolean, boolean, boolean, java.util.Set, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+
+== com.eyadmkv.tactile.haptics.HapticCapabilities$Companion
+public final class com.eyadmkv.tactile.haptics.HapticCapabilities$Companion {
+  public final com.eyadmkv.tactile.haptics.HapticCapabilities getUnavailable();
+  public com.eyadmkv.tactile.haptics.HapticCapabilities$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.haptics.HapticMapping
+public final class com.eyadmkv.tactile.haptics.HapticMapping {
+  public static final com.eyadmkv.tactile.haptics.HapticMapping INSTANCE;
+  public static final int $stable;
+}
+
+== com.eyadmkv.tactile.haptics.HapticPattern
+public final class com.eyadmkv.tactile.haptics.HapticPattern {
+  public static final com.eyadmkv.tactile.haptics.HapticPattern$Companion Companion;
+  public static final int API_SEGMENT_TICKS;
+  public static final int API_CONFIRM_REJECT;
+  public static final int API_CONTEXT_CLICK;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.HapticPattern(java.util.List<com.eyadmkv.tactile.haptics.HapticStep>, int, boolean);
+  public final java.util.List<com.eyadmkv.tactile.haptics.HapticStep> getSteps();
+  public final int getConstant();
+  public final boolean getUsesFallback();
+  public final boolean getHasCustomEffect();
+  public final int getTotalDurationMillis();
+  public final java.util.List<com.eyadmkv.tactile.haptics.HapticStep> component1();
+  public final int component2();
+  public final boolean component3();
+  public final com.eyadmkv.tactile.haptics.HapticPattern copy(java.util.List<com.eyadmkv.tactile.haptics.HapticStep>, int, boolean);
+  public static com.eyadmkv.tactile.haptics.HapticPattern copy$default(com.eyadmkv.tactile.haptics.HapticPattern, java.util.List, int, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+
+== com.eyadmkv.tactile.haptics.HapticPattern$Companion
+public final class com.eyadmkv.tactile.haptics.HapticPattern$Companion {
+  public final com.eyadmkv.tactile.haptics.HapticPattern forEvent(com.eyadmkv.tactile.haptics.TactileHaptic);
+  public final com.eyadmkv.tactile.haptics.HapticPattern forEvent(com.eyadmkv.tactile.haptics.TactileHaptic, int);
+  public com.eyadmkv.tactile.haptics.HapticPattern$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.haptics.HapticPrimitives
+public final class com.eyadmkv.tactile.haptics.HapticPrimitives {
+  public static final com.eyadmkv.tactile.haptics.HapticPrimitives INSTANCE;
+  public static final float CLICK_SHARPNESS;
+  public static final float TICK_SHARPNESS;
+  public static final int $stable;
+}
+
+== com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive
+public final class com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive extends java.lang.Enum<com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive> {
+  public static final com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive Click;
+  public static final com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive Tick;
+  public static final com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive Thud;
+  public static com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive[] values();
+  public static com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.eyadmkv.tactile.haptics.HapticPrimitives$Primitive> getEntries();
+}
+
+== com.eyadmkv.tactile.haptics.HapticSink
+public interface com.eyadmkv.tactile.haptics.HapticSink {
+  public abstract com.eyadmkv.tactile.haptics.HapticCapabilities getCapabilities();
+  public abstract boolean perform(com.eyadmkv.tactile.haptics.TactileHaptic);
+}
+
+== com.eyadmkv.tactile.haptics.HapticStep
+public final class com.eyadmkv.tactile.haptics.HapticStep {
+  public static final com.eyadmkv.tactile.haptics.HapticStep$Companion Companion;
+  public static final float DEFAULT_SHARPNESS;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.HapticStep(int, float, float);
+  public com.eyadmkv.tactile.haptics.HapticStep(int, float, float, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final int getDurationMillis();
+  public final float getIntensity();
+  public final float getSharpness();
+  public final int component1();
+  public final float component2();
+  public final float component3();
+  public final com.eyadmkv.tactile.haptics.HapticStep copy(int, float, float);
+  public static com.eyadmkv.tactile.haptics.HapticStep copy$default(com.eyadmkv.tactile.haptics.HapticStep, int, float, float, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+
+== com.eyadmkv.tactile.haptics.HapticStep$Companion
+public final class com.eyadmkv.tactile.haptics.HapticStep$Companion {
+  public com.eyadmkv.tactile.haptics.HapticStep$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.haptics.NoOpHapticSink
+public final class com.eyadmkv.tactile.haptics.NoOpHapticSink implements com.eyadmkv.tactile.haptics.HapticSink {
+  public static final com.eyadmkv.tactile.haptics.NoOpHapticSink INSTANCE;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.HapticCapabilities getCapabilities();
+  public boolean perform(com.eyadmkv.tactile.haptics.TactileHaptic);
+}
+
+== com.eyadmkv.tactile.haptics.NodeHaptics
+public final class com.eyadmkv.tactile.haptics.NodeHaptics {
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.NodeHaptics();
+  public final com.eyadmkv.tactile.haptics.TactileHaptics current(androidx.compose.ui.node.CompositionLocalConsumerModifierNode);
+}
+
+== com.eyadmkv.tactile.haptics.TactileHaptic
+public final class com.eyadmkv.tactile.haptics.TactileHaptic extends java.lang.Enum<com.eyadmkv.tactile.haptics.TactileHaptic> {
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic Selection;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic Tick;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic ImpactLight;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic ImpactMedium;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic ImpactHeavy;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic Success;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic Warning;
+  public static final com.eyadmkv.tactile.haptics.TactileHaptic Error;
+  public static com.eyadmkv.tactile.haptics.TactileHaptic[] values();
+  public static com.eyadmkv.tactile.haptics.TactileHaptic valueOf(java.lang.String);
+  public static kotlin.enums.EnumEntries<com.eyadmkv.tactile.haptics.TactileHaptic> getEntries();
+}
+
+== com.eyadmkv.tactile.haptics.TactileHaptics
+public class com.eyadmkv.tactile.haptics.TactileHaptics {
+  public static final com.eyadmkv.tactile.haptics.TactileHaptics$Companion Companion;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.TactileHaptics(com.eyadmkv.tactile.haptics.HapticSink, com.eyadmkv.tactile.haptics.TactileHapticsConfig);
+  public final com.eyadmkv.tactile.haptics.TactileHapticsConfig getConfig();
+  public final com.eyadmkv.tactile.haptics.HapticCapabilities getCapabilities();
+  public boolean perform(com.eyadmkv.tactile.haptics.TactileHaptic);
+  public final boolean selection();
+  public final boolean tick();
+  public final boolean impactLight();
+  public final boolean impactMedium();
+  public final boolean impactHeavy();
+  public final boolean success();
+  public final boolean warning();
+  public final boolean error();
+}
+
+== com.eyadmkv.tactile.haptics.TactileHaptics$Companion
+public final class com.eyadmkv.tactile.haptics.TactileHaptics$Companion {
+  public final com.eyadmkv.tactile.haptics.TactileHaptics getDisabled();
+  public com.eyadmkv.tactile.haptics.TactileHaptics$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.haptics.TactileHapticsConfig
+public final class com.eyadmkv.tactile.haptics.TactileHapticsConfig {
+  public static final com.eyadmkv.tactile.haptics.TactileHapticsConfig$Companion Companion;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.TactileHapticsConfig(boolean, boolean);
+  public com.eyadmkv.tactile.haptics.TactileHapticsConfig(boolean, boolean, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final boolean getEnabled();
+  public final boolean getUseCustomEffects();
+  public final boolean component1();
+  public final boolean component2();
+  public final com.eyadmkv.tactile.haptics.TactileHapticsConfig copy(boolean, boolean);
+  public static com.eyadmkv.tactile.haptics.TactileHapticsConfig copy$default(com.eyadmkv.tactile.haptics.TactileHapticsConfig, boolean, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  public com.eyadmkv.tactile.haptics.TactileHapticsConfig();
+}
+
+== com.eyadmkv.tactile.haptics.TactileHapticsConfig$Companion
+public final class com.eyadmkv.tactile.haptics.TactileHapticsConfig$Companion {
+  public final com.eyadmkv.tactile.haptics.TactileHapticsConfig getDefault();
+  public com.eyadmkv.tactile.haptics.TactileHapticsConfig$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.haptics.TactileHapticsKt
+public final class com.eyadmkv.tactile.haptics.TactileHapticsKt {
+  public static final androidx.compose.runtime.ProvidableCompositionLocal<com.eyadmkv.tactile.haptics.TactileHaptics> getLocalTactileHaptics();
+  public static final com.eyadmkv.tactile.haptics.TactileHaptics getUnprovidedTactileHaptics();
+  public static final boolean isUnprovided(com.eyadmkv.tactile.haptics.TactileHaptics);
+  public static final com.eyadmkv.tactile.haptics.TactileHaptics rememberCurrentTactileHaptics(androidx.compose.runtime.Composer, int);
+  public static final androidx.compose.runtime.ProvidableCompositionLocal<com.eyadmkv.tactile.haptics.TactileHapticsConfig> getLocalTactileHapticsConfig();
+  public static final com.eyadmkv.tactile.haptics.TactileHaptics rememberTactileHaptics(com.eyadmkv.tactile.haptics.TactileHapticsConfig, androidx.compose.runtime.Composer, int, int);
+}
+
+== com.eyadmkv.tactile.haptics.ViewHapticSink
+public final class com.eyadmkv.tactile.haptics.ViewHapticSink implements com.eyadmkv.tactile.haptics.HapticSink {
+  public static final com.eyadmkv.tactile.haptics.ViewHapticSink$Companion Companion;
+  public static final int $stable;
+  public com.eyadmkv.tactile.haptics.ViewHapticSink(android.view.View, android.content.Context);
+  public com.eyadmkv.tactile.haptics.HapticCapabilities getCapabilities();
+  public boolean perform(com.eyadmkv.tactile.haptics.TactileHaptic);
+}
+
+== com.eyadmkv.tactile.haptics.ViewHapticSink$Companion
+public final class com.eyadmkv.tactile.haptics.ViewHapticSink$Companion {
+  public com.eyadmkv.tactile.haptics.ViewHapticSink$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.motion.TactileMotion
+public final class com.eyadmkv.tactile.motion.TactileMotion {
+  public static final com.eyadmkv.tactile.motion.TactileMotion$Companion Companion;
+  public static final int $stable;
+  public com.eyadmkv.tactile.motion.TactileMotion(boolean);
+  public final boolean getReduceMotion();
+  public final boolean component1();
+  public final com.eyadmkv.tactile.motion.TactileMotion copy(boolean);
+  public static com.eyadmkv.tactile.motion.TactileMotion copy$default(com.eyadmkv.tactile.motion.TactileMotion, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+
+== com.eyadmkv.tactile.motion.TactileMotion$Companion
+public final class com.eyadmkv.tactile.motion.TactileMotion$Companion {
+  public final com.eyadmkv.tactile.motion.TactileMotion getDefault();
+  public final com.eyadmkv.tactile.motion.TactileMotion getReduced();
+  public com.eyadmkv.tactile.motion.TactileMotion$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
+== com.eyadmkv.tactile.motion.TactileMotionKt
+public final class com.eyadmkv.tactile.motion.TactileMotionKt {
+  public static final androidx.compose.runtime.ProvidableCompositionLocal<com.eyadmkv.tactile.motion.TactileMotion> getLocalTactileMotion();
+  public static final boolean reduceMotionEnabled(android.content.Context);
+  public static final com.eyadmkv.tactile.motion.TactileMotion rememberTactileMotion(java.lang.Boolean, androidx.compose.runtime.Composer, int, int);
+  public static final androidx.compose.animation.core.FiniteAnimationSpec<java.lang.Float> animatedSpec(com.eyadmkv.tactile.TactileSpring, androidx.compose.runtime.Composer, int);
+  public static final <T> androidx.compose.animation.core.FiniteAnimationSpec<T> animatedSpec(com.eyadmkv.tactile.TactileSpring, T, androidx.compose.runtime.Composer, int);
+}

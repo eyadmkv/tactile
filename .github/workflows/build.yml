@@ -88,6 +88,9 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
+      - name: API baseline
+        if: always()
+        run: ./gradlew :apiCheck --no-daemon
       - name: Detekt and ktlint
         if: always()
         run: |

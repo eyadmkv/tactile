@@ -11,6 +11,24 @@ the workflow run that produced them. Where something has not been run, it says s
 | `./gradlew -p demo :compileDebugKotlin` | BUILD SUCCESSFUL |
 | `./gradlew -p demo :assembleDebug` | BUILD SUCCESSFUL, 13 MB debug APK. Built before the gesture components were reworked; since then the demo is verified by compiling against the current API and by its own workflow. |
 
+## API surface
+
+| Command | Result |
+| --- | --- |
+| `./gradlew :apiDump` | Wrote `api/tactile.api`, 38 types |
+| `./gradlew :apiCheck` | The artifact's API matches `api/tactile.api` |
+
+`api/tactile.api` is the binary surface of the release artifact: every type and member a caller can
+compile against, one line each. `apiCheck` runs in CI after the artifact is built, so a signature
+that changes without the baseline changing fails the build.
+
+Not binary-compatibility-validator, which is the usual tool: it does not recognise the Kotlin that
+AGP 9 builds in, and applying it to this project produces no tasks at all. `scripts/api-baseline.sh`
+reads the AAR's classes with `javap` instead and writes the same kind of file. It covers public and
+internal types alike, because Kotlin compiles an internal object to public bytecode; an internal
+rename shows up as a diff and is regenerated with `apiDump` after review, which is a fair price for
+no signature changing silently.
+
 ## Static analysis
 
 | Command | Result |

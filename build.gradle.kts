@@ -82,6 +82,22 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
+// The API baseline. binary-compatibility-validator cannot see the Kotlin that AGP 9 builds in, so
+// the surface is dumped from the release artifact with javap by scripts/api-baseline.sh.
+tasks.register<Exec>("apiDump") {
+    group = "verification"
+    description = "Write the binary API baseline to api/tactile.api."
+    dependsOn("bundleReleaseAar")
+    commandLine("bash", "scripts/api-baseline.sh", "dump")
+}
+
+tasks.register<Exec>("apiCheck") {
+    group = "verification"
+    description = "Fail when the artifact's API no longer matches api/tactile.api."
+    dependsOn("bundleReleaseAar")
+    commandLine("bash", "scripts/api-baseline.sh", "check")
+}
+
 afterEvaluate {
     publishing {
         publications {
