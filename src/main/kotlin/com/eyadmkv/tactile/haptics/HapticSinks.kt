@@ -18,10 +18,7 @@ import androidx.annotation.RequiresApi
  * This path needs no `VIBRATE` permission, honours the system touch-feedback setting, and lets the
  * platform substitute a fallback effect when the device does not have the requested one.
  */
-internal class ViewHapticSink(
-    private val view: View,
-    private val context: Context,
-) : HapticSink {
+internal class ViewHapticSink(private val view: View, private val context: Context) : HapticSink {
 
     override val capabilities: HapticCapabilities by lazy(LazyThreadSafetyMode.NONE) {
         val vibrator = vibrator(context)
@@ -90,10 +87,7 @@ internal class ViewHapticSink(
  * the primitives, every event falls back to [ViewHapticSink]. The composed effects are deliberately
  * short: Android's guidance is that long vibrations read as buzzy.
  */
-internal class CompositionHapticSink(
-    private val view: View,
-    private val context: Context,
-) : HapticSink {
+internal class CompositionHapticSink(private val view: View, private val context: Context) : HapticSink {
 
     private val viewSink = ViewHapticSink(view, context)
 

@@ -126,9 +126,7 @@ public val LocalTactileHapticsConfig: ProvidableCompositionLocal<TactileHapticsC
  * @param config the behaviour for this instance. Defaults to [LocalTactileHapticsConfig].
  */
 @Composable
-public fun rememberTactileHaptics(
-    config: TactileHapticsConfig = LocalTactileHapticsConfig.current,
-): TactileHaptics {
+public fun rememberTactileHaptics(config: TactileHapticsConfig = LocalTactileHapticsConfig.current): TactileHaptics {
     val view = LocalView.current
     val context = LocalContext.current
     return remember(view, context, config) {

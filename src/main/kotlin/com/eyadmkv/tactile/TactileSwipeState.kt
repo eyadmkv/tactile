@@ -12,8 +12,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import kotlinx.coroutines.awaitCancellation
 import com.eyadmkv.tactile.motion.LocalTactileMotion
+import kotlinx.coroutines.awaitCancellation
 import kotlin.math.abs
 
 internal const val ReducedMotionDurationMillis: Int = 120
@@ -80,8 +80,7 @@ public class TactileSwipeState {
     }
 
     // Every writer uses the same priority, so the most recent animation always wins.
-    internal suspend fun <R> exclusive(block: suspend () -> R): R =
-        mutex.mutate(MutatePriority.UserInput, block)
+    internal suspend fun <R> exclusive(block: suspend () -> R): R = mutex.mutate(MutatePriority.UserInput, block)
 
     // Held for the duration of a finger drag so a running settle animation is cancelled.
     internal suspend fun holdExclusive() {

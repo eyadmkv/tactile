@@ -8,8 +8,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.semantics.Role
-import com.eyadmkv.tactile.haptics.rememberCurrentTactileHaptics
 import com.eyadmkv.tactile.haptics.TactileHaptic
+import com.eyadmkv.tactile.haptics.rememberCurrentTactileHaptics
 
 /**
  * A clickable element with press feedback and a haptic.

@@ -31,12 +31,12 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.unit.Constraints
+import com.eyadmkv.tactile.haptics.NodeHaptics
+import com.eyadmkv.tactile.haptics.TactileHaptic
+import com.eyadmkv.tactile.motion.LocalTactileMotion
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import com.eyadmkv.tactile.motion.LocalTactileMotion
-import com.eyadmkv.tactile.haptics.TactileHaptic
-import com.eyadmkv.tactile.haptics.NodeHaptics
 
 private const val NextAnchorLabel: String = "Next position"
 private const val PreviousAnchorLabel: String = "Previous position"
@@ -205,7 +205,9 @@ private class TactileDraggableNode(
         val count = state.anchorCount
         for (i in 0 until count) {
             val anchor = state.anchorPx(i)
-            if ((previous < anchor && next >= anchor) || (previous > anchor && next <= anchor)) {
+            val crossedUpward = previous < anchor && next >= anchor
+            val crossedDownward = previous > anchor && next <= anchor
+            if (crossedUpward || crossedDownward) {
                 haptics.current(this).perform(TactileHaptic.Tick)
             }
         }

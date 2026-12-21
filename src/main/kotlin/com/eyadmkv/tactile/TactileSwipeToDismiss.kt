@@ -29,13 +29,13 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.unit.Constraints
+import com.eyadmkv.tactile.haptics.NodeHaptics
+import com.eyadmkv.tactile.haptics.TactileHaptic
+import com.eyadmkv.tactile.motion.LocalTactileMotion
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import com.eyadmkv.tactile.motion.LocalTactileMotion
-import com.eyadmkv.tactile.haptics.TactileHaptic
-import com.eyadmkv.tactile.haptics.NodeHaptics
 
 // A release faster than this dismisses even if the travel threshold was not reached.
 private const val VelocityThresholdDpPerSecond: Float = 700f

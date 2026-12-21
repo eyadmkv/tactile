@@ -22,9 +22,7 @@ import com.eyadmkv.tactile.TactileSpring
  * through [LocalTactileMotion], for example with its own in-app setting.
  */
 @Immutable
-public data class TactileMotion(
-    public val reduceMotion: Boolean,
-) {
+public data class TactileMotion(public val reduceMotion: Boolean) {
     public companion object {
         /** Motion allowed, which is the platform default. */
         public val Default: TactileMotion = TactileMotion(reduceMotion = false)

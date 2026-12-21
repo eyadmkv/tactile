@@ -440,9 +440,11 @@ class ComponentRenderTest {
         clip("drag", frames = 90) { frame ->
             when {
                 frame == 6 -> rule.onNodeWithTag(Tag).performTouchInput { down(center) }
+
                 frame in 7..40 -> rule.onNodeWithTag(Tag).performTouchInput {
                     moveBy(Offset(0f, 3.dp.toPx()))
                 }
+
                 frame == 42 -> rule.onNodeWithTag(Tag).performTouchInput { up() }
             }
         }
@@ -454,9 +456,11 @@ class ComponentRenderTest {
         clip("swipe", frames = 90) { frame ->
             when {
                 frame == 6 -> rule.onNodeWithTag(Tag).performTouchInput { down(center) }
+
                 frame in 7..26 -> rule.onNodeWithTag(Tag).performTouchInput {
                     moveBy(Offset(10.dp.toPx(), 0f))
                 }
+
                 frame == 28 -> rule.onNodeWithTag(Tag).performTouchInput { up() }
             }
         }
@@ -468,9 +472,11 @@ class ComponentRenderTest {
         clip("overscroll", frames = 90) { frame ->
             when {
                 frame == 6 -> rule.onNodeWithTag(Tag).performTouchInput { down(center) }
+
                 frame in 7..30 -> rule.onNodeWithTag(Tag).performTouchInput {
                     moveBy(Offset(0f, 3.dp.toPx()))
                 }
+
                 frame == 32 -> rule.onNodeWithTag(Tag).performTouchInput { up() }
             }
         }

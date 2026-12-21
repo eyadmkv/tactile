@@ -11,8 +11,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
-import kotlinx.coroutines.awaitCancellation
 import com.eyadmkv.tactile.motion.LocalTactileMotion
+import kotlinx.coroutines.awaitCancellation
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -121,8 +121,7 @@ public class TactileDragState(anchors: List<Dp>) {
         }
     }
 
-    internal suspend fun <R> exclusive(block: suspend () -> R): R =
-        mutex.mutate(MutatePriority.UserInput, block)
+    internal suspend fun <R> exclusive(block: suspend () -> R): R = mutex.mutate(MutatePriority.UserInput, block)
 
     internal suspend fun holdExclusive() {
         exclusive { awaitCancellation() }

@@ -6,10 +6,10 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 import com.eyadmkv.tactile.motion.LocalTactileMotion
@@ -100,7 +100,8 @@ private class PressScaleNode(
     private var spring: TactileSpring,
     private var reduceMotion: Boolean,
     private var enabled: Boolean,
-) : Modifier.Node(), DrawModifierNode {
+) : Modifier.Node(),
+    DrawModifierNode {
 
     private val scale = Animatable(1f)
     private var collection: Job? = null

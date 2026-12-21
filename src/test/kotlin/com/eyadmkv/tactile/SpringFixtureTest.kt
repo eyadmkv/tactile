@@ -64,8 +64,11 @@ class SpringFixtureTest {
 
         return buildString {
             appendLine("{")
-            appendLine("  \"generatedBy\": \"SpringFixtureTest\",")
-            appendLine("  \"notes\": \"Displacement normalised to the target, sampled at 1/60 s. Regenerate with TACTILE_UPDATE_FIXTURES=1.\",")
+            appendLine("""  "generatedBy": "SpringFixtureTest",""")
+            appendLine(
+                """  "notes": "Displacement normalised to the target, sampled at 1/60 s. """ +
+                    """Regenerate with TACTILE_UPDATE_FIXTURES=1.",""",
+            )
             appendLine("  \"sampleRateHz\": 60,")
             appendLine("  \"sampleCount\": $SampleCount,")
             appendLine("  \"springs\": [")
@@ -82,7 +85,7 @@ class SpringFixtureTest {
         val spec: SpringSpec<Float> = spring.spec()
         return buildString {
             appendLine("    {")
-            if (name != null) appendLine("      \"preset\": \"$name\",")
+            if (name != null) appendLine("""      "preset": "$name",""")
             appendLine("      \"response\": ${num(spring.response)},")
             appendLine("      \"dampingRatio\": ${num(spring.dampingRatio)},")
             appendLine("      \"stiffness\": ${num(spring.stiffness)},")
@@ -114,7 +117,9 @@ class SpringFixtureTest {
                 1.0 - exp(-zeta * omega * seconds) *
                     (cos(damped * seconds) + (zeta * omega / damped) * sin(damped * seconds))
             }
+
             zeta == 1.0 -> 1.0 - exp(-omega * seconds) * (1.0 + omega * seconds)
+
             else -> {
                 val root = omega * sqrt(zeta * zeta - 1.0)
                 val a = -zeta * omega + root

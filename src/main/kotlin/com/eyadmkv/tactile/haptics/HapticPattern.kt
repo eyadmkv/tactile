@@ -91,15 +91,15 @@ public data class HapticPattern internal constructor(
         /** API 23 introduced CONTEXT_CLICK. */
         internal const val API_CONTEXT_CLICK: Int = 23
 
+        /** The pattern for [event] on the device this is running on. */
+        public fun forEvent(event: TactileHaptic): HapticPattern = forEvent(event, Build.VERSION.SDK_INT)
+
         /**
          * The pattern for [event] on a device running [apiLevel].
          *
-         * @param apiLevel the device's `Build.VERSION.SDK_INT`. Defaults to the running device.
+         * @param apiLevel the device's `Build.VERSION.SDK_INT`.
          */
-        public fun forEvent(
-            event: TactileHaptic,
-            apiLevel: Int = Build.VERSION.SDK_INT,
-        ): HapticPattern = HapticPattern(
+        public fun forEvent(event: TactileHaptic, apiLevel: Int): HapticPattern = HapticPattern(
             steps = stepsFor(event),
             constant = constantFor(event, apiLevel),
             usesFallback = isFallback(event, apiLevel),

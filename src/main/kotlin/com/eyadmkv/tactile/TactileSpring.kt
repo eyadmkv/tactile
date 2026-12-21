@@ -33,10 +33,7 @@ import kotlin.math.sqrt
  * overdamped. Must be 0 or greater.
  */
 @Immutable
-public data class TactileSpring(
-    public val response: Float,
-    public val dampingRatio: Float,
-) {
+public data class TactileSpring(public val response: Float, public val dampingRatio: Float) {
     init {
         require(response > 0f) { "response must be greater than 0, was $response" }
         require(dampingRatio >= 0f) { "dampingRatio must be 0 or greater, was $dampingRatio" }

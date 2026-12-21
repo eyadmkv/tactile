@@ -11,6 +11,23 @@ the workflow run that produced them. Where something has not been run, it says s
 | `./gradlew -p demo :compileDebugKotlin` | BUILD SUCCESSFUL |
 | `./gradlew -p demo :assembleDebug` | BUILD SUCCESSFUL, 13 MB debug APK. Built before the gesture components were reworked; since then the demo is verified by compiling against the current API and by its own workflow. |
 
+## Static analysis
+
+| Command | Result |
+| --- | --- |
+| `./gradlew :detekt` | BUILD SUCCESSFUL, no issues |
+
+Detekt 2.0.0-alpha.8 with `detekt-rules-ktlint-wrapper`, so one run covers the detekt rules and the
+ktlint formatting rules. `config/detekt/detekt.yml` builds on the default config and records every
+change from it with the reason, including the two rules that are off: the ktlint property naming rule,
+which duplicates detekt's own and is configured there instead, and `SwallowedException`, because
+every one of those catches answers a platform call with a fallback and the exception carries nothing
+the caller can use.
+
+The first run found 101 issues. Most were formatting, which `detekt --auto-correct` fixed. The rest
+were real and are fixed in the code rather than suppressed: a condition with four clauses is now two
+named booleans, and three escaped JSON strings in the fixture test are raw strings.
+
 ## Tests
 
 | Command | Result |

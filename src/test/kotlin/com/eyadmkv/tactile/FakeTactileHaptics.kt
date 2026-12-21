@@ -8,9 +8,8 @@ import com.eyadmkv.tactile.haptics.TactileHapticsConfig
 
 // Records what a component asked to play, so tests can assert on it without a device.
 // Each instance keeps its own log, so a test never sees another test's events.
-internal class FakeTactileHaptics(
-    private val recorder: RecordingHapticSink = RecordingHapticSink(),
-) : TactileHaptics(recorder, TactileHapticsConfig()) {
+internal class FakeTactileHaptics(private val recorder: RecordingHapticSink = RecordingHapticSink()) :
+    TactileHaptics(recorder, TactileHapticsConfig()) {
 
     val events: List<TactileHaptic> get() = recorder.events
 

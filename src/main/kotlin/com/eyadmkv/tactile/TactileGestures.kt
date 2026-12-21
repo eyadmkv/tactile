@@ -6,9 +6,9 @@ import androidx.compose.animation.core.snap
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.IntOffset
@@ -24,13 +24,11 @@ import kotlinx.coroutines.launch
  * @param targetOffset the offset to settle on, in pixels.
  * @param spring the spring used to get there.
  */
-public fun Modifier.springOffset(
-    targetOffset: IntOffset,
-    spring: TactileSpring = TactileSpring.Snappy,
-): Modifier = composed {
-    val reduceMotion = LocalTactileMotion.current.reduceMotion
-    this then SpringOffsetElement(targetOffset, spring, reduceMotion)
-}
+public fun Modifier.springOffset(targetOffset: IntOffset, spring: TactileSpring = TactileSpring.Snappy): Modifier =
+    composed {
+        val reduceMotion = LocalTactileMotion.current.reduceMotion
+        this then SpringOffsetElement(targetOffset, spring, reduceMotion)
+    }
 
 private class SpringOffsetElement(
     private val targetOffset: IntOffset,
@@ -64,11 +62,9 @@ private class SpringOffsetElement(
     }
 }
 
-private class SpringOffsetNode(
-    targetOffset: IntOffset,
-    spring: TactileSpring,
-    reduceMotion: Boolean,
-) : Modifier.Node(), DrawModifierNode {
+private class SpringOffsetNode(targetOffset: IntOffset, spring: TactileSpring, reduceMotion: Boolean) :
+    Modifier.Node(),
+    DrawModifierNode {
 
     private val offset = Animatable(targetOffset, IntOffset.VectorConverter)
     private var spring = spring

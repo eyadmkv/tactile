@@ -1,6 +1,7 @@
 plugins {
     id("com.android.library") version "9.5.0"
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
+    id("dev.detekt") version "2.0.0-alpha.8"
     id("maven-publish")
 }
 
@@ -47,6 +48,12 @@ android {
     }
 }
 
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+    source.setFrom(files("src/main/kotlin", "src/test/kotlin"))
+}
+
 kotlin {
     explicitApi()
     compilerOptions {
@@ -62,6 +69,8 @@ dependencies {
     api("androidx.compose.ui:ui")
     api("androidx.compose.foundation:foundation")
     api("androidx.compose.animation:animation")
+
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.8")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")

@@ -1,0 +1,65 @@
+# Detekt for a Jetpack Compose library.
+#
+# buildUponDefaultConfig is on, so this file only says what differs from the defaults. Every rule
+# that is switched off is switched off here with the reason, because a bare disabled list is how a
+# lint setup quietly stops linting.
+complexity:
+  LongMethod:
+    active: false
+    # A Composable is one function by design. Splitting a layout to satisfy a line count makes the
+    # tree harder to read, not easier.
+  LongParameterList:
+    active: false
+    # Modifier APIs and state holders legitimately take many parameters.
+  TooManyFunctions:
+    active: false
+    # A file of small modifier functions is the shape of this library.
+  CyclomaticComplexMethod:
+    allowedComplexity: 20
+
+style:
+  MagicNumber:
+    active: false
+    # Durations, stiffnesses and alpha values are the subject matter here, and a named constant per
+    # number would be noise.
+  ReturnCount:
+    active: false
+    # Early returns read better than one exit in guard-heavy API level code.
+  UnusedPrivateProperty:
+    active: false
+    # Some state is read only by tooling, and an unused private property is caught by the compiler
+    # warning anyway.
+  UnusedPrivateFunction:
+    active: false
+    # Preview functions and test helpers are referenced only by tooling.
+  MaxLineLength:
+    maxLineLength: 120
+    excludeCommentStatements: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+    # Compose functions are PascalCase by convention.
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9]*'
+    # This codebase names constants the way Compose does: PascalCase for a value that behaves like
+    # an object, which reads better in Kotlin than SCREAMING_SNAKE and is what the rest of the
+    # library and its documentation already use.
+
+ktlint:
+  PropertyName:
+    active: false
+    # Duplicate of detekt's TopLevelPropertyNaming above, which is configured for this codebase.
+    # Two rules reporting the same declaration with different patterns is how a lint setup starts
+    # arguing with itself.
+
+exceptions:
+  SwallowedException:
+    active: false
+    # Every one of these catches a platform call that is answered with a fallback, and the
+    # exception carries nothing the caller can use. Logging it would be noise in a library that
+    # must not log.
+  TooGenericExceptionCaught:
+    active: false
+    # Catching RuntimeException around a platform call is deliberate: an OEM that rejects a haptic
+    # constant must not crash the app.

@@ -14,6 +14,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eyadmkv.tactile.haptics.LocalTactileHaptics
+import com.eyadmkv.tactile.haptics.TactileHaptic
+import com.eyadmkv.tactile.haptics.UnprovidedTactileHaptics
+import com.eyadmkv.tactile.motion.LocalTactileMotion
+import com.eyadmkv.tactile.motion.TactileMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
@@ -25,11 +30,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import com.eyadmkv.tactile.motion.TactileMotion
-import com.eyadmkv.tactile.motion.LocalTactileMotion
-import com.eyadmkv.tactile.haptics.TactileHaptic
-import com.eyadmkv.tactile.haptics.LocalTactileHaptics
-import com.eyadmkv.tactile.haptics.UnprovidedTactileHaptics
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

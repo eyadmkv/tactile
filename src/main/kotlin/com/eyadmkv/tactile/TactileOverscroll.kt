@@ -35,8 +35,8 @@ import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Velocity
-import kotlin.math.max
 import com.eyadmkv.tactile.motion.LocalTactileMotion
+import kotlin.math.max
 
 private const val RubberBandCoefficient: Float = 0.55f
 
@@ -104,11 +104,7 @@ internal class TactileOverscrollEffect : OverscrollEffect {
 
     override val node: DelegatableNode get() = offsetNode
 
-    override fun applyToScroll(
-        delta: Offset,
-        source: NestedScrollSource,
-        performScroll: (Offset) -> Offset,
-    ): Offset {
+    override fun applyToScroll(delta: Offset, source: NestedScrollSource, performScroll: (Offset) -> Offset): Offset {
         val unwound = Offset(unwind(rawX, delta.x), unwind(rawY, delta.y))
         val remaining = delta - unwound
         val scrolled = performScroll(remaining)
@@ -151,17 +147,17 @@ internal class TactileOverscrollEffect : OverscrollEffect {
         }
     }
 
-    private fun offsetSpec(reduceMotion: Boolean): AnimationSpec<Offset> =
-        if (reduceMotion) {
-            tween(durationMillis = ReducedMotionDurationMillis, easing = FastOutSlowInEasing)
-        } else {
-            TactileSpring.Smooth.spec<Offset>()
-        }
+    private fun offsetSpec(reduceMotion: Boolean): AnimationSpec<Offset> = if (reduceMotion) {
+        tween(durationMillis = ReducedMotionDurationMillis, easing = FastOutSlowInEasing)
+    } else {
+        TactileSpring.Smooth.spec<Offset>()
+    }
 }
 
-private class TactileOverscrollNode(
-    private val effect: TactileOverscrollEffect,
-) : Modifier.Node(), LayoutModifierNode, CompositionLocalConsumerModifierNode {
+private class TactileOverscrollNode(private val effect: TactileOverscrollEffect) :
+    Modifier.Node(),
+    LayoutModifierNode,
+    CompositionLocalConsumerModifierNode {
 
     private val layerBlock: GraphicsLayerScope.() -> Unit = {
         translationX = signedRubberBand(effect.pullX, effect.width)

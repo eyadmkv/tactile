@@ -35,7 +35,10 @@ class HapticMappingTest {
     @Test
     fun impactsAscendFromVirtualKeyToLongPress() {
         assertEquals(HapticFeedbackConstants.VIRTUAL_KEY, HapticMapping.constantFor(TactileHaptic.ImpactLight, api24))
-        assertEquals(HapticFeedbackConstants.CONTEXT_CLICK, HapticMapping.constantFor(TactileHaptic.ImpactMedium, api24))
+        assertEquals(
+            HapticFeedbackConstants.CONTEXT_CLICK,
+            HapticMapping.constantFor(TactileHaptic.ImpactMedium, api24),
+        )
         assertEquals(HapticFeedbackConstants.LONG_PRESS, HapticMapping.constantFor(TactileHaptic.ImpactHeavy, api24))
     }
 

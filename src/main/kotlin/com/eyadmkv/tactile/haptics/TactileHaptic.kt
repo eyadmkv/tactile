@@ -107,8 +107,7 @@ public interface HapticSink {
  */
 internal object HapticMapping {
     /** The constant used for [type] on a device running [apiLevel]. */
-    internal fun constantFor(type: TactileHaptic, apiLevel: Int): Int =
-        HapticPattern.forEvent(type, apiLevel).constant
+    internal fun constantFor(type: TactileHaptic, apiLevel: Int): Int = HapticPattern.forEvent(type, apiLevel).constant
 
     /**
      * Whether [type] is on a fallback on a device running [apiLevel]: either Android has no

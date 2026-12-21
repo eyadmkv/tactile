@@ -88,6 +88,23 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
+      - name: Detekt and ktlint
+        if: always()
+        run: |
+          set +e
+          ./gradlew :detekt --no-daemon
+          status=$?
+          {
+            echo "## Detekt"
+            echo '```'
+            for report in build/reports/detekt/detekt.md; do
+              if [ -f "$report" ]; then
+                cat "$report"
+              fi
+            done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $status
       - name: Upload lint report
         if: always()
         uses: actions/upload-artifact@v4
