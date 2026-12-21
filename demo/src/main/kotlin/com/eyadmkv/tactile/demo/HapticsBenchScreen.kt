@@ -80,8 +80,8 @@ internal fun HapticsBenchScreen(hapticsEnabled: Boolean, onHapticsEnabled: (Bool
                 label = "Play as sound",
                 checked = soundOn,
                 onChange = { soundOn = it },
-                caption = "A tone standing in for each event, so the difference is audible without an " +
-                    "actuator. It is an approximation of the weight and length, not the waveform.",
+                caption = "The event as a tone, so the difference is audible without an actuator. " +
+                    "Sharpness sets the timbre, intensity the level, duration the length.",
                 tag = "sound",
             )
         }
