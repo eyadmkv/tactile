@@ -1,6 +1,7 @@
 <p align="center"> <img src="docs/assets/icon.png" width="112" alt="Tactile icon" /> </p>
 <h1 align="center">Tactile</h1>
 <p align="center"> <b>Native-feeling motion. Tactile interactions. One Compose dependency.</b><br/> Apple-calibrated springs, semantic haptics and tactile gestures for Jetpack Compose. </p>
+<p align="center"> No VIBRATE permission. No Material dependency. </p>
 <p align="center"> <a href="https://jitpack.io/#eyadmkv/tactile"><img alt="JitPack" src="https://jitpack.io/v/eyadmkv/tactile.svg" /></a> <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue" /> <img alt="minSdk" src="https://img.shields.io/badge/minSdk-24-green" /> <img alt="Status" src="https://img.shields.io/badge/status-pre--1.0-orange" /> </p>
 
 Status: pre-1.0. The API may change between minor versions until 1.0. Haptics have not been verified on every device. See Compatibility and docs/DEVICE_RESULTS.md.
@@ -163,6 +164,8 @@ haptics.perform(TactileHaptic.Success)
 ### How events are implemented
 
 Tactile uses `View.performHapticFeedback` with `HapticFeedbackConstants`. That path needs no VIBRATE permission, honors the user's system haptics setting, and lets the platform substitute a fallback. Each event has an ordered fallback chain by API level; the full table is in docs/HAPTICS.md.
+
+How Tactile compares with the other Compose motion and haptics projects, with the sources and the unverified parts marked, is in docs/COMPARISON.md.
 
 Custom `VibrationEffect` patterns are off by default and are opt-in:
 
