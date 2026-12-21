@@ -1,7 +1,10 @@
+import java.net.URI
+
 plugins {
     id("com.android.library") version "9.5.0"
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
     id("dev.detekt") version "2.0.0-alpha.8"
+    id("org.jetbrains.dokka") version "2.3.1"
     id("maven-publish")
 }
 
@@ -80,6 +83,21 @@ dependencies {
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.82.0")
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.82.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+}
+
+// The API reference, published with the documentation site under /api.
+dokka {
+    moduleName.set("Tactile")
+    dokkaSourceSets.configureEach {
+        includes.from("docs/dokka-modules.md")
+        sourceLink {
+            localDirectory.set(file("src/main/kotlin"))
+            remoteUrl.set(URI("https://github.com/eyadmkv/tactile/blob/main/src/main/kotlin"))
+            remoteLineSuffix.set("#L")
+        }
+        skipDeprecated.set(false)
+        reportUndocumented.set(true)
+    }
 }
 
 // The API baseline. binary-compatibility-validator cannot see the Kotlin that AGP 9 builds in, so
