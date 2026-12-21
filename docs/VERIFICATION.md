@@ -22,6 +22,16 @@ the workflow run that produced them. Where something has not been run, it says s
 compile against, one line each. `apiCheck` runs in CI after the artifact is built, so a signature
 that changes without the baseline changing fails the build.
 
+That the check actually fails was tested rather than assumed. Removing `TactileHaptics.warning()`
+made it print `-  public final boolean warning();` and exit non-zero. Changing `tick()` to
+`tick(strength: Float = 1f)` printed the removed line, the new one, and the compiler's
+`tick$default` bridge, and exited non-zero. Both were reverted and the check is green again.
+
+The dump is deterministic: two consecutive `apiDump` runs produce byte-identical files, and a fresh
+build of the unmodified tree reproduces the committed baseline exactly. `scripts/api-baseline.sh`
+refuses to run under any `javap` other than the JDK 17 the build already requires, because a
+different javap can reword a line and turn a no-op into a diff.
+
 Not binary-compatibility-validator, which is the usual tool: it does not recognise the Kotlin that
 AGP 9 builds in, and applying it to this project produces no tasks at all. `scripts/api-baseline.sh`
 reads the AAR's classes with `javap` instead and writes the same kind of file. It covers public and

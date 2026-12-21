@@ -14,6 +14,18 @@ aar="${2:-build/outputs/aar/tactile-release.aar}"
 baseline="api/tactile.api"
 javap="${JAVA_HOME:+$JAVA_HOME/bin/}javap"
 
+# javap is part of the JDK, and the baseline is written with the JDK the build already needs.
+# Pinned, because a different javap can reword a line and turn a no-op into a diff.
+javap_version="$("$javap" -version 2>&1 | head -1)"
+case "$javap_version" in
+  17.*) ;;
+  *)
+    echo "This baseline is written with javap 17; found ${javap_version:-none}." >&2
+    echo "Point JAVA_HOME at a JDK 17 and run again." >&2
+    exit 1
+    ;;
+esac
+
 if [ ! -f "$aar" ]; then
   echo "No artifact at $aar. Run ./gradlew :bundleReleaseAar first." >&2
   exit 1
